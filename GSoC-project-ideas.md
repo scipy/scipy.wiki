@@ -1,5 +1,3 @@
-# Participating in GSoC for Scipy
-
 This page lists several ideas for Google Summer of Code projects within Scipy.
 
 ## Improve interpolation capabilities
