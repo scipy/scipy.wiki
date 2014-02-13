@@ -4,7 +4,7 @@ This page lists several ideas for Google Summer of Code projects within Scipy.
 
 ## Improve interpolation capabilities
 
-Implement routines for evaluating, manipulating, and fitting B-splines and their tensor products to data. Currently, Scipy relies largely on the FITPACK Fortran library for its B-spline functionality. Using this library is not the best option for Python-based software, and reimplementing the basic functionality would bring additional flexibility. A start in this direction is in gh-3174 --- however, the task is likely to be large enough to keep several people occupied.
+Implement routines for evaluating, manipulating, and fitting B-splines and their tensor products to data. Currently, Scipy relies largely on the FITPACK Fortran library for its B-spline functionality. Using this library is not the best option for Python-based software, and reimplementing and extending the functionality set would bring additional flexibility. A start in this direction is in gh-3174 --- however, the task is likely to be large enough to keep several people occupied.
 
 Implement cubic regular grid interpolation schemes that does not need additional memory. Nearest-neighbor and linear schemes are implemented here: gh-3323. `scipy.ndimage` contains similar schemes, but is restricted to uniformly spaced grids.
 
