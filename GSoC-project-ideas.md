@@ -2,8 +2,6 @@
 
 This page lists several ideas for Google Summer of Code projects within Scipy.
 
-We recommend potential candidates to take a look at [the guidelines on how to contribute to Scipy](https://github.com/scipy/scipy/blob/master/HACKING.rst.txt), and to make a small addition/fix/etc (does not need to be related to your proposal) to Scipy already before applying for the GSoC.
-
 ## Improve interpolation capabilities
 
 Implement routines for evaluating, manipulating, and fitting B-splines and their tensor products to data. Currently, Scipy relies largely on the FITPACK Fortran library for its B-spline functionality. Using this library is not the best option for Python-based software, and reimplementing the basic functionality would bring additional flexibility. A start in this direction is in gh-3174 --- however, the task is likely to be large enough to keep several people occupied.
@@ -24,3 +22,5 @@ The above projects are just suggestions --- it is also very good to suggest a pr
 ## And more...
 
 A miscellaneous set of additional ideas can be found on the tentative [Scipy 1.0 roadmap](https://github.com/rgommers/scipy/blob/roadmap/doc/ROADMAP.rst.txt). You can help us reach this goal!
+
+Potential candidates should to take a look at [the guidelines on how to contribute to Scipy](https://github.com/scipy/scipy/blob/master/HACKING.rst.txt). Making a small enhancement/bugfix/documentation fix/etc (does not need to be related to your proposal) to Scipy already before applying for the GSoC will help you get some idea how things will work during the GSoC.
