@@ -14,6 +14,13 @@ PSF student guidelines: http://wiki.python.org/moin/SummerOfCode/Expectations
 
 We expect from students that they're at least comfortable with Python (intermediate level). Some projects may also require Cython or C skills. Knowing how to use Git is also important; this can be learned before the official start of GSoC if needed though.
 
+### Advice
+
+Potential candidates should to take a look at [the guidelines on how to contribute to Scipy](https://github.com/scipy/scipy/blob/master/HACKING.rst.txt). Making a small enhancement/bugfix/documentation fix/etc (does not need to be related to your proposal) to Scipy already before applying for the GSoC is a requirement from the PSF; it can help you get some idea how things would work during the GSoC. 
+
+Start on your proposal early, post a draft to the mailing list and iterate based on the feedback you receive. This will not only improve the quality of your proposal, but also help you find a suitable mentor.
+
+
 ## Project ideas
 
 ### Improve interpolation capabilities
@@ -24,10 +31,16 @@ Implement cubic regular grid interpolation schemes that does not need additional
 
 (Course material on B-splines: http://www.uio.no/studier/emner/matnat/ifi/INF-MAT5340/v05/undervisningsmateriale/ )
 
+- Required knowledge: Python, Cython, spline math
+- Difficulty level: medium
+
 ### Optimization
 
 Implement and test Levenberg-Marquardt / trust region nonlinear least squares algorithm that supports additional features such as sparse Jacobian matrices and inequality constraints.
 (This project involves a literature search for determining a suitable algorithmic approach.)
+
+- Required knowledge: Python
+- Difficulty level: medium
 
 ### Discrete Wavelet Transforms
 
@@ -36,9 +49,15 @@ Solid support for discrete wavelet transforms is one of the main missing feature
 - signal denoising (SureShrink & co, for scipy.signal)
 - image compression/denoising/... algorithms (for scikit-image)
 
+- Required knowledge: Python, Cython, preferably C
+- Difficulty level: medium
+
 ### Improve Numpy datetime functionality
 
 Handling of time zones in numpy.datetime is currently problematic.  A write-up and several ideas to improve it are summarized at http://article.gmane.org/gmane.comp.python.numeric.general/53805. This project would start by writing a NEP (Numpy Enhancement Proposal) on which alternative to choose, and then implement the NEP. Requires solid C skills.
+
+- Required knowledge: Python, C
+- Difficulty level: hard
 
 
 ### Your own idea
@@ -48,5 +67,3 @@ The above projects are just suggestions --- it is also very good to suggest a pr
 ### And more...
 
 A miscellaneous set of additional ideas can be found on the tentative [Scipy 1.0 roadmap](https://github.com/rgommers/scipy/blob/roadmap/doc/ROADMAP.rst.txt). You can help us reach this goal!
-
-Potential candidates should to take a look at [the guidelines on how to contribute to Scipy](https://github.com/scipy/scipy/blob/master/HACKING.rst.txt). Making a small enhancement/bugfix/documentation fix/etc (does not need to be related to your proposal) to Scipy already before applying for the GSoC can help you get some idea how things would work during the GSoC.
