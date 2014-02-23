@@ -1,6 +1,20 @@
+## Introduction
+
 The SciPy library is one of the core packages that make up the SciPy stack. It provides many user-friendly and efficient numerical routines such as routines for numerical integration and optimization.
 
 This page lists a number of ideas for Google Summer of Code projects within Scipy, plus gives some pointers for potential GSoC students on how to get started with contributing and putting together their application.
+
+### Guidelines & requirements
+
+PSF student guidelines: http://wiki.python.org/moin/SummerOfCode/Expectations
+
+[Advice on writing a proposal](http://turnbull.sk.tsukuba.ac.jp/Blog/SPAM.txt#how-to-spam-in-detail) (written with the Mailman project in mind, but generally applicable)
+
+[Application template for 2013](http://wiki.python.org/moin/SummerOfCode/ApplicationTemplate2013) (note that the 2014 template is not available yet)
+
+We expect from students that they're at least comfortable with Python (intermediate level). Some projects may also require Cython or C skills. Knowing how to use Git is also important; this can be learned before the official start of GSoC if needed though.
+
+## Project ideas
 
 ### Improve interpolation capabilities
 
