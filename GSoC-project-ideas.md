@@ -1,8 +1,8 @@
 ## Introduction
 
-The SciPy library is one of the core packages that make up the SciPy stack. It provides many user-friendly and efficient numerical routines such as routines for numerical integration and optimization.
+This is the GSoC'14 ideas page for both SciPy and NumPy.  The SciPy library is one of the core packages that make up the SciPy stack. It provides many user-friendly and efficient numerical routines such as routines for numerical integration and optimization.  NumPy is the fundamental package for scientific computing with Python. It contains a powerful N-dimensional array object, sophisticated (broadcasting) functions, tools for integrating C/C++ and Fortran code,linear algebra, Fourier transform, and random number capabilities.
 
-This page lists a number of ideas for Google Summer of Code projects within Scipy, plus gives some pointers for potential GSoC students on how to get started with contributing and putting together their application.
+This page lists a number of ideas for Google Summer of Code projects within Scipy (and one for Numpy), plus gives some pointers for potential GSoC students on how to get started with contributing and putting together their application.
 
 ### Guidelines & requirements
 
