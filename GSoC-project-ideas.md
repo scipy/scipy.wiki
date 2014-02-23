@@ -1,4 +1,6 @@
-This page lists several ideas for Google Summer of Code projects within Scipy.
+The SciPy library is one of the core packages that make up the SciPy stack. It provides many user-friendly and efficient numerical routines such as routines for numerical integration and optimization.
+
+This page lists a number of ideas for Google Summer of Code projects within Scipy, plus gives some pointers for potential GSoC students on how to get started with contributing and putting together their application.
 
 ### Improve interpolation capabilities
 
@@ -12,6 +14,13 @@ Implement cubic regular grid interpolation schemes that does not need additional
 
 Implement and test Levenberg-Marquardt / trust region nonlinear least squares algorithm that supports additional features such as sparse Jacobian matrices and inequality constraints.
 (This project involves a literature search for determining a suitable algorithmic approach.)
+
+### Discrete Wavelet Transforms
+
+Solid support for discrete wavelet transforms is one of the main missing features of scipy.signal, and perhaps even of scipy as a whole.  Adding this support would start by integrating https://github.com/rgommers/pywt, then adding some new features. Feature ideas:
+- 1-D and 2-D inverse SWT (have been requested several times on the PyWavelets list and issue tracker).
+- signal denoising (SureShrink & co, for scipy.signal)
+- image compression/denoising/... algorithms (for scikit-image)
 
 ### Your own idea
 
