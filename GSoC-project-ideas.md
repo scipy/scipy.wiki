@@ -36,6 +36,11 @@ Solid support for discrete wavelet transforms is one of the main missing feature
 - signal denoising (SureShrink & co, for scipy.signal)
 - image compression/denoising/... algorithms (for scikit-image)
 
+### Improve Numpy datetime functionality
+
+Handling of time zones in numpy.datetime is currently problematic.  A write-up and several ideas to improve it are summarized at http://article.gmane.org/gmane.comp.python.numeric.general/53805. This project would start by writing a NEP (Numpy Enhancement Proposal) on which alternative to choose, and then implement the NEP. Requires solid C skills.
+
+
 ### Your own idea
 
 The above projects are just suggestions --- it is also very good to suggest a project idea of your own if you have something in mind that you want to do. Ask people on the [mailing list](http://scipy.org/scipylib/mailing-lists.html) for suggestions in this case.
