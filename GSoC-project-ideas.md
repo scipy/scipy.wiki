@@ -6,6 +6,8 @@ This page lists a number of ideas for Google Summer of Code projects within Scip
 
 ### Guidelines & requirements
 
+SciPy and NumPy participate in GSoC 2014 under the [umbrella of Python Software Foundation](https://wiki.python.org/moin/SummerOfCode/2014).
+
 PSF student guidelines: http://wiki.python.org/moin/SummerOfCode/Expectations
 
 [Advice on writing a proposal](http://turnbull.sk.tsukuba.ac.jp/Blog/SPAM.txt#how-to-spam-in-detail) (written with the Mailman project in mind, but generally applicable)
