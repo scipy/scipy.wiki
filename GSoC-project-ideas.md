@@ -53,6 +53,7 @@ Solid support for discrete wavelet transforms is one of the main missing feature
 
 - Required knowledge: Python, Cython, preferably C
 - Difficulty level: medium
+- Potential mentors: Ralf Gommers, Stefan van der Walt
 
 ### Improve Numpy datetime functionality
 
