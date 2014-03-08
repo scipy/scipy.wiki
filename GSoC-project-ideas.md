@@ -66,6 +66,76 @@ This project involves investigating various methods for calculating hypergeometr
 - Required knowledge: maths, Python, C or Cython or C++.
 - Difficulty: medium to hard 
 
+### Porting parts of numpy from C to Cython
+
+The numpy core contains tons of complicated C code implementing
+elaborate operations like indexing, casting, ufunc dispatch, etc. It
+would be really nice if we could use Cython to write some of these
+things -- and especially, this would make it a lot nicer to add *new* features. However, there is a practical problem: Cython assumes that
+each .pyx file generates a single compiled module with its own
+Cython-defined API. Numpy, however, contains a large number of .c
+files which are all compiled together into a single module, with its
+own home-brewed system for defining the public API. And we can't
+rewrite the whole thing. So for this to be viable, we would need some
+way to compile a bunch of .c *and .pyx* files together into a single
+module, and allow the .c and .pyx files to call each other. This might
+involve changes to Cython, some sort of clever post-processing or glue
+code to get existing cython-generated source code to play nicely with
+the rest of numpy, or something else.
+
+So this project would have the following goals, depending on how
+practical this turns out to be: (1) produce a hacky proof-of-concept
+system for doing the above, (2) turn the hacky proof-of-concept into
+something actually viable for use in real life (possibly this would
+require getting changes upstream into Cython, etc.), (3) use this
+system to actually port some interesting numpy code into cython.
+
+- Required knowledge: Python, Cython, C
+- Difficulty level: medium
+- Potential mentors: Nathaniel Smith
+
+### Pythonic dtypes
+
+Numpy has two fundamental types: `ndarray`, which implements a strided multi-dimensional array of binary data, and `dtype`, which tells `ndarray` how to interpret that binary data as something actually useful (e.g., a floating point number). This project involves making a fundamental improvement in one of these fundamental pieces.
+
+Numpy's current dtype system is klugey. It basically defines its own class
+system, in parallel to Python's, and unsurprisingly, this new class
+system is not as good. In particular, it has limitations around the
+storage of instance-specific data which rule out a large variety of
+interesting user-defined dtypes, and causes us to need some truly
+nasty hacks to support the built-in dtypes we do have. And it makes
+defining a new dtype much more complicated than defining a new Python
+class.
+
+This project would be to implement a new dtype system for numpy, in
+which np.dtype becomes a near-empty base class, different dtypes
+(e.g., float64, float32) are simply different subclasses of np.dtype,
+and dtype objects are simply instances of these classes. Further
+enhancements would be to make it possible to define new dtypes in pure
+Python by subclassing np.dtype and implementing special methods for
+the various dtype operations, and to make it possible for ufunc loops
+to see the dtype objects.
+
+This project would provide the key enabling piece for a wide variety
+of interesting new features: missing value support, better handling of
+strings and categorical data, unit handling, automatic
+differentiation, and probably a bunch more I'm forgetting right now.
+
+- Required knowledge: Python, C
+- Difficulty level: advanced
+- Potential mentors: Nathaniel Smith
+
+### Vector math library integration
+
+Some operations like powers, sin, cos etc are relatively slow in numpy
+depending on the c library used. There are now a few free libraries
+available that make use of modern hardware to speed these operations up,
+e.g. sleef and yeppp. This project is to evaluate these libraries, and integrate one or more of them into numpy, providing a nice speedup to many operations.
+
+- Required knowledge: C
+- Difficulty level: medium
+- Potential mentors: Julian Taylor
+
 ### Improve Numpy datetime functionality
 
 Handling of time zones in numpy.datetime is currently problematic.  A write-up and several ideas to improve it are summarized at http://article.gmane.org/gmane.comp.python.numeric.general/53805. This project would start by writing a NEP (Numpy Enhancement Proposal) on which alternative to choose, and then implement the NEP. Requires solid C skills.
