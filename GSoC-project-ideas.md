@@ -55,6 +55,17 @@ Solid support for discrete wavelet transforms is one of the main missing feature
 - Difficulty level: medium
 - Potential mentors: Ralf Gommers, Stefan van der Walt
 
+### Hypergeometric functions
+
+The implementation of the hypergeometric functions in scipy.special is lacking in several respects, and is not optimal in many parameter regimes. In fact, a high-quality open-source implementation of these functions is sought after not only by scipy.special: for example, this sort of work is on the Boost.Math agenda https://svn.boost.org/trac/boost/wiki/SoC2014.
+
+https://github.com/scipy/scipy/issues/1561 has some discussion of the issues with the scipy implementation.
+
+This project involves investigating various methods for calculating hypergeometric 0F1, 1F1, 2F1 etc, evaluating convergence regions for these methods and implementing the resulting routines as ufuncs for scipy.special (adapting them to a form usable for boost.math as well could be a separate bonus project).
+
+- Required knowledge: maths, Python, C or Cython or C++.
+- Difficulty: medium to hard 
+
 ### Improve Numpy datetime functionality
 
 Handling of time zones in numpy.datetime is currently problematic.  A write-up and several ideas to improve it are summarized at http://article.gmane.org/gmane.comp.python.numeric.general/53805. This project would start by writing a NEP (Numpy Enhancement Proposal) on which alternative to choose, and then implement the NEP. Requires solid C skills.
