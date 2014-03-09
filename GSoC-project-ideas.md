@@ -35,6 +35,7 @@ Implement cubic regular grid interpolation schemes that does not need additional
 
 - Required knowledge: Python, Cython, spline math
 - Difficulty level: medium
+- Potential mentors: Evgeni Burovski
 
 ### Optimization
 
@@ -65,6 +66,7 @@ This project involves investigating various methods for calculating hypergeometr
 
 - Required knowledge: maths, Python, C or Cython or C++.
 - Difficulty: medium to hard 
+- Potential mentors: Evgeni Burovski
 
 ### Porting parts of numpy from C to Cython
 
