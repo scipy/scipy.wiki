@@ -12,7 +12,7 @@ PSF student guidelines: http://wiki.python.org/moin/SummerOfCode/Expectations
 
 [Advice on writing a proposal](http://turnbull.sk.tsukuba.ac.jp/Blog/SPAM.txt#how-to-spam-in-detail) (written with the Mailman project in mind, but generally applicable)
 
-[Application template for 2013](http://wiki.python.org/moin/SummerOfCode/ApplicationTemplate2013) (note that the 2014 template is not available yet)
+[Application template for 2014](https://wiki.python.org/moin/SummerOfCode/ApplicationTemplate2014)
 
 We expect from students that they're at least comfortable with Python (intermediate level). Some projects may also require Cython or C skills. Knowing how to use Git is also important; this can be learned before the official start of GSoC if needed though.
 
