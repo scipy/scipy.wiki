@@ -1,4 +1,4 @@
-### Personal Info:
+### Personal Info :
 
 Name : Ankit Agrawal  
 Email : aaaagrawal@iitb.ac.in  
@@ -16,19 +16,19 @@ Degree : Dual Degree(Bachelors + Masters in 5 yrs)
 
 
 
-### Personal Bio:
+### Personal Bio :
 I am Ankit Agrawal, a fourth year student enrolled in a 5 year Dual Degree Program(B.Tech and Masters) in Electrical Engineering at IIT Bombay. My Masters specialization is in Communication and Signal Processing and I will pursue my Master's thesis along the lines of Machine Learning and Computer Vision. The relevant coursework that I have done in the past related to this project are Linear Algebra, Signals and Systems, Digital Signal Processing, Image Processing, Wavelets and Filter Banks*, Matrix Computations*, Probability and Stochastic Processes etc. I participated in GSoC 2013 under PSF with scikit-image, where I implemented some Image Feature Detectors and Binary Feature Descriptors(http://skimager.blogspot.in/).
 
 
-### Proposal Title:
+### Proposal Title :
 #### scipy : Discrete Wavelet Transforms and related algorithms  
 
 
-### Proposal Abstract:
+### Proposal Abstract :
 Discrete Wavelet Transform has been one of the important features missing from scipy.signal module and is a milestone in the Scipy 1.0 roadmap [1]. This project will start off by integrating the rgommers/pywt fork of the existing PyWavelets project into scipy.signal after some important API changes, followed by the implementation of 1D and 2D inverse Stationary Wavelet Transform. A private module of pywt will be included in scikit-image to support Image denoising algorithms like Sureshrink and Co. while preserving its compatibility with older scipy versions. Finally, a tutorial outlining some applications of Wavelets will be created for the general user to go through.
 
 
-### Timeline:
+### Timeline :
 
 ##### Community Bonding period (21st April - 18th May):
 * Reading papers more thoroughly and discussing implementation details
