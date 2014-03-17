@@ -14,14 +14,19 @@ Current Year : Fourth year
 Expected Graduation date : June 2015  
 Degree : Dual Degree(Bachelors + Masters in 5 yrs)   
 
+
+
 ### Personal Bio:
 I am Ankit Agrawal, a fourth year student enrolled in a 5 year Dual Degree Program(B.Tech and Masters) in Electrical Engineering at IIT Bombay. My Masters specialization is in Communication and Signal Processing and I will pursue my Master's thesis along the lines of Machine Learning and Computer Vision. The relevant coursework that I have done in the past related to this project are Linear Algebra, Signals and Systems, Digital Signal Processing, Image Processing, Wavelets and Filter Banks*, Matrix Computations*, Probability and Stochastic Processes etc. I participated in GSoC 2013 under PSF with scikit-image, where I implemented some Image Feature Detectors and Binary Feature Descriptors(http://skimager.blogspot.in/).
+
 
 ### Proposal Title:
 #### scipy : Discrete Wavelet Transforms and related algorithms  
 
+
 ### Proposal Abstract:
 Discrete Wavelet Transform has been one of the important features missing from scipy.signal module and is a milestone in the Scipy 1.0 roadmap [1]. This project will start off by integrating the rgommers/pywt fork of the existing PyWavelets project into scipy.signal after some important API changes, followed by the implementation of 1D and 2D inverse Stationary Wavelet Transform. A private module of pywt will be included in scikit-image to support Image denoising algorithms like Sureshrink and Co. while preserving its compatibility with older scipy versions. Finally, a tutorial outlining some applications of Wavelets will be created for the general user to go through.
+
 
 ### Timeline:
 
@@ -58,12 +63,15 @@ Discrete Wavelet Transform has been one of the important features missing from s
 
 ##### Endterm Evaluation (18th Aug - 22nd Aug)
 
+
 ### Patches :
 * Correcting the normalization of chebwin window function(https://github.com/scipy/scipy/pull/3433)
 * Taking on API issues in rgommers/pywt (https://github.com/rgommers/pywt/pull/49)
 
+
 ### Schedule Information :
 My endterms for the current semester would end around 3rd May. My next semester would start in the last week of July and even though I would be able to devote at least 3-4 hrs a day during this period(because I have only 3 elective courses remaining to take), I would start coding by the 2nd week of May i.e. during the Community Bonding period to get a good head-start.  
+
 
 ### References and Links :
 
