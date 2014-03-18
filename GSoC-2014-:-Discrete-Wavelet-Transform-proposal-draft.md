@@ -6,6 +6,7 @@ github : [ankit-maverick](https://github.com/ankit-maverick)
 IRC nick : ankit_agrawal  
 Skype : aaaagrawal  
 Blog :  
+GSoC RSS Feed :  
 Telephone : Provided upon request  
 Timezone : IST (UTC +5:30)  
 University : Indian Institute of Technology(IIT), Bombay  
@@ -17,7 +18,7 @@ Degree : Dual Degree(Bachelors + Masters in 5 yrs)
 
 
 ### Personal Bio :
-I am Ankit Agrawal, a fourth year student enrolled in a 5 year Dual Degree Program(B.Tech and Masters) in Electrical Engineering at IIT Bombay. My Masters specialization is in Communication and Signal Processing and I will pursue my Master's thesis along the lines of Machine Learning and Computer Vision. The relevant coursework that I have done in the past related to this project are Linear Algebra, Signals and Systems, Digital Signal Processing, Image Processing, Wavelets and Filter Banks*, Matrix Computations*, Probability and Stochastic Processes etc. I participated in GSoC 2013 under PSF with scikit-image, where I implemented some Image Feature Detectors and Binary Feature Descriptors(http://skimager.blogspot.in/).
+I am Ankit Agrawal, a fourth year student enrolled in a 5 year Dual Degree Program(B.Tech and Masters) in Electrical Engineering at IIT Bombay. My Masters specialization is in Communication and Signal Processing and I will pursue my Master's thesis along the lines of Machine Learning and Computer Vision. The relevant coursework that I have done in the past related to this project are Linear Algebra, Signals and Systems, Digital Signal Processing, Image Processing, Wavelets and Filter Banks*, Matrix Computations*, Probability and Stochastic Processes etc. I participated in GSoC 2013 under PSF with scikit-image, where I implemented some Image Feature Detectors and Binary Feature Descriptors(http://skimager.blogspot.in/). I have also made some minor contributions to other open source libraries in Python while peeking into specific parts of their codebase.
 
 
 ### Proposal Title :
@@ -35,23 +36,24 @@ Discrete Wavelet Transform has been one of the important features missing from s
 * Getting more familiar with the code-base
 
 ##### Week 1 and 2 (19th May - 1st June)
-* API changes. This would include introducing a new class for objects returned by wavedec function, adding idwtn and other changes discussed at [2].
+* API changes. This would involve introducing a new class for objects returned by wavedec function, adding idwtn and other changes discussed at [2].
 
 ##### Week 3 (2nd June - 8th June)
-* Integrating pywt into scipy.signal
+* Migrating rgommers/pywt into scipy.signal.
+* Improving docs and adding a small tutorial describing how the API can be pipelined to perform some simple tasks using Wavelets. 
 
 ##### Week 4 and 5 (9th June - 22nd June)
-* 1d and 2d Inverse Stationary Wavelet Transform.
+* Introducing a private module _pywt into scikit-image to preserve scikit-image's compatibility with older scipy versions
+* Modify and merge @thearn's PR[3] containing BayesShrink and VisuShrink on top of the _pywt module.
 
 ##### Mid-term Evaluation (23rd June - 27th June)
 * Buffer period for completing any incomplete work
 
-##### Week 6 and 7 (28th June - 11th July)
-* Introducing a private module _pywt into scikit-image to preserve scikit-image's compatibility with older scipy versions
-* Modify and merge @thearn's PR[3] containing BayesShrink and VisuShrink on top of the _pywt module.
+##### Week 6 (28th June - 4th July)
+* 1d and 2d Inverse Stationary Wavelet Transform(iswt and iswt2).
 
-##### Week 8, 9 and 10(12th July - 3rd Aug)
-* Implementing SureShrink[4]
+##### Week 7, 8, 9 and 10(5th July - 3rd Aug)
+* Implementing SureShrink Denoising method[4]
 * Implementing wavelet based image compression algorithms[5]
 
 ##### Week 11 (4th Aug - 10th Aug)
@@ -81,6 +83,8 @@ My endterms for the current semester would end around 3rd May. My next semester 
 
 [(3)](https://github.com/scikit-image/scikit-image/pull/760) scikit-image/#760 : Implemented Wavelet Filter
 
-[(4)](http://statweb.stanford.edu/~imj/WEBLIST/1995/ausws.pdf) Adapting to Unknown Smoothness via Wavelet Shrinkage
+[(4)](https://groups.google.com/forum/#!searchin/pywavelets/iswt/pywavelets/bNFdhb6D5r0/9LnLdpW-PCsJ) Mike Marino's implementation of 1d iswt
 
-[(5)](http://www.mathworks.com/help/wavelet/index.html) Matlab Wavelet Toolbox
+[(5)](http://statweb.stanford.edu/~imj/WEBLIST/1995/ausws.pdf) Adapting to Unknown Smoothness via Wavelet Shrinkage
+
+[(6)](http://www.mathworks.com/help/wavelet/index.html) Matlab Wavelet Toolbox
