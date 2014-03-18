@@ -5,8 +5,8 @@ Email : aaaagrawal@iitb.ac.in
 github : [ankit-maverick](https://github.com/ankit-maverick)  
 IRC nick : ankit_agrawal  
 Skype : aaaagrawal  
-Blog :  
-GSoC RSS Feed :  
+Blog :  http://waveletsinscipy.blogspot.com/
+GSoC RSS Feed :  http://waveletsinscipy.blogspot.com/feeds/posts/default/-/GSoC/?alt=rss
 Telephone : Provided upon request  
 Timezone : IST (UTC +5:30)  
 University : Indian Institute of Technology(IIT), Bombay  
@@ -22,7 +22,7 @@ I am Ankit Agrawal, a fourth year student enrolled in a 5 year Dual Degree Progr
 
 
 ### Proposal Title :
-#### scipy : Discrete Wavelet Transforms and related algorithms  
+#### SciPy : Discrete Wavelet Transforms and related algorithms  
 
 
 ### Proposal Abstract :
