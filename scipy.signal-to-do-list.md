@@ -36,7 +36,7 @@
         - `'z^-1'` works like Matlab's `tf2zpk`
         - For common filters where M == N, there's no difference.
     - [ ] Same for `tf2ss`, `tf2sos`, etc.
-- `zpk2sos`
+- `zpk2ss`
     - [ ] Add `form={'controllable', 'observable', 'cascade', 'jordan', ...}` parameter
     - [ ] Uses `tf2ss(*zpk2tf`, and tf is lossy numerically, so if other forms allow better numerical behavior, convert to those directly, not through tf.
 - `cplxpair`
