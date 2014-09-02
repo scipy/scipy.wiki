@@ -39,6 +39,7 @@
 - `zpk2ss`
     - [ ] Add `form={'controllable', 'observable', 'cascade', 'jordan', ...}` parameter
     - [ ] Uses `tf2ss(*zpk2tf`, and tf is lossy numerically, so if other forms allow better numerical behavior, convert to those directly, not through tf.
+    - zpk2ss uses a zeros-along-the-diagonal form by default and tf2ss uses controllable canonical form by default?  since these are the most similar to the source representation?
 - `cplxpair`
     - [ ] Print the pair that caused the exception
     - [ ] Accept N-D array inputs
