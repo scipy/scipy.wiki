@@ -114,7 +114,7 @@
     - [ ] Add band-limited square generation?
     - https://gist.github.com/endolith/407991
     - https://github.com/scipy/scipy/pull/314#issuecomment-8626412
- - `stft` and `istft`
+- `stft` and `istft`
     - [ ] Add functions and docs
     - http://stackoverflow.com/q/2459295/125507
     - `stft(x, f, w, h)`
