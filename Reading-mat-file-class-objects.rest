@@ -1,0 +1,21 @@
+This page is for notes on the MATLAB mat file format for class objects.
+
+The format is almost entirely undocumented by the Mathworks.
+
+Matt Bauman has put a lot of work into understanding these for Julia : http://nbviewer.ipython.org/gist/mbauman/9121961
+
+He has written some code for these objects in Julia : https://github.com/mbauman/MAT.jl/blob/undoc-classes/src/MAT_v5.jl#L289
+
+Anthony Lee started work on reading these objects in scipy : https://github.com/scipy/scipy/issues/4411
+
+Our MATLAB reading code has some notes on reading related parts of the format : https://github.com/scipy/scipy/blob/master/scipy/io/matlab/mio5.py#L30-L59
+
+Octave mailing list comments pointed out by Mat Bauman : https://mailman.cae.wisc.edu/pipermail/octave-maintainers/2007-May/006599.html
+
+Here is the only relevant comment in the standard `MATLAB mat file format spec <http://www.mathworks.co.uk/help/pdf_doc/matlab/matfile_format.pdf>`_
+
+    Header Subsystem Data Offset Field
+
+    Bytes 117 through 124 of the [main mat file] header contain an offset to subsystem-specific
+    data in the MAT-file. All zeros or all spaces in this field indicate that there is no
+    subsystem-specific data stored in the file.
