@@ -12,10 +12,19 @@ Our MATLAB reading code has some notes on reading related parts of the format : 
 
 Octave mailing list comments pointed out by Mat Bauman : https://mailman.cae.wisc.edu/pipermail/octave-maintainers/2007-May/006599.html
 
-Here is the only relevant comment in the standard `MATLAB mat file format spec <http://www.mathworks.co.uk/help/pdf_doc/matlab/matfile_format.pdf>`_
+Here is the only relevant comment we know of in the standard `MATLAB mat file format spec <http://www.mathworks.co.uk/help/pdf_doc/matlab/matfile_format.pdf>`_
 
     Header Subsystem Data Offset Field
 
     Bytes 117 through 124 of the [main mat file] header contain an offset to subsystem-specific
     data in the MAT-file. All zeros or all spaces in this field indicate that there is no
     subsystem-specific data stored in the file.
+
+Terminology
+===========
+
+subsystem:
+    The special collection of data usually (?always) at the end of the .mat file.  It appears to
+    contain function and class information.  We used to call this ``__function_workspace__`` but 
+    it looks like ``subsystem`` is the standard name for it.  See:
+    http://nbviewer.ipython.org/gist/mbauman/9121961#The-Matfile-subsystem-for-version-5.0
