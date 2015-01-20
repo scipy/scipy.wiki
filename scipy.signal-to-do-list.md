@@ -120,3 +120,4 @@
     - `stft(x, f, w, h)`
     - `istft(X, f, w, h)`
     - `x` = signal, `X` = STFT array, `f` = FFT size, `w` = window type/length, `h` = hop size/overlap
+    - [librosa.core.stft](https://github.com/bmcfee/librosa/blob/master/librosa/core.py) looks pretty good, actually, and under BSD-like license
