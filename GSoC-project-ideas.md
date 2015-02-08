@@ -145,6 +145,9 @@ Handling of time zones in numpy.datetime is currently problematic.  A write-up a
 - Required knowledge: Python, C
 - Difficulty level: hard
 
+### Porting ndimage to Cython
+
+Please see the [scikit-image GSoC page](https://github.com/scikit-image/scikit-image/wiki/GSoC-2015).
 
 ### Your own idea
 
