@@ -1,18 +1,18 @@
 ## Introduction
 
-This is the GSoC'14 ideas page for both SciPy and NumPy.  The SciPy library is one of the core packages that make up the SciPy stack. It provides many user-friendly and efficient numerical routines such as routines for numerical integration and optimization.  NumPy is the fundamental package for scientific computing with Python. It contains a powerful N-dimensional array object, sophisticated (broadcasting) functions, tools for integrating C/C++ and Fortran code,linear algebra, Fourier transform, and random number capabilities.
+This is the GSoC'15 ideas page for both SciPy and NumPy.  The SciPy library is one of the core packages that make up the SciPy stack. It provides many user-friendly and efficient numerical routines such as routines for numerical integration and optimization.  NumPy is the fundamental package for scientific computing with Python. It contains a powerful N-dimensional array object, sophisticated (broadcasting) functions, tools for integrating C/C++ and Fortran code,linear algebra, Fourier transform, and random number capabilities.
 
 This page lists a number of ideas for Google Summer of Code projects within Scipy (and one for Numpy), plus gives some pointers for potential GSoC students on how to get started with contributing and putting together their application.
 
 ### Guidelines & requirements
 
-SciPy and NumPy participate in GSoC 2014 under the [umbrella of Python Software Foundation](https://wiki.python.org/moin/SummerOfCode/2014).
+SciPy and NumPy participate in GSoC 2015 under the [umbrella of Python Software Foundation](https://wiki.python.org/moin/SummerOfCode/2015).
 
 PSF student guidelines: http://wiki.python.org/moin/SummerOfCode/Expectations
 
 [Advice on writing a proposal](http://turnbull.sk.tsukuba.ac.jp/Blog/SPAM.txt#how-to-spam-in-detail) (written with the Mailman project in mind, but generally applicable)
 
-[Application template for 2014](https://wiki.python.org/moin/SummerOfCode/ApplicationTemplate2014)
+The application template for 2015 doesn't yet exist, but it's expected to be very similar to that of 2014: [Application template for 2014](https://wiki.python.org/moin/SummerOfCode/ApplicationTemplate2014)
 
 We expect from students that they're at least comfortable with Python (intermediate level). Some projects may also require Cython or C skills. Knowing how to use Git is also important; this can be learned before the official start of GSoC if needed though.
 
@@ -100,7 +100,7 @@ system to actually port some interesting numpy code into cython.
 
 Numpy has two fundamental types: `ndarray`, which implements a strided multi-dimensional array of binary data, and `dtype`, which tells `ndarray` how to interpret that binary data as something actually useful (e.g., a floating point number). This project involves making a fundamental improvement in one of these fundamental pieces.
 
-Numpy's current dtype system is klugey. It basically defines its own class
+Numpy's current dtype system is kludgy. It basically defines its own class
 system, in parallel to Python's, and unsurprisingly, this new class
 system is not as good. In particular, it has limitations around the
 storage of instance-specific data which rule out a large variety of
@@ -114,7 +114,7 @@ which np.dtype becomes a near-empty base class, different dtypes
 (e.g., float64, float32) are simply different subclasses of np.dtype,
 and dtype objects are simply instances of these classes. Further
 enhancements would be to make it possible to define new dtypes in pure
-Python by subclassing np.dtype and implementing special methods for
+Python by subclassing ``np.dtype`` and implementing special methods for
 the various dtype operations, and to make it possible for ufunc loops
 to see the dtype objects.
 
