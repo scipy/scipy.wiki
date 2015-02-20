@@ -43,9 +43,9 @@ Start on your proposal early, post a draft to the mailing list and iterate based
 ### Discrete Wavelet Transforms
 
 Solid support for discrete wavelet transforms is one of the main missing features of scipy.signal, and perhaps even of Scipy as a whole.  Adding this support would start by integrating https://github.com/rgommers/pywt - includes integrating it into the Scipy build system, fixing some remaining inconsistencies in the API and adding documentation to the Scipy Reference guide - then adding some new features. Feature ideas:
-  - 1-D and 2-D inverse SWT (have been requested several times on the PyWavelets list and issue tracker).
-  - signal denoising (SureShrink & co, for scipy.signal)
-  - image compression/denoising/... algorithms (for scikit-image)
+  1. 1-D and 2-D inverse SWT (have been requested several times on the PyWavelets list and issue tracker).
+  2. signal denoising (SureShrink & co, for scipy.signal)
+  3. image compression/denoising/... algorithms (for scikit-image)
 
 - Required knowledge: Python, Cython. Knowledge of wavelet transforms and programming in C will also be useful.
 - Difficulty level: easy/intermediate
