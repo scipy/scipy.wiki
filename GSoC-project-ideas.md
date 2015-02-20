@@ -2,7 +2,7 @@
 
 This is the GSoC'15 ideas page for both SciPy and NumPy.  The SciPy library is one of the core packages that make up the SciPy stack. It provides many user-friendly and efficient numerical routines such as routines for numerical integration and optimization.  NumPy is the fundamental package for scientific computing with Python. It contains a powerful N-dimensional array object, sophisticated (broadcasting) functions, tools for integrating C/C++ and Fortran code,linear algebra, Fourier transform, and random number capabilities.
 
-This page lists a number of ideas for Google Summer of Code projects within Scipy (and one for Numpy), plus gives some pointers for potential GSoC students on how to get started with contributing and putting together their application.
+This page lists a number of ideas for Google Summer of Code projects for both Scipy and Numpy, plus gives some pointers for potential GSoC students on how to get started with contributing and putting together their application.  It's a joint page because the Numpy and Scipy projects are quite closely related; there is a large overlap in both user community and in developers.
 
 ### Guidelines & requirements
 
@@ -29,7 +29,7 @@ Start on your proposal early, post a draft to the mailing list and iterate based
 
 Implement routines for evaluating, manipulating, and fitting B-splines and their tensor products to data. Currently, Scipy relies largely on the FITPACK Fortran library for its B-spline functionality. Using this library is not the best option for Python-based software, and reimplementing and extending the functionality set would bring additional flexibility. A start in this direction is in [gh-3174](https://github.com/scipy/scipy/pull/3174) --- however, the task is likely to be large enough to keep several people occupied.
 
-Implement cubic regular grid interpolation schemes that does not need additional memory. Nearest-neighbor and linear schemes are implemented here: [gh-3323](https://github.com/scipy/scipy/pull/3323). `scipy.ndimage` contains similar schemes, but is restricted to uniformly spaced grids.
+Implement cubic regular grid interpolation schemes that does not need additional memory. Nearest-neighbor and linear schemes are implemented here: [gh-3323](https://github.com/scipy/scipy/pull/3323). ``scipy.ndimage`` contains similar schemes, but is restricted to uniformly spaced grids.
 
 (Course material on B-splines: http://www.uio.no/studier/emner/matnat/ifi/INF-MAT5340/v05/undervisningsmateriale/ )
 
