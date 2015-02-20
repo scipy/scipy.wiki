@@ -63,6 +63,21 @@ Solid support for discrete wavelet transforms is one of the main missing feature
 
 This would be a joint project between scikit-image and Scipy. Please see the [scikit-image GSoC page](https://github.com/scikit-image/scikit-image/wiki/GSoC-2015) for details.
 
+### ``scipy.stats`` improvements
+
+``scipy.stats`` is one of the largest and most heavily used modules in Scipy. There has been an ongoing effort to improve the quality of this module, and it is now approaching what is needed for "Scipy 1.0". There are however still a few important improvements to be made and maintenance issues to be addressed:
+- all the hypothesis tests should get a keyword ``'alternative'`` to give the user a choice of hypotheses to use (see stats.kstest for an example)
+- documentation and test coverage of a number of functions is lacking (see Statistics Cleanup in Related reading below).
+- a few functions may need to be deprecated (also part of Statistics Cleanup)
+- we want to convert functions that return multiple parameters to return NamedTuples (see issue 4192 linked below)
+- functions for working with missing data (``scipy.stats.mstats``) need to be made consistent with their ``scipy.stats`` counterparts
+
+- Required knowledge: Python, preferably some knowledge of statistics
+- Difficulty level: easy
+- Potential mentors: Ralf Gommers
+- Related reading: https://github.com/scipy/scipy/milestones/StatisticsCleanup, https://github.com/scipy/scipy/issues/4192
+
+
 ### Implement scipy.diff (numerical differentiation)
 
 Numerical derivative calculation methods are a set of core scientific numerical tools that are currently missing in SciPy. There has been discussion (and general agreement) on creating a new ``scipy.diff`` sub-package starting with the ``numdifftools`` code and some code in ``statsmodels`` (see https://github.com/scipy/scipy/issues/2035).
