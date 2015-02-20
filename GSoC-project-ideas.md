@@ -34,7 +34,7 @@ Implement cubic regular grid interpolation schemes that does not need additional
 (Course material on B-splines: http://www.uio.no/studier/emner/matnat/ifi/INF-MAT5340/v05/undervisningsmateriale/ )
 
 - Required knowledge: Python, Cython, spline math
-- Difficulty level: medium
+- Difficulty level: intermediate
 - Potential mentors: Evgeni Burovski
 
 ### Optimization
@@ -43,7 +43,8 @@ Implement and test Levenberg-Marquardt / trust region nonlinear least squares al
 (This project involves a literature search for determining a suitable algorithmic approach.)
 
 - Required knowledge: Python
-- Difficulty level: medium
+- Difficulty level: intermediate
+- Potential mentors: Pauli Virtanen
 
 ### Discrete Wavelet Transforms
 
@@ -53,22 +54,11 @@ Solid support for discrete wavelet transforms is one of the main missing feature
   - image compression/denoising/... algorithms (for scikit-image)
 
 - Required knowledge: Python, Cython, preferably C
-- Difficulty level: medium
+- Difficulty level: intermediate
 - Potential mentors: Ralf Gommers, Stefan van der Walt
 
-### Hypergeometric functions
 
-The implementation of the hypergeometric functions in scipy.special is lacking in several respects, and is not optimal in many parameter regimes. In fact, a high-quality open-source implementation of these functions is sought after not only by scipy.special: for example, this sort of work is on the Boost.Math agenda https://svn.boost.org/trac/boost/wiki/SoC2014.
-
-https://github.com/scipy/scipy/issues/1561 has some discussion of the issues with the scipy implementation.
-
-This project involves investigating various methods for calculating hypergeometric 0F1, 1F1, 2F1 etc, evaluating convergence regions for these methods and implementing the resulting routines as ufuncs for scipy.special (adapting them to a form usable for boost.math as well could be a separate bonus project).
-
-- Required knowledge: maths, Python, C or Cython or C++.
-- Difficulty: medium to hard 
-- Potential mentors:
-
-### Porting parts of numpy from C to Cython
+### Porting parts of Numpy from C to Cython
 
 The numpy core contains tons of complicated C code implementing
 elaborate operations like indexing, casting, ufunc dispatch, etc. It
@@ -93,7 +83,7 @@ require getting changes upstream into Cython, etc.), (3) use this
 system to actually port some interesting numpy code into cython.
 
 - Required knowledge: Python, Cython, C
-- Difficulty level: medium
+- Difficulty level: intermediate
 - Potential mentors: Nathaniel Smith
 
 ### Pythonic dtypes
@@ -124,7 +114,7 @@ strings and categorical data, unit handling, automatic
 differentiation, and probably a bunch more I'm forgetting right now.
 
 - Required knowledge: Python, C
-- Difficulty level: advanced
+- Difficulty level: hard
 - Potential mentors: Nathaniel Smith
 
 ### Vector math library integration
@@ -135,7 +125,7 @@ available that make use of modern hardware to speed these operations up,
 e.g. sleef and yeppp. This project is to evaluate these libraries, and integrate one or more of them into numpy, providing a nice speedup to many operations.
 
 - Required knowledge: C
-- Difficulty level: medium
+- Difficulty level: intermediate
 - Potential mentors: Julian Taylor
 
 ### Improve Numpy datetime functionality
@@ -155,7 +145,7 @@ Numerical derivative calculation methods are one of the core scientific numerics
 The project would be roughly (1) familiarise yourself with the code and methods in `numdifftools` and `statsmodels` (and maybe look at equivalent packages in other languagues), (2) define the API, specifically broadcasting behaviour, to make sure it covers all major use cases efficiently, (3) implement `scipy.diff`, including tests and docs.
 Optional, if there's time left, these methods could be used to compute Hesse and covariance matrices and fit parameter error in `scipy.optimize` or other packages like `statsmodels` or `lmfit` if they are considered out of scope for `scipy.optimize` for some reason.
 - Required knowledge: Python, numerical derivatives
-- Difficulty level: medium
+- Difficulty level: intermediate
 - Potential mentors: 
 
 ### Your own idea
