@@ -25,6 +25,39 @@ Start on your proposal early, post a draft to the mailing list and iterate based
 
 ## SciPy Project ideas
 
+### ``scipy.stats`` improvements
+
+``scipy.stats`` is one of the largest and most heavily used modules in Scipy. There has been an ongoing effort to improve the quality of this module, and it is now approaching what is needed for "Scipy 1.0". There are however still a few important improvements to be made and maintenance issues to be addressed:
+- all the hypothesis tests should get a keyword ``'alternative'`` to give the user a choice of hypotheses to use (see stats.kstest for an example)
+- documentation and test coverage of a number of functions is lacking (see Statistics Cleanup in Related reading below).
+- a few functions may need to be deprecated (also part of Statistics Cleanup)
+- we want to convert functions that return multiple parameters to return NamedTuples (see issue 4192 linked below)
+- functions for working with missing data (``scipy.stats.mstats``) need to be made consistent with their ``scipy.stats`` counterparts
+
+- Required knowledge: Python, preferably some knowledge of statistics
+- Difficulty level: easy
+- Potential mentors: Ralf Gommers
+- Related reading: https://github.com/scipy/scipy/milestones/StatisticsCleanup, https://github.com/scipy/scipy/issues/4192
+
+
+### Discrete Wavelet Transforms
+
+Solid support for discrete wavelet transforms is one of the main missing features of scipy.signal, and perhaps even of Scipy as a whole.  Adding this support would start by integrating https://github.com/rgommers/pywt - includes integrating it into the Scipy build system, fixing some remaining inconsistencies in the API and adding documentation to the Scipy Reference guide - then adding some new features. Feature ideas:
+  - 1-D and 2-D inverse SWT (have been requested several times on the PyWavelets list and issue tracker).
+  - signal denoising (SureShrink & co, for scipy.signal)
+  - image compression/denoising/... algorithms (for scikit-image)
+
+- Required knowledge: Python, Cython. Knowledge of wavelet transforms and programming in C will also be useful.
+- Difficulty level: easy/intermediate
+- Potential mentors: Ralf Gommers, Stefan van der Walt
+- Related reading: https://github.com/scipy/scipy/wiki/GSoC-2014-:-Discrete-Wavelet-Transform-proposal-draft
+
+
+### Porting scipy.ndimage to Cython
+
+This would be a joint project between scikit-image and Scipy that would provide a major improvement in maintainability and extensibility of ``ndimage``. Please see the [scikit-image GSoC page](https://github.com/scikit-image/scikit-image/wiki/GSoC-2015) for details.
+
+
 ### Improve interpolation capabilities
 
 Implement routines for evaluating, manipulating, and fitting B-splines and their tensor products to data. Currently, Scipy relies largely on the FITPACK Fortran library for its B-spline functionality. Using this library is not the best option for Python-based software, and reimplementing and extending the functionality set would bring additional flexibility. A start in this direction is in [gh-3174](https://github.com/scipy/scipy/pull/3174) --- however, the task is likely to be large enough to keep several people occupied.
@@ -47,36 +80,6 @@ Implement and test Levenberg-Marquardt / trust region nonlinear least squares al
 - Potential mentors: Pauli Virtanen
 - Related reading: https://github.com/scipy/scipy/pull/90
 
-### Discrete Wavelet Transforms
-
-Solid support for discrete wavelet transforms is one of the main missing features of scipy.signal, and perhaps even of Scipy as a whole.  Adding this support would start by integrating https://github.com/rgommers/pywt, then adding some new features. Feature ideas:
-  - 1-D and 2-D inverse SWT (have been requested several times on the PyWavelets list and issue tracker).
-  - signal denoising (SureShrink & co, for scipy.signal)
-  - image compression/denoising/... algorithms (for scikit-image)
-
-- Required knowledge: Python, Cython, preferably C
-- Difficulty level: intermediate
-- Potential mentors: Ralf Gommers, Stefan van der Walt
-- Related reading: https://github.com/scipy/scipy/wiki/GSoC-2014-:-Discrete-Wavelet-Transform-proposal-draft
-
-### Porting scipy.ndimage to Cython
-
-This would be a joint project between scikit-image and Scipy. Please see the [scikit-image GSoC page](https://github.com/scikit-image/scikit-image/wiki/GSoC-2015) for details.
-
-### ``scipy.stats`` improvements
-
-``scipy.stats`` is one of the largest and most heavily used modules in Scipy. There has been an ongoing effort to improve the quality of this module, and it is now approaching what is needed for "Scipy 1.0". There are however still a few important improvements to be made and maintenance issues to be addressed:
-- all the hypothesis tests should get a keyword ``'alternative'`` to give the user a choice of hypotheses to use (see stats.kstest for an example)
-- documentation and test coverage of a number of functions is lacking (see Statistics Cleanup in Related reading below).
-- a few functions may need to be deprecated (also part of Statistics Cleanup)
-- we want to convert functions that return multiple parameters to return NamedTuples (see issue 4192 linked below)
-- functions for working with missing data (``scipy.stats.mstats``) need to be made consistent with their ``scipy.stats`` counterparts
-
-- Required knowledge: Python, preferably some knowledge of statistics
-- Difficulty level: easy
-- Potential mentors: Ralf Gommers
-- Related reading: https://github.com/scipy/scipy/milestones/StatisticsCleanup, https://github.com/scipy/scipy/issues/4192
-
 
 ### Implement scipy.diff (numerical differentiation)
 
@@ -88,15 +91,31 @@ Optionally, if there's time left, these methods could be used to compute Hesse a
 - Potential mentors: Christoph Deil
 - Related reading: https://github.com/scipy/scipy/issues/2035
 
+
 ### Your own idea
 
 The above projects are just suggestions --- it is also very good to suggest a project idea of your own if you have something in mind that you want to do. Ask people on the [mailing list](http://scipy.org/scipylib/mailing-lists.html) for suggestions in this case.
+
 
 ### And more...
 
 A miscellaneous set of additional ideas can be found on the tentative [Scipy 1.0 roadmap](https://github.com/rgommers/scipy/blob/roadmap/doc/ROADMAP.rst.txt). You can help us reach this goal!
 
+
 ## NumPy Project ideas
+
+
+### Vector math library integration
+
+Some operations like powers, sin, cos etc are relatively slow in numpy
+depending on the c library used. There are now a few free libraries
+available that make use of modern hardware to speed these operations up,
+e.g. sleef and yeppp. This project is to evaluate these libraries, and integrate one or more of them into numpy, providing a nice speedup to many operations.
+
+- Required knowledge: C
+- Difficulty level: intermediate
+- Potential mentors: Julian Taylor
+
 
 ### Porting parts of Numpy from C to Cython
 
@@ -113,7 +132,7 @@ way to compile a bunch of .c *and .pyx* files together into a single
 module, and allow the .c and .pyx files to call each other. This might
 involve changes to Cython, some sort of clever post-processing or glue
 code to get existing cython-generated source code to play nicely with
-the rest of numpy, or something else.
+the rest of Numpy, or something else.
 
 So this project would have the following goals, depending on how
 practical this turns out to be: (1) produce a hacky proof-of-concept
@@ -123,7 +142,7 @@ require getting changes upstream into Cython, etc.), (3) use this
 system to actually port some interesting numpy code into cython.
 
 - Required knowledge: Python, Cython, C
-- Difficulty level: intermediate
+- Difficulty level: hard
 - Potential mentors: Nathaniel Smith
 
 ### Pythonic dtypes
@@ -156,17 +175,6 @@ differentiation, and probably a bunch more I'm forgetting right now.
 - Required knowledge: Python, C
 - Difficulty level: hard
 - Potential mentors: Nathaniel Smith
-
-### Vector math library integration
-
-Some operations like powers, sin, cos etc are relatively slow in numpy
-depending on the c library used. There are now a few free libraries
-available that make use of modern hardware to speed these operations up,
-e.g. sleef and yeppp. This project is to evaluate these libraries, and integrate one or more of them into numpy, providing a nice speedup to many operations.
-
-- Required knowledge: C
-- Difficulty level: intermediate
-- Potential mentors: Julian Taylor
 
 ### Improve Numpy datetime functionality
 
