@@ -28,11 +28,11 @@ Start on your proposal early, post a draft to the mailing list and iterate based
 ### ``scipy.stats`` improvements
 
 ``scipy.stats`` is one of the largest and most heavily used modules in Scipy. There has been an ongoing effort to improve the quality of this module, and it is now approaching what is needed for "Scipy 1.0". There are however still a few important improvements to be made and maintenance issues to be addressed:
-  - all the hypothesis tests should get a keyword ``'alternative'`` to give the user a choice of hypotheses to use (see stats.kstest for an example)
-  - documentation and test coverage of a number of functions is lacking (see Statistics Cleanup in Related reading below).
-  - a few functions may need to be deprecated (also part of Statistics Cleanup)
-  - we want to convert functions that return multiple parameters to return NamedTuples (see issue 4192 linked below)
-  - functions for working with missing data (``scipy.stats.mstats``) need to be made consistent with their ``scipy.stats`` counterparts
+  1. all the hypothesis tests should get a keyword ``'alternative'`` to give the user a choice of hypotheses to use (see stats.kstest for an example)
+  2. documentation and test coverage of a number of functions is lacking (see Statistics Cleanup in Related reading below).
+  3. a few functions may need to be deprecated (also part of Statistics Cleanup)
+  4. we want to convert functions that return multiple parameters to return NamedTuples (see issue 4192 linked below)
+  5. functions for working with missing data (``scipy.stats.mstats``) need to be made consistent with their ``scipy.stats`` counterparts
 
 - Required knowledge: Python, preferably some knowledge of statistics
 - Difficulty level: easy
