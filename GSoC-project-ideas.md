@@ -66,7 +66,7 @@ This project involves investigating various methods for calculating hypergeometr
 
 - Required knowledge: maths, Python, C or Cython or C++.
 - Difficulty: medium to hard 
-- Potential mentors: Evgeni Burovski
+- Potential mentors:
 
 ### Porting parts of numpy from C to Cython
 
