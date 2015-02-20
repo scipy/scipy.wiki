@@ -45,10 +45,11 @@ Implement and test Levenberg-Marquardt / trust region nonlinear least squares al
 - Required knowledge: Python
 - Difficulty level: intermediate
 - Potential mentors: Pauli Virtanen
+- Related reading: https://github.com/scipy/scipy/pull/90
 
 ### Discrete Wavelet Transforms
 
-Solid support for discrete wavelet transforms is one of the main missing features of scipy.signal, and perhaps even of scipy as a whole.  Adding this support would start by integrating https://github.com/rgommers/pywt, then adding some new features. Feature ideas:
+Solid support for discrete wavelet transforms is one of the main missing features of scipy.signal, and perhaps even of Scipy as a whole.  Adding this support would start by integrating https://github.com/rgommers/pywt, then adding some new features. Feature ideas:
   - 1-D and 2-D inverse SWT (have been requested several times on the PyWavelets list and issue tracker).
   - signal denoising (SureShrink & co, for scipy.signal)
   - image compression/denoising/... algorithms (for scikit-image)
@@ -56,20 +57,21 @@ Solid support for discrete wavelet transforms is one of the main missing feature
 - Required knowledge: Python, Cython, preferably C
 - Difficulty level: intermediate
 - Potential mentors: Ralf Gommers, Stefan van der Walt
+- Related reading: https://github.com/scipy/scipy/wiki/GSoC-2014-:-Discrete-Wavelet-Transform-proposal-draft
 
+### Porting scipy.ndimage to Cython
 
-### Porting ndimage to Cython
+This would be a joint project between scikit-image and Scipy. Please see the [scikit-image GSoC page](https://github.com/scikit-image/scikit-image/wiki/GSoC-2015) for details.
 
-Please see the [scikit-image GSoC page](https://github.com/scikit-image/scikit-image/wiki/GSoC-2015).
+### Implement scipy.diff (numerical differentiation)
 
-### Implement scipy.diff
-
-Numerical derivative calculation methods are one of the core scientific numerics tools that are currently missing in `scipy`. There has been discussion (and I think agreement that it's a good idea) to create a new `scipy.diff` sub-package starting with the `numdifftools` code and some code in `statsmodels` (see https://github.com/scipy/scipy/issues/2035).
-The project would be roughly (1) familiarise yourself with the code and methods in `numdifftools` and `statsmodels` (and maybe look at equivalent packages in other languagues), (2) define the API, specifically broadcasting behaviour, to make sure it covers all major use cases efficiently, (3) implement `scipy.diff`, including tests and docs.
-Optional, if there's time left, these methods could be used to compute Hesse and covariance matrices and fit parameter error in `scipy.optimize` or other packages like `statsmodels` or `lmfit` if they are considered out of scope for `scipy.optimize` for some reason.
+Numerical derivative calculation methods are a set of core scientific numerical tools that are currently missing in SciPy. There has been discussion (and general agreement) on creating a new ``scipy.diff`` sub-package starting with the ``numdifftools`` code and some code in ``statsmodels`` (see https://github.com/scipy/scipy/issues/2035).
+The project would be roughly (1) familiarise yourself with the code and methods in `numdifftools` and `statsmodels` (and maybe look at equivalent packages in other languages), (2) define the API, specifically broadcasting behavior, to make sure it covers all major use cases efficiently, (3) implement `scipy.diff`, including tests and docs.
+Optionally, if there's time left, these methods could be used to compute Hesse and covariance matrices and fit parameter error in `scipy.optimize` or other packages like `statsmodels` or `lmfit` if they are considered out of scope for `scipy.optimize` for some reason.
 - Required knowledge: Python, numerical derivatives
 - Difficulty level: intermediate
-- Potential mentors: 
+- Potential mentors: Christoph Deil
+- Related reading: https://github.com/scipy/scipy/issues/2035
 
 ### Your own idea
 
