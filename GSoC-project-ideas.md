@@ -149,6 +149,15 @@ Handling of time zones in numpy.datetime is currently problematic.  A write-up a
 
 Please see the [scikit-image GSoC page](https://github.com/scikit-image/scikit-image/wiki/GSoC-2015).
 
+### Implement scipy.diff
+
+Numerical derivative calculation methods are one of the core scientific numerics tools that are currently missing in `scipy`. There has been discussion (and I think agreement that it's a good idea) to create a new `scipy.diff` sub-package starting with the `numdifftools` code and some code in `statsmodels` (see https://github.com/scipy/scipy/issues/2035).
+The project would be roughly (1) familiarise yourself with the code and methods in `numdifftools` and `statsmodels` (and maybe look at equivalent packages in other languagues), (2) define the API, specifically broadcasting behaviour, to make sure it covers all major use cases efficiently, (3) implement `scipy.diff`, including tests and docs.
+Optional, if there's time left, these methods could be used to compute Hesse and covariance matrices and fit parameter error in `scipy.optimize` or other packages like `statsmodels` or `lmfit` if they are considered out of scope for `scipy.optimize` for some reason.
+- Required knowledge: Python, numerical derivatives
+- Difficulty level: medium
+- Potential mentors: 
+
 ### Your own idea
 
 The above projects are just suggestions --- it is also very good to suggest a project idea of your own if you have something in mind that you want to do. Ask people on the [mailing list](http://scipy.org/scipylib/mailing-lists.html) for suggestions in this case.
