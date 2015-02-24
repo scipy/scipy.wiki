@@ -18,7 +18,7 @@ We expect from students that they're at least comfortable with Python (intermedi
 
 ### Advice
 
-Potential candidates should to take a look at [the guidelines on how to contribute to Scipy](https://github.com/scipy/scipy/blob/master/HACKING.rst.txt). Making a small enhancement/bugfix/documentation fix/etc (does not need to be related to your proposal) to Scipy already before applying for the GSoC is a requirement from the PSF; it can help you get some idea how things would work during the GSoC. 
+Potential candidates should to take a look at [the guidelines on how to contribute to Scipy](https://github.com/scipy/scipy/blob/master/HACKING.rst.txt). Making a small enhancement/bugfix/documentation fix/etc (does not need to be related to your proposal) to Scipy or Numpy before applying for the GSoC is a requirement from the PSF; it can help you get some idea how things would work during the GSoC. 
 
 Start on your proposal early, post a draft to the mailing list and iterate based on the feedback you receive. This will not only improve the quality of your proposal, but also help you find a suitable mentor.
 
@@ -107,7 +107,7 @@ A miscellaneous set of additional ideas can be found on the tentative [Scipy 1.0
 
 ### Airspeed Velocity (ASV) compatible benchmarks
 
-Work is currently being done to add ASV compatible benchmarks to Scipy, see [4501](https://github.com/scipy/scipy/pull/4501), [4534](https://github.com/scipy/scipy/pull/4534), [4541](https://github.com/scipy/scipy/pull/4541). A similar set of benchmarks for NumPy would be useful. A selection of benchmarks using vbench are currently maintained by [yarioptic](http://yarikoptic.github.io/numpy-vbench/).
+Work is currently being done to add ASV compatible benchmarks to Scipy, see [4501](https://github.com/scipy/scipy/pull/4501), [4534](https://github.com/scipy/scipy/pull/4534), [4541](https://github.com/scipy/scipy/pull/4541). A similar set of benchmarks for Numpy would be useful. A selection of benchmarks using vbench are currently maintained by [yarioptic](http://yarikoptic.github.io/numpy-vbench/).
 
 - Required knowledge: Python, Numpy, ASV would be plus.
 - Difficulty level: intermediate
