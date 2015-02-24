@@ -105,6 +105,15 @@ A miscellaneous set of additional ideas can be found on the tentative [Scipy 1.0
 ## NumPy Project ideas
 
 
+### Airspeed Velocity (ASV) compatible benchmarks
+
+Work is currently being done to add ASV compatible benchmarks to Scipy, see [4501](https://github.com/scipy/scipy/pull/4501), [4534](https://github.com/scipy/scipy/pull/4534), [4541](https://github.com/scipy/scipy/pull/4541). A similar set of benchmarks would be useful. A selection of benchmarks using vbench are maintained by [yarioptic](http://yarikoptic.github.io/numpy-vbench/).
+
+- Required knowledge: Python, Numpy, ASV would be plus.
+- Difficulty level: intermediate
+- Potential mentors: Charles Harris
+
+
 ### Vector math library integration
 
 Some operations like powers, sin, cos etc are relatively slow in numpy
