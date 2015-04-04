@@ -194,26 +194,26 @@ Handling of time zones in numpy.datetime is currently problematic.  A write-up a
 
 
 ## Student applications for 2015 to Scipy and Numpy
-- Maniteja Nandana: *Scipy: proposal to add scipy.diff package* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/inspiremaniteja/5629499534213120) [public draft proposal](https://github.com/maniteja123/GSoC/wiki/Proposal%3A-add-finite-difference-numerical-derivatives-as-%60%60scipy.diff%60%60)
+- Maniteja Nandana: *Scipy: proposal to add scipy.diff package* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/inspiremaniteja/5629499534213120)   [public draft proposal](https://github.com/maniteja123/GSoC/wiki/Proposal%3A-add-finite-difference-numerical-derivatives-as-%60%60scipy.diff%60%60)
 
-- Abraham de Jesus Escalante Avalos: *Scipy: scipy.stats improvements* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/abraham_escalante/5629499534213120) [public draft proposal](https://onedrive.live.com/view.aspx?resid=E5548AD35687C4B2!494&ithint=file%2cpdf&app=WordPdf&authkey=!AESFhKX64QBOPd8)
+- Abraham de Jesus Escalante Avalos: *Scipy: scipy.stats improvements* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/abraham_escalante/5629499534213120)   [public draft proposal](https://onedrive.live.com/view.aspx?resid=E5548AD35687C4B2!494&ithint=file%2cpdf&app=WordPdf&authkey=!AESFhKX64QBOPd8)
 
-- Nikolay Mayorov: *Improve nonlinear least squares minimization functionality in SciPy* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/nmayorov/5629499534213120) [public draft proposal](https://stackedit.io/viewer#!provider=gist&gistId=d806ad6048c7e3df4797&filename=GSOC_proposal.md)
+- Nikolay Mayorov: *Improve nonlinear least squares minimization functionality in SciPy* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/nmayorov/5629499534213120)   [public draft proposal](https://stackedit.io/viewer#!provider=gist&gistId=d806ad6048c7e3df4797&filename=GSOC_proposal.md)
 
-- Anastasiia Tsyplia: *SciPy: FITPACK alternative with Python/Cython* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/vermelha/5629499534213120) [public draft proposal]()
+- Anastasiia Tsyplia: *SciPy: FITPACK alternative with Python/Cython* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/vermelha/5629499534213120)   [public draft proposal](https://drive.google.com/open?id=0BzveGSDwNVtBVDZiUlgybGNpcFk&authuser=0)
 
-- Anastasiia Tsyplia: *SciPy: Multivariate tensor product spline* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/vermelha/5707702298738688) [public draft proposal]()
+- Anastasiia Tsyplia: *SciPy: Multivariate tensor product spline* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/vermelha/5707702298738688)   [public draft proposal](https://drive.google.com/open?id=0BzveGSDwNVtBaW02VktrZndJdnc&authuser=0)
 
-- Fukumu Tsutsumi: *SciPy: Implement scipy.diff (numerical differentiation)* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/levelfour/5629499534213120) [public draft proposal](http://markdownshare.com/view/fdd1aa36-3399-4498-a8a9-57a956bafb9d)
+- Fukumu Tsutsumi: *SciPy: Implement scipy.diff (numerical differentiation)*   [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/levelfour/5629499534213120) [public draft proposal](http://markdownshare.com/view/fdd1aa36-3399-4498-a8a9-57a956bafb9d)
 
-- Oguzhan Unlu: *Numpy - Vector math library integration*  [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/blacksimit/5741031244955648) [public draft proposal](https://gist.github.com/oguzhanunlu/1f8bf3ffc6ac5c420dd1)
+- Oguzhan Unlu: *Numpy - Vector math library integration*  [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/blacksimit/5741031244955648)   [public draft proposal](https://gist.github.com/oguzhanunlu/1f8bf3ffc6ac5c420dd1)
 
-- Marcos Chavez: *Numpy - Porting core functions of Numpy from C++ to Python/Cython* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/marcospc6/5629499534213120) [public draft proposal](https://github.com/marcospc6/GSoC-Proposal/blob/master/gsocproposal.md)
+- Marcos Chavez: *Numpy - Porting core functions of Numpy from C++ to Python/Cython* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/marcospc6/5629499534213120)   [public draft proposal](https://github.com/marcospc6/GSoC-Proposal/blob/master/gsocproposal.md)
 
-- Shubhankar: *Vector Math Library Integration in Numpy* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/mshubhankar/5629499534213120) [public draft proposal](https://github.com/mshubhankar/gsoc2015/blob/master/Proposal.md)
+- Shubhankar: *Vector Math Library Integration in Numpy* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/mshubhankar/5629499534213120)   [public draft proposal](https://github.com/mshubhankar/gsoc2015/blob/master/Proposal.md)
 
 
 And one proposal to Scikit-image which is intended to be a joint effort between the Scikit-image and Scipy teams:
 
-- Aman Singh: *Scikit-Image: rewriting scipy.ndimage to cython* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/bewithaman/5629499534213120) [public draft proposal](https://docs.google.com/document/d/11RTVaDQDu38mrEv3WPdguxprJ-ha5kGnx2LhpEUFE8g/edit)
+- Aman Singh: *Scikit-Image: rewriting scipy.ndimage to cython* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/bewithaman/5629499534213120)   [public draft proposal](https://docs.google.com/document/d/11RTVaDQDu38mrEv3WPdguxprJ-ha5kGnx2LhpEUFE8g/edit)
 
