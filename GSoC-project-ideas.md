@@ -204,7 +204,7 @@ Handling of time zones in numpy.datetime is currently problematic.  A write-up a
 
 - Anastasiia Tsyplia: *SciPy: Multivariate tensor product spline* [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/vermelha/5707702298738688),   [public draft proposal](https://drive.google.com/open?id=0BzveGSDwNVtBaW02VktrZndJdnc&authuser=0)
 
-- Fukumu Tsutsumi: *SciPy: Implement scipy.diff (numerical differentiation)*   [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/levelfour/5629499534213120),   [public draft proposal](http://markdownshare.com/view/fdd1aa36-3399-4498-a8a9-57a956bafb9d)
+- Tsutsumi Fukumu: *SciPy: Implement scipy.diff (numerical differentiation)*   [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/levelfour/5629499534213120),   [public draft proposal](http://markdownshare.com/view/fdd1aa36-3399-4498-a8a9-57a956bafb9d)
 
 - Oguzhan Unlu: *Numpy - Vector math library integration*  [Melange proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2015/blacksimit/5741031244955648),   [public draft proposal](https://gist.github.com/oguzhanunlu/1f8bf3ffc6ac5c420dd1)
 
