@@ -2,7 +2,7 @@
 
 Hosted by Enthought on Amazon Route 53
 
-# mail.scikpy.org
+# mail.scipy.org
 
 Hosted at Rackspace (23.253.247.54)
 
