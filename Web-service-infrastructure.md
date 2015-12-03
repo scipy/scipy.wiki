@@ -1,6 +1,6 @@
 # DNS
 
-Hosted by Enthought on Amazon Route 53
+Hosted on Amazon Route 53 - maintained by Enthought
 
 # mail.scipy.org
 
