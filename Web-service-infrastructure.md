@@ -1,6 +1,8 @@
 # DNS
 
-Hosted on Amazon Route 53 - maintained by Enthought
+Hosted on Amazon Route 53
+
+Maintainers: Enthought, stefan@sun.ac.za
 
 # mail.scipy.org
 
@@ -38,3 +40,8 @@ Hosted at Rackspace (162.242.221.143)
 
 Services:
 - conference.scipy.org (pelican based website https://github.com/scipy-conference/conference.scipy.org )
+
+# central.scipy.org
+
+Hosted on domain.par.clever-cloud.com
+Maintainer ?
