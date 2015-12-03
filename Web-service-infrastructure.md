@@ -8,6 +8,8 @@ Maintainers: Enthought, stefan@sun.ac.za
 
 Hosted at Rackspace (23.253.247.54)
 
+Maintainer of the box: ?
+
 Services:
 - mailman
 - planet.scipy.org (update with an hourly cron job running `cd /var/www/planet; python planet.py scipy/config.ini`)
@@ -36,9 +38,12 @@ Mailing lists maintained:
 # conference.scipy.org
 
 Hosted at Rackspace (162.242.221.143)
+Maintainer of the box: ?
 
 Services:
 - conference.scipy.org (pelican based website https://github.com/scipy-conference/conference.scipy.org )
+
+Maintainer of the service: lately Didrik Pinte
 
 # central.scipy.org
 
