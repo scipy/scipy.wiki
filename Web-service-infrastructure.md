@@ -37,4 +37,4 @@ Mailing lists maintained:
 Hosted at Rackspace (162.242.221.143)
 
 Services:
-- conference.scipy.org 
+- conference.scipy.org (pelican based website https://github.com/scipy-conference/conference.scipy.org )
