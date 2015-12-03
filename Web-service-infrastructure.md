@@ -11,7 +11,6 @@ Hosted at Rackspace (23.253.247.54)
 Services:
 - mailman
 - planet.scipy.org (update with an hourly cron job running `cd /var/www/planet; python planet.py scipy/config.ini`)
-- www.scipy.org
 
 Mailing lists maintained:
 - Announce	[no description available]
