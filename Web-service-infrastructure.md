@@ -49,3 +49,8 @@ Maintainer of the service: lately Didrik Pinte
 
 Hosted on domain.par.clever-cloud.com
 Maintainer ?
+
+# SSL certificates
+
+- *.scipy.org
+- conference.scipy.org
