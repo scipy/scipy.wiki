@@ -52,5 +52,4 @@ Maintainer ?
 
 # SSL certificates
 
-- *.scipy.org
-- conference.scipy.org
+- *.scipy.org managed under the Enthought account on Digicert
