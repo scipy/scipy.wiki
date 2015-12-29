@@ -20,8 +20,7 @@ sub-package that contains various numerical integration methods.
 There have been discussions on a potential ``scipy.diff`` over the past year on the scipy-dev mailing list and has been discussion in [issue 2035](https://github.com/scipy/scipy/issues/2035) about the need for methods to be able to compute derivatives in Scipy.
 
 The purpose of this document is to have a concrete API and method specification, to be implemented during [Google Summer of code 2015]
-(https://www.google-melange.com/gsoc/homepage/google/gsoc2015) under [scipy.diff project idea](https://github.com/scipy/scipy/wiki/GSoC-project-ideas#implement-scipydiff-numerical-differentiation)
-
+(https://www.google-melange.com/gsoc/homepage/google/gsoc2015) under [scipy.diff project idea](https://github.com/scipy/scipy/wiki/GSoC-2015-project-ideas#implement-scipydiff-numerical-differentiation)
 -------------------------------------------------------------------------------
 ##Introduction
 
