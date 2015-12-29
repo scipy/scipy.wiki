@@ -5,6 +5,7 @@
 * Date Created: 2015-03-09
 * Date Last Revised: 2015-03-24
 * Status: methods / API discussion
+* Potentially related issues: [#2035](https://github.com/scipy/scipy/issues/2035)
 
 This is very much work in progress (see open questions at the end).
 
