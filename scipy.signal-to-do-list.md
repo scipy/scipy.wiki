@@ -43,7 +43,7 @@
 - `cplxpair`
     - [ ] Print the pair that caused the exception
     - [ ] Accept N-D array inputs
-- `freqz`
+- `freqz` and `freqs`
     - [ ] needs to support some filter representations other than lossy `tf` https://github.com/scipy/scipy/issues/3259
 - Optimum L filters?
     - [x] Make a filter design function?
