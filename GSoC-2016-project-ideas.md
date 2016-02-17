@@ -131,7 +131,7 @@ differentiation, and probably a bunch more I'm forgetting right now.
 - Difficulty level: hard
 - Potential mentors: 
 
-### Improved duck typing support in NumPy for non-NumPy arrays
+### Improved duck typing support for N-dimensional arrays
 
 NumPy provides a powerful N-dimensional array object, but it isn't
 the only N-dimensional array in Python. There are many variants of
