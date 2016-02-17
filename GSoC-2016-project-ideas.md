@@ -130,3 +130,26 @@ differentiation, and probably a bunch more I'm forgetting right now.
 - Required knowledge: Python, C
 - Difficulty level: hard
 - Potential mentors: 
+
+### Improved duck typing support in NumPy for non-NumPy arrays
+
+NumPy provides a powerful N-dimensional array object, but it isn't
+the only N-dimensional array in Python. There are many variants of
+NumPy arrays that it would be nice to work with using a similar API.
+Examples include:
+
+- Sparse matrices in scipy
+- NumPy's MaskedArray
+- Labeled arrays in xarray and pandas
+- Alternative array backends such as dask.array or Bolt.
+- DyND's N-dimensional array
+
+In an ideal world, NumPy functions such as ``np.concatenate`` could
+dispatch to implementations written by these third party libraries
+instead of coercing everything to NumPy.
+
+Details to follow...
+
+- Required knowledge: Python, C
+- Difficulty level: hard
+- Potential mentors:
