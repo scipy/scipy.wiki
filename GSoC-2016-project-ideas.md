@@ -138,18 +138,28 @@ the only N-dimensional array in Python. There are many variants of
 NumPy arrays that it would be nice to work with using a similar API.
 Examples include:
 
-- Sparse matrices in scipy
-- NumPy's MaskedArray
-- Labeled arrays in xarray and pandas
-- Alternative array backends such as dask.array or Bolt.
-- DyND's N-dimensional array
+- [Sparse matrices in SciPy](http://docs.scipy.org/doc/scipy/reference/sparse.html)
+- NumPy's [MaskedArray](http://docs.scipy.org/doc/numpy/reference/maskedarray.html)
+- Labeled arrays in [xarray](http://xarray.pydata.org) and [pandas](http://pandas.pydata.org)
+- Alternative array backends such as [dask.array](http://dask.pydata.org/en/latest/array.html) and [Bolt](http://bolt-project.org/).
+- [DyND](http://libdynd.org/)'s N-dimensional array
+- Unit implementations such as [pint](https://pint.readthedocs.org) and [astropy.units](http://docs.astropy.org/en/stable/units/).
 
-In an ideal world, NumPy functions such as ``np.concatenate`` could
-dispatch to implementations written by these third party libraries
-instead of coercing everything to NumPy.
+These objects are all "array-like" in various ways (some more so than others),
+but none of them use the exact same underlying implementation as NumPy's ``ndarray``.
+Still, in cases where their functionality overlaps with NumPy arrays, in an ideal
+world it would be possible to interact with them using the same API.
+NumPy functions such as ``np.sin`` and ``np.concatenate`` should work when
+called on these alternative arrays by dispatching to implementations written
+by these third party libraries instead of coercing everything to NumPy arrays first.
 
-Details to follow...
+NumPy has already made some progress towards this goal, most notably with
+the proposed [``__numpy_ufunc__`` special method](http://docs.scipy.org/doc/numpy-dev/neps/ufunc-overrides.html).
+However, there are still some important details to be worked out, especially for
+[extending this approach to other NumPy functions](https://github.com/numpy/numpy/issues/4164).
+
+This project could have a large impact on the SciPy ecosystem, and should be straightforward to break into incremental tasks. From a technical perspective, implementing the desired functionality should not be especially challenging. However, determining the proper API design will require very active engagement with the NumPy community and authors of these third party libraries. **Strong communication skills** are thus essential for this project.
 
 - Required knowledge: Python, C
-- Difficulty level: hard
-- Potential mentors:
+- Difficulty level: medium
+- Potential mentors: [Stephan Hoyer](http://github.com/shoyer)
