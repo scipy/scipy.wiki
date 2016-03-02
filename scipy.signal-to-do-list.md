@@ -38,7 +38,7 @@
     - [ ] Same for `tf2ss`, `tf2sos`, etc.
 - `zpk2ss`
     - [ ] Add `form={'controllable', 'observable', 'cascade', 'jordan', ...}` parameter
-    - [ ] Uses `tf2ss(*zpk2tf`, and tf is lossy numerically, so if other forms allow better numerical behavior, convert to those directly, not through tf.
+    - [ ] Uses `tf2ss(*zpk2tf`, and tf is lossy numerically, so if other forms allow better numerical behavior, convert to those directly, not through tf.  https://github.com/scipy/scipy/issues/5912
     - zpk2ss uses a zeros-along-the-diagonal form by default and tf2ss uses controllable canonical form by default?  since these are the most similar to the source representation?
 - `cplxpair`
     - [ ] Print the pair that caused the exception
@@ -54,8 +54,8 @@
     - [x] Higher orders than 25
     - https://gist.github.com/endolith/3f74c4ec9ea623812cca
     - https://github.com/scipy/scipy/issues/3763
-    - [ ] Modify `besselap`
-    - [ ] Modify `bessel`
+    - [x] Modify `besselap`
+    - [x] Modify `bessel` https://github.com/scipy/scipy/pull/5279
     - [ ] Add example of time-domain filtering of digital signal?
 - `_zpklp2hp`, etc
     - [ ] Make public versions of these functions, or somehow combine with existing ones
