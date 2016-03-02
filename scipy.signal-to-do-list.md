@@ -24,6 +24,7 @@
             - `k=` or `g=`?
         - Or it could be a tuple as the first parameter `y = sosfilt((sos, g), x)`  (goes with the "tuples are filter objects" theme)
     - [ ] could be smart about first-order sections and save a little time computing them https://github.com/Eric89GXL/scipy/pull/1
+    - [ ] Option for Biquadratic vs. Direct-from II implementations, for numerical accuracy
 - `lfilter`
     - [ ] actually `lfilter` could be smarter about exact zeros *anywhere* in a transfer function and save time by not computing them?
 - `filtfilt`
@@ -107,6 +108,7 @@
     - [ ] Combine them where possible (`btype={'low', 'high'}`, etc)
 - `lti`
     - [ ] Printable representation of transfer functions?
+    - [ ] Discrete-time systems (https://github.com/scipy/scipy/issues/2912, https://github.com/scipy/scipy/pull/4881)
 - `decimate`
     - [ ] use `sosfilt` instead of `lfilter`
     - [ ] Polyphase FIR implementation to save processing time
