@@ -158,7 +158,7 @@ the proposed [``__numpy_ufunc__`` special method](http://docs.scipy.org/doc/nump
 However, there are still some important details to be worked out, especially for
 [extending this approach to other NumPy functions](https://github.com/numpy/numpy/issues/4164).
 
-This project could have a large impact on the SciPy ecosystem, and should be straightforward to break into incremental tasks. From a technical perspective, implementing the desired functionality should not be especially challenging. However, determining the proper API design will require active engagement with the NumPy community and authors of these third party libraries. Interested students should have strong communication skills. Broad experience working with different libraries in the SciPy stack (including the above mentioned array libraries) would also be helpful.
+This project could have a large impact on the SciPy ecosystem, and should be straightforward to break into incremental tasks. From a technical perspective, implementing the desired functionality should not be especially challenging. However, determining the proper API design will require active engagement with the NumPy community and authors of these third party libraries (e.g., on mailing lists and GitHub). Interested students should have strong communication skills. Broad experience working with different libraries in the SciPy/PyData stack (including the above mentioned array libraries) would also be helpful.
 
 - Required knowledge: Python, C
 - Difficulty level: hard
