@@ -163,3 +163,30 @@ This project could have a large impact on the SciPy ecosystem, and should be str
 - Required knowledge: Python, C
 - Difficulty level: hard
 - Potential mentors: [Stephan Hoyer](http://github.com/shoyer)
+
+### Improved Dealing with overlapping input/output data
+
+Numpy operations where output arrays overlap with 
+input arrays can produce unexpected results.
+A simple example is
+```
+x = np.arange(100*100).reshape(100,100)
+x += x.T        # <- undefined result!
+```
+The task is to change Numpy so that the results
+here become similar to as if the input arrays
+overlapping with output were separate (here: `x += x.T.copy()`).
+The challenge here lies in doing this without sacrificing 
+too much performance or memory efficiency.
+
+Initial steps toward solving this problem were taken in
+https://github.com/numpy/numpy/pull/6166
+where a simplest available algorithm for detecting
+if arrays overlap was added. However, this is not yet
+utilized in ufuncs. An initial attempt to
+sketch what should be done is at https://github.com/numpy/numpy/issues/6272
+and issues referenced therein.
+
+- Required knowledge: C
+- Difficulty level: hard
+- Potential mentors: 
