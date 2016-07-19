@@ -4,9 +4,11 @@ Hosted on Amazon Route 53
 
 Maintainers: Enthought, stefan@sun.ac.za
 
-# scipy.org (50.17.248.72)
+# scipy.org 
 
-Not sure where it is hosted or who's taking care of it
+Hosted on AWS (50.17.248.72) under the Enthought account.
+
+Maintainer of the box: ?
 
 # mail.scipy.org
 
