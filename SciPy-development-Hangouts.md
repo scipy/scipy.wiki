@@ -1,0 +1,13 @@
+This page has details for, and links to meeting minutes of, video conferences about SciPy development topics. We aim to have these once every 6-8 weeks, starting Oct 2016.
+
+## 14 Oct 2016
+
+- Topic: writing (a) paper(s) on SciPy
+- Time: 6pm UTC
+- Link to connect: <to be added>
+- Participants: Evgeni Burovski, Josh Wilson, Eric Larson, Ralf Gommers
+
+Material relevant to the topic:
+- Adding DOIs for releases via Zenodo: https://github.com/scipy/scipy/issues/6446
+- Announcement of plan to write a paper on scipy-dev: https://mail.scipy.org/pipermail/scipy-dev/2016-August/021459.html
+- off list discussion by the core team
