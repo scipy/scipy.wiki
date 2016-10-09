@@ -3,7 +3,7 @@ This page has details for, and links to meeting minutes of, video conferences ab
 ## 14 Oct 2016
 
 - Topic: writing (a) paper(s) on SciPy
-- Time: 6pm UTC
+- Time: 7pm UTC
 - Link to connect: <to be added>
 - Participants: Evgeni Burovski, Josh Wilson, Eric Larson, Ralf Gommers, Tyler Reddy
 
