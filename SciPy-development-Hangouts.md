@@ -5,7 +5,7 @@ This page has details for, and links to meeting minutes of, video conferences ab
 - Topic: writing (a) paper(s) on SciPy
 - Time: 7pm UTC
 - Link to connect: <to be added>
-- Participants: Evgeni Burovski, Josh Wilson, Eric Larson, Ralf Gommers, Tyler Reddy
+- Participants: Evgeni Burovski, Josh Wilson, Eric Larson, Ralf Gommers, Andrew Nelson, Tyler Reddy
 
 Material relevant to the topic:
 - Adding DOIs for releases via Zenodo: https://github.com/scipy/scipy/issues/6446
