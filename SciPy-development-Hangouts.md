@@ -4,7 +4,7 @@ This page has details for, and links to meeting minutes of, video conferences ab
 
 - Topic: writing (a) paper(s) on SciPy
 - Time: 7pm UTC
-- Link to connect: <to be added>
+- Link to connect: https://hangouts.google.com/call/3rb6vaez7bf63e6ih4qhxtsuaqe
 - Minutes: https://docs.google.com/document/d/1srVFUvxEUOKzJBuCI8oqn17D7TYLcLIwMJKFRRD4bB0/edit?usp=sharing
 - Participants: Evgeni Burovski, Josh Wilson, Eric Larson, Ralf Gommers, Andrew Nelson, Tyler Reddy
 
