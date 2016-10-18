@@ -10,6 +10,12 @@ Hosted on AWS (50.17.248.72) under the Enthought account.
 
 Maintainer of the box: ?
 
+# docs.scipy.org 
+
+Hosted on AWS (50.17.248.72) under the Enthought account.
+
+Maintainer of the box: ?
+
 # mail.scipy.org
 
 Hosted at Rackspace (23.253.247.54)
