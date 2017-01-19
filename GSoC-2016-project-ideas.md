@@ -47,6 +47,15 @@ Optionally, if there's time left, these methods could be used to compute Hesse a
 - Related reading: https://github.com/scipy/scipy/issues/2035
 
 
+### Improve the parabolic cylinder functions
+
+The parabolic cylinder functions are a family of special functions that have applications in PDEs and quadratures. SciPy has implementations of these functions (`special.pbdv`, `special.pbvv`, and `special.pbwa`), but significantly improved implementations are possible thanks to research advances in the last several years. The project would be to study a sequence of papers by Gil, Segura, and Temme and implement their algorithm for the parabolic cylinder functions from scratch in Cython.
+
+- Required knowledge: Cython, enough comfort with mathematics to learn about asymptotics and quadrature
+- Difficulty level: intermediate
+- Potential mentors: Josh Wilson
+- Related reading: https://dl.acm.org/citation.cfm?doid=1132973.1132978 (Only look at the paper! The license for the source code is incompatible with SciPy.)
+
 ### Your own idea
 
 The above projects are just suggestions --- it is also very good to suggest a project idea of your own if you have something in mind that you want to do. Ask people on the [mailing list](http://scipy.org/scipylib/mailing-lists.html) for suggestions in this case.
