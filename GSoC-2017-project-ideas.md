@@ -59,6 +59,19 @@ This project will likely also require making changes in ``numpy.testing``.
 - Potential mentors: Evgeni Burovski
 
 
+### Improve support for B-splines
+
+Recently a new ``BSpline`` class was added in SciPy.  This opened the way for many
+possible improvements and new features for working with splines.
+See https://github.com/scipy/scipy/issues/6730 and
+https://github.com/scipy/scipy/issues/6710 for a list of possible sub-projects
+of ranging difficulty. This project will require a student to be able to read
+relevant literature and get an understanding of the math.
+
+- Required knowledge: Python, Cython
+- Difficulty level: intermediate
+- Potential mentors: Evgeni Burovski
+
 ### Your own idea
 
 The above projects are just suggestions --- it is also very good to suggest a project idea of your own if you have something in mind that you want to do. Ask people on the [mailing list](http://scipy.org/scipylib/mailing-lists.html) for suggestions in this case.
