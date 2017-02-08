@@ -28,6 +28,8 @@ Numerical derivative calculation methods are a set of core scientific numerical 
 The project would be roughly (1) familiarise yourself with the code and methods in `numdifftools` and `statsmodels` (and maybe look at equivalent packages in other languages), (2) define the API, specifically broadcasting behavior, to make sure it covers all major use cases efficiently, (3) implement `scipy.diff`, including tests and docs.
 Optionally, if there's time left, these methods could be used to compute Hesse and covariance matrices and fit parameter error in `scipy.optimize` or other packages like `statsmodels` or `lmfit` if they are considered out of scope for `scipy.optimize` for some reason.
 
+A private implementation of an important function that can be built upon (``approx_derivative``, see https://github.com/scipy/scipy/issues/6026) is already present in SciPy. 
+
 - Required knowledge: Python, numerical derivatives
 - Difficulty level: intermediate
 - Potential mentors: 
