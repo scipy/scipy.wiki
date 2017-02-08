@@ -45,6 +45,20 @@ The parabolic cylinder functions are a family of special functions that have app
 - Potential mentors: Josh Wilson
 - Related reading: https://dl.acm.org/citation.cfm?doid=1132973.1132978 (Only look at the paper! The license for the source code is incompatible with SciPy.)
 
+### Make the SciPy test suite work with pytest
+
+SciPy currently uses ``nose`` for its test suite.  ``nose`` is not being maintained anymore, 
+and migrating the test suite so it works with ``pytest`` as well is important for future-proofing.
+Ideally as a result the test suite can be run with either of ``nose`` and ``pytest`` with all the bells and
+whistles, with fast/slow/xslow tests, skipifs and knownfailures.
+
+This project will likely also require making changes in ``numpy.testing``.
+
+- Required knowledge: Python
+- Difficulty level: easy
+- Potential mentors: Evgeni Burovski
+
+
 ### Your own idea
 
 The above projects are just suggestions --- it is also very good to suggest a project idea of your own if you have something in mind that you want to do. Ask people on the [mailing list](http://scipy.org/scipylib/mailing-lists.html) for suggestions in this case.
