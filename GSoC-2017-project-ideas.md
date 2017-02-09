@@ -56,7 +56,7 @@ This project will likely also require making changes in ``numpy.testing``.
 
 - Required knowledge: Python
 - Difficulty level: easy
-- Potential mentors: Evgeni Burovski
+- Potential mentors: Evgeni Burovski, Ralf Gommers
 
 
 ### Improve support for B-splines
@@ -70,7 +70,7 @@ relevant literature and get an understanding of the math.
 
 - Required knowledge: Python, Cython
 - Difficulty level: intermediate
-- Potential mentors: Evgeni Burovski
+- Potential mentors: Evgeni Burovski, Ralf Gommers
 
 ### Your own idea
 
