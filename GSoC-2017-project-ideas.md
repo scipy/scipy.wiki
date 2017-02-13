@@ -32,7 +32,7 @@ A private implementation of an important function that can be built upon (``appr
 
 - Required knowledge: Python, numerical derivatives
 - Difficulty level: intermediate
-- Potential mentors: 
+- Potential mentors: Matt Haberland, Ralf Gommers
 - Related reading: https://github.com/scipy/scipy/issues/2035, https://github.com/scipy/scipy/wiki/Proposal:-add-finite-difference-numerical-derivatives-as-scipy.diff
 
 
