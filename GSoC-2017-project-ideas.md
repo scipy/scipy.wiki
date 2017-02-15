@@ -21,6 +21,19 @@ Start on your proposal early, post a draft to the mailing list and iterate based
 
 ## SciPy Project ideas
 
+### Make the SciPy test suite work with pytest
+
+SciPy currently uses ``nose`` for its test suite.  ``nose`` is not being maintained anymore, 
+and migrating the test suite so it works with ``pytest`` as well is important for future-proofing.
+Ideally as a result the test suite can be run with either of ``nose`` and ``pytest`` with all the bells and
+whistles, with fast/slow/xslow tests, skipifs and knownfailures. Further improvements like easily identifying tests that are too slow [gh-6989](https://github.com/scipy/scipy/issues/6989#issuecomment-279668168) should be feasible as well for a good student.
+
+This project will likely also require making changes in ``numpy.testing``.
+
+- Required knowledge: Python
+- Difficulty level: easy
+- Potential mentors: Evgeni Burovski, Ralf Gommers
+
 
 ### Implement scipy.diff (numerical differentiation)
 
@@ -44,19 +57,6 @@ The parabolic cylinder functions are a family of special functions that have app
 - Difficulty level: intermediate
 - Potential mentors: Josh Wilson
 - Related reading: https://dl.acm.org/citation.cfm?doid=1132973.1132978 (Only look at the paper! The license for the source code is incompatible with SciPy.)
-
-### Make the SciPy test suite work with pytest
-
-SciPy currently uses ``nose`` for its test suite.  ``nose`` is not being maintained anymore, 
-and migrating the test suite so it works with ``pytest`` as well is important for future-proofing.
-Ideally as a result the test suite can be run with either of ``nose`` and ``pytest`` with all the bells and
-whistles, with fast/slow/xslow tests, skipifs and knownfailures.
-
-This project will likely also require making changes in ``numpy.testing``.
-
-- Required knowledge: Python
-- Difficulty level: easy
-- Potential mentors: Evgeni Burovski, Ralf Gommers
 
 
 ### Improve support for B-splines
