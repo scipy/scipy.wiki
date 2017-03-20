@@ -45,6 +45,10 @@ Mailing lists maintained:
 - Scipy-organizers	Discussion of the organizing of the SciPy conference
 - Scipy-svn	[no description available]
 - Scipy-tickets	[no description available]
+
+
+# Mailing-lists on python.org
+
 - SciPy-User	SciPy Users List
 
 # conference.scipy.org
