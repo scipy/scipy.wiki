@@ -29,27 +29,27 @@ Services:
 Mailing lists maintained:
 - Announce	[no description available]
 - APUG	Austin Python Users Group
-- AstroPy	Astronomical Python mailing list
-- IPython-dev	IPython developers list
 - Ipython-tickets	[no description available]
 - IPython-User	Discussions about using IPython. http://ipython.org
 - Mailman	[no description available]
 - Nipy-devel	NIPY Developer's List
-- NumPy-Discussion	Discussion of Numerical Python
 - NumPy-Refactor	[no description available]
 - NumPy-Refactor-Git	[no description available]
-- Numpy-svn	[no description available]
 - NumPy-Tickets	[no description available]
 - Pyxg	[no description available]
-- SciPy-Dev	SciPy Developers List
-- Scipy-organizers	Discussion of the organizing of the SciPy conference
-- Scipy-svn	[no description available]
 - Scipy-tickets	[no description available]
 
 
 # Mailing-lists on python.org
+- AstroPy	Astronomical Python mailing list
+- IPython-dev	IPython developers list
+- NumPy-Discussion	Discussion of Numerical Python
+- Numpy-svn	[no description available]
 
 - SciPy-User	SciPy Users List
+- Scipy-svn	[no description available]
+- Scipy-organizers	Discussion of the organizing of the SciPy conference
+- SciPy-Dev	SciPy Developers List
 
 # conference.scipy.org
 
