@@ -2,14 +2,14 @@ Motivation
 ----------
 
 SciPy relies extensively on LAPACK and BLAS libraries and for that reason the SciPy building process involves linking to these Fortran sources. 
-While building NumPy/SciPy is still a quite problematic area in Windows systems for the average users, the situation for Linux and OSX systems is almost straightforward if the documentation is followed. In the building procedure  for OSX systems, many users rely on the readily-provided Accelerate Framework by Apple, which among other tools, includes LAPACK and BLAS libraries.
+While building NumPy/SciPy is still a quite problematic area in Windows systems for the average users, the situation for Linux and OSX systems is quite the opposite if the documentation is followed. In the building procedure  for OSX systems, many users rely on the readily-provided Accelerate Framework by Apple, which among other tools, includes LAPACK and BLAS libraries.
 
-Recently, this convenience that many still enjoy for OSX systems has become a bottleneck for the SciPy development team for various reasons, mainly for the following: 
+Recently, this convenience that many still enjoy for OSX systems, has become a bottleneck for the SciPy development team for various reasons, mainly for the following: 
 
 - There is absolutely no support for Accelerate from the Apple side. There is also no reply or accepted/rejected flag for bug reports.
 - The LAPACK and BLAS libraries are outdated by about a decade (current the LAPACK version is 3.7.1 vs. Accelerate's 3.2.1 from 2009)
-- Due to lack of up-to-date maintenance, the Accelerate framework bugs are difficult to discover/blame.
-- The new features to-be-added to SciPy is blocked by the absence of new routines introduced in LAPACK/BLAS libraries.
+- Due to the lack of maintenance, the Accelerate framework bugs are difficult to discover/blame.
+- The new features to-be-added to SciPy are blocked by the absence of routines introduced in later versions LAPACK/BLAS libraries.
 - Known issues/deprecations of LAPACK/BLAS need to be addressed at the SciPy level since later fixes can't be incorporated which adds complication for build processes.
 
 Therefore, alternative build options for OSX is being sought after. This document is a summary of various discussions, mainly under [gh-6051](https://github.com/scipy/scipy/pull/6051).  
@@ -26,7 +26,7 @@ For any alternative building process, Accelerate (or parts of) needs to be overs
 
 ### Drop Accelerate support completely
 
-**Pros**: can move to LAPACK 3.y.z, can remove Accelerate patching in ``scipy._build_utils``
+**Pros**: can move to LAPACK x.y.z, can remove Accelerate patching in ``scipy._build_utils``
 
 **Cons**: some people want to use Accelerate for performance reasons (*citation needed*). We force users to install another BLAS/LAPACK which is not easy right now. This could be addressed by packaging OpenBLAS as a wheel, but that's a significant amount of work too. 
 
@@ -45,6 +45,10 @@ The actual discussion is difficult to summarize and needs to be read through in 
 - Just bundling missing + broken routines: https://github.com/scipy/scipy/pull/6051#issuecomment-225431600
 
 and other possible options. 
+
+**Pros**: Still utilize Accelarete for build convenience selectively.
+
+**Cons**: Issues such as Integer overflow ([gh-7131](https://github.com/scipy/scipy/pull/7131)) is even present in fundamental BLAS functions like `*GEMM`. Even if we build LAPACK on top of Accelerate's CBLAS, it will still possibly be unstable and do not shield SciPy from further bugs in Accelerate.
 
 ## Other considerations
 
