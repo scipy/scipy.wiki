@@ -22,7 +22,7 @@ For any alternative building process, Accelerate (or parts of) needs to be overs
 
 **Pros**: least effort, building/installing SciPy on OS X is easy.
 
-**Cons**: cannot make use of recently introduced functionality in LAPACK (e.g. [gh-6831](https://github.com/scipy/scipy/pull/6831)) or fix bugs that are due to Accelerate (e.g. [gh-7131](https://github.com/scipy/scipy/pull/7131)). Internal LAPACK deprecations create extra maintenance efforts across different versions (e.g., [#5266](https://github.com/scipy/scipy/issues/5266))
+**Cons**: cannot make use of recently introduced functionality in LAPACK (e.g. [gh-6831](https://github.com/scipy/scipy/pull/6831)) or fix bugs that are due to Accelerate (e.g. [gh-7131](https://github.com/scipy/scipy/pull/7131), [#7050](https://github.com/scipy/scipy/issues/7500)). Internal LAPACK deprecations create extra maintenance efforts across different versions (e.g., [#5266](https://github.com/scipy/scipy/issues/5266))
 
 ### Drop Accelerate support completely
 
