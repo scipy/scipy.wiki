@@ -60,6 +60,12 @@ See https://github.com/scipy/scipy/pull/6051#issuecomment-265656371
 
 MKL also uses a g77 ABI, see https://github.com/scipy/scipy/pull/6051#issuecomment-225431914 
 
+### NumPy-related Impact
+
+The scenario in which SciPy drops support for Accelerate but NumPy stays with it, has not been discussed yet.
+
+There is also some discomfort raised in the NumPy mailing list about linking to Accelerate. A blocking issue example has been provided about multiprocessing which can be read [in this mailing list thread (with a quote from Apple)](https://mail.scipy.org/pipermail/numpy-discussion/2012-August/063589.html).
+
 ## Rejected alternatives
 
 Dropping all of LAPACK into SciPy (see https://github.com/scipy/scipy/pull/6051#issuecomment-266380190).
