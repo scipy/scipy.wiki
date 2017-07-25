@@ -6,17 +6,25 @@ While building NumPy/SciPy is still a quite problematic area in Windows systems 
 
 Recently, this convenience that many still enjoy for OSX systems, has become a bottleneck for the SciPy development team for various reasons, mainly for the following: 
 
-- There is absolutely no support for Accelerate from the Apple side. There is also no reply or accepted/rejected flag for bug reports.
-- The LAPACK and BLAS libraries are outdated by about a decade (current the LAPACK version is 3.7.1 vs. Accelerate's 3.2.1 from 2009)
-- Due to the lack of maintenance, the Accelerate framework bugs are difficult to discover/blame.
+- Apple support for Accelerate (as for other Apple code) is opaque.  Bug reports, and replies to reports, are [private to the Apple engineers](https://developer.apple.com/bug-reporting/).  As a result we find ourselves having to patch around bugs that are due to Accelerate (e.g. [gh-7131](https://github.com/scipy/scipy/pull/7131), [#7050](https://github.com/scipy/scipy/issues/7050)). Because of the opaque support process, the Accelerate framework bugs are difficult to discover/blame.
+- The APIs implemented by the LAPACK and BLAS libraries are outdated by about a decade.  Currently the LAPACK version is 3.7.1 vs. Accelerate's 3.2.1 from 2009.  This is an issue because Scipy cannot make use of recently introduced functionality in LAPACK (e.g. [gh-6831](https://github.com/scipy/scipy/pull/6831), [#7500](https://github.com/scipy/scipy/issues/7500)). Internal LAPACK deprecations create extra maintenance efforts across different versions (e.g., [#5266](https://github.com/scipy/scipy/issues/5266)).
 - The new features to-be-added to SciPy are blocked by the absence of routines introduced in later versions LAPACK/BLAS libraries.
 - Known issues/deprecations of LAPACK/BLAS need to be addressed at the SciPy level since later fixes can't be incorporated which adds complication for build processes.
 
-Therefore, alternative build options for OSX is being sought after. This document is a summary of various discussions, mainly under [gh-6051](https://github.com/scipy/scipy/pull/6051).  
+We have thus far defaulted to maintaining Accelerate support because:
+
+- Accelerate is present on every Mac, meaning that we do not have to install other libraries in order to build Numpy.
+- It appears to be optimized for the hardware it is running on.
+- At least by reputation, Accelerate has top-of-range or competitive performance.
+- [Some users](http://vtk.1045678.n5.nabble.com/VTK-and-Python-on-OS-X-El-Capitan-tp5734265p5734280.html) want Accelerate support specifically, usually because they believe it gives the best performance.
+
+We might be getting to the point where the cons outweigh the pros.  We are therefore considering alternative build options for OSX. This document is a summary of various discussions, mainly under [gh-6051](https://github.com/scipy/scipy/pull/6051).  
 
 For any alternative building process, Accelerate (or parts of) needs to be overshadowed (See [gh-2620](https://github.com/scipy/scipy/pull/7131) for a similar attempt which was cancelled). 
 
 ## Options
+
+See also discussion at [OpenBLAS for OSX numpy thread](https://mail.python.org/pipermail/numpy-discussion/2016-June/075681.html) continued [here](https://mail.python.org/pipermail/numpy-discussion/2016-July/075700.html).
 
 ### Keep supporting Accelerate as we do now
 
@@ -30,13 +38,7 @@ For any alternative building process, Accelerate (or parts of) needs to be overs
 
 **Cons**: some people want to use Accelerate for performance reasons (*citation needed*). We force users to install another BLAS/LAPACK which is not easy right now. This could be addressed by packaging OpenBLAS as a wheel, but that's a significant amount of work too. 
 
-In particular, these are the questions to address
-
->   - Build and link the library (the easy part)
->   - How do we distribute a binary library using a binary wheel?
->   - In which location do we install the library?
->   - How do we modify the build process to use this library, given that all incantations for linking with Accelerate is upstream in NumPy?
-
+Shipping a Numpy / OpenBLAS wheel is relatively trivial, using the existing [multibuild](https://github.com/matthew-brett/multibuild) / [delocate](https://github.com/matthew-brett/delocate) machinery - see [this diff](https://github.com/matthew-brett/numpy-wheels/commit/a282d4fb41aadad10ad4961343548ab9da085eae) for the kind of changes required.  The Delocate program copies the OpenBLAS library into the Numpy wheel.
 
 ### Keep using Accelerate BLAS but shadow LAPACK
 
