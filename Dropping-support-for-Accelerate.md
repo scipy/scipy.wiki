@@ -36,7 +36,7 @@ See also discussion at [OpenBLAS for OSX numpy thread](https://mail.python.org/p
 
 **Pros**: can move to LAPACK x.y.z, can remove Accelerate patching in ``scipy._build_utils``
 
-**Cons**: some people want to use Accelerate for performance reasons (*citation needed*). We force users to install another BLAS/LAPACK which is not easy right now. This could be addressed by packaging OpenBLAS as a wheel, but that's a significant amount of work too. 
+**Cons**: some people want to use Accelerate for performance reasons (see above). We force users to install another BLAS/LAPACK which is not easy right now. This could be addressed by shipping OpenBLAS with the Scipy wheel, or by packaging OpenBLAS as a wheel.  Packaging OpenBLAS as a wheel is a significant amount of work, because the specification for native library wheels has not been agreed or implemented - see [this PR of the spec](https://github.com/pypa/wheel-builders/pull/2). 
 
 Shipping a Numpy / OpenBLAS wheel is relatively trivial, using the existing [multibuild](https://github.com/matthew-brett/multibuild) / [delocate](https://github.com/matthew-brett/delocate) machinery - see [this PR](https://github.com/MacPython/numpy-wheels/pull/1) for the changes required.  The Delocate program copies the OpenBLAS library into the Numpy wheel.
 
