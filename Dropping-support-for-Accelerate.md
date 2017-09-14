@@ -48,15 +48,58 @@ The actual discussion is difficult to summarize and needs to be read through in 
 
 and other possible options. 
 
-**Pros**: Still utilize Accelarete for build convenience selectively.
+**Pros**: Still utilize Accelerate for build convenience selectively.
 
 **Cons**: Issues such as Integer overflow ([gh-7131](https://github.com/scipy/scipy/pull/7131)) is even present in fundamental BLAS functions like `*GEMM`. Even if we build LAPACK on top of Accelerate's CBLAS, it will still possibly be unstable and do not shield SciPy from further bugs in Accelerate.
 
 ## Other considerations
 
-### Which minimum LAPACK version to support
+### Which minimum LAPACK version to support?
 
-See https://github.com/scipy/scipy/pull/6051#issuecomment-265656371
+We've always used the guideline that the BLAS/LAPACK versions shipped with the
+most popular Linux distributions should be supported until the distribution
+becomes end-of-life.  The LAPACK versions shipped with the oldest not yet
+end-of-life distributions are:
+
+- Debian 7 (Wheezy): 3.4.1
+- Ubuntu 14.04 LTS: 3.5.0
+- Fedora 25: 3.6.1
+- CentOS 7: 3.4.2
+
+There are three BLAS/LAPACK libraries that we support on all platforms:
+
+- Intel MKL 11.3: 3.6
+- OpenBLAS 0.2.20: 3.7.0
+- ATLAS 3.10.3: 3.6.1
+
+Supporting those old Linux distributions can be important, because users often
+have to work on clusters running such distributions.  They can build the latest
+SciPy version, and we'd like them to be able to do that without also having to
+build a LAPACK library by themselves (that tends to be harder).
+
+Therefore it makes sense to now move to 3.4.1 as the minimum supported version.
+However, there's a couple of arguments we may want to not support Linux
+distributions till their end-of-life:
+
+1. It means we'll always be many years behind the latest LAPACK. E.g. CentOS 7
+   is supported until 2020, and has LAPACK 3.4.1 from 2012.
+2. On OS X and Windows we will require users to install a LAPACK library
+   themselves.  If they can deal with it, then Linux users can too.
+3. OpenBLAS has become stable enough for general use, and is *much* easier to
+   compile than ATLAS.
+4. We're going to have to provide OpenBLAS wheels for OS X users.  If we do
+   that, then we can also provide ``manylinux`` wheels.
+
+Those seem like compelling arguments for a more aggressive update strategy, and
+require at least 3.5.0 or 3.6.0.  Another downside is that we will be making a
+lot of install instructions out in the wild obsolete (they will all have
+something like ``sudo apt-get install libatlas-dev``).
+
+A final consideration could be our continuous integration needs.  TravisCI runs
+Ubuntu LTS, so provides 3.5.0.  It's a minor issue compared with all the other
+considerations though - easy enough to build 3.6.0 once and download it (or
+grab it from the cache) for each CI run.
+
 
 ### ABI issues with shadowing
 
