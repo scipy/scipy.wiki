@@ -68,6 +68,7 @@ end-of-life distributions are:
 
 There are three BLAS/LAPACK libraries that we support on all platforms:
 
+- Intel MKL 11.1.4 (latest supported MKL version for Python 2.7 on Windows, see https://github.com/scipy/scipy/pull/6051#issuecomment-329542591): 3.4.0 
 - Intel MKL 11.3: 3.6
 - OpenBLAS 0.2.20: 3.7.0
 - ATLAS 3.10.3: 3.6.1
@@ -77,7 +78,6 @@ have to work on clusters running such distributions.  They can build the latest
 SciPy version, and we'd like them to be able to do that without also having to
 build a LAPACK library by themselves (that tends to be harder).
 
-Therefore it makes sense to now move to 3.4.1 as the minimum supported version.
 However, there's a couple of arguments we may want to not support Linux
 distributions till their end-of-life:
 
@@ -95,11 +95,12 @@ require at least 3.5.0 or 3.6.0.  Another downside is that we will be making a
 lot of install instructions out in the wild obsolete (they will all have
 something like ``sudo apt-get install libatlas-dev``).
 
-A final consideration could be our continuous integration needs.  TravisCI runs
+Another consideration could be our continuous integration needs.  TravisCI runs
 Ubuntu LTS, so provides 3.5.0.  It's a minor issue compared with all the other
 considerations though - easy enough to build 3.6.0 once and download it (or
 grab it from the cache) for each CI run.
 
+However, the most important factor seems to be MKL. MKL needs to be supported for all Python versions we support, because it's the default LAPACK used on Windows with Anaconda, Canopy, etc. Because MKL + Python 2.7 (needs MSVC 2008) only supports LAPACK 3.4.0, that is the highest we can bump the minimum supported version to.
 
 ### ABI issues with shadowing
 
