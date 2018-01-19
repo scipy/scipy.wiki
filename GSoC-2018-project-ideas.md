@@ -56,7 +56,7 @@ The aim of this project is to create a module which will allow to conveniently d
    2. Finding a rotation which gives the best match between the set of vectors measured in two frames [5].
    3. "Cubic spline" interpolation for the set of orientations [6].
    4. Optimal "averaging" of orientations [7].
-   5. Orthogonalization of a 3x3 matrix, one of simpler approaches described in [8].
+   5. Orthogonalization of a 3x3 matrix, one of simpler approaches is described in [8].
 
 #### References
 
