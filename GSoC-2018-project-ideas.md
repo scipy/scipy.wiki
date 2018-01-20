@@ -41,7 +41,7 @@ Other widely used methods for subspace embedding (like the Johnson-Lindenstrauss
 #### Description
 There are several ways to represent a rotation in 3-dimensional space: Euler angles, direction cosine (or rotation) matrices (DCM), quaternions, rotation vectors and some others. Different representations are preferable in different scenarios and there exists a correspondence between all of them. You can find a good overview in [1] and a more comprehensive treatment in [2]. Note that there are many different conventions in this field, one of which should be chosen and described properly. Also note that "rotation" and "orientation" can be used interchangeably: an orientation between two frames is determined by a rotation required to superimpose one frame onto another.
 
-The aim of this project is to create a module which will allow to conveniently describe, apply and compose rotations. The proposed module name is `scipy.spatial.rotation`. The content of this module is preliminarily seen as follows:
+The aim of this project is to create a module which will allow to conveniently describe, apply and compose rotations. The proposed module name is `scipy.spatial.rotation` or if are looking for wider perspectives `scipy.spatial.transform`. The content of this module is preliminarily seen as follows:
 
 1. The main class of the module may be called `Rotation`. 
    1. It should represent an arbitrary rotation or several rotations (i.e. we should aim for vectorized approach for efficiency). 
@@ -57,6 +57,7 @@ The aim of this project is to create a module which will allow to conveniently d
    3. "Cubic spline" interpolation for the set of orientations [6].
    4. Optimal "averaging" of orientations [7].
    5. Orthogonalization of a 3x3 matrix, one of simpler approaches is described in [8].
+   6. Uniform random sampling of rotations. One way to achieve this is to sample quaternions as unit vectors distributed uniformly on a unit sphere in 4D.
 
 #### References
 
