@@ -1,3 +1,6 @@
+**Note: these hangouts have not happened (after the first one) - not enough bandwidth to schedule and call in, with people being busy and in almost every time zone in the world. We may get back to them in the future.**
+
+
 This page has details for, and links to meeting minutes of, video conferences about SciPy development topics. We aim to have these once every 6-8 weeks, starting Oct 2016.
 
 ## 14 Oct 2016
