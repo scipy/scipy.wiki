@@ -14,7 +14,7 @@ We expect from students that they're at least comfortable with Python (intermedi
 
 ### Getting started on SciPy
 
-Potential candidates should to take a look at [the guidelines on how to contribute to Scipy](http://scipy.github.io/devdocs/hacking.html). Making a small enhancement/bugfix/documentation fix/etc (does not need to be related to your proposal) to Scipy before applying for the GSoC is a hard requirement; it can help you get some idea how things will work during GSoC. 
+Potential candidates should take a look at [the guidelines on how to contribute to Scipy](http://scipy.github.io/devdocs/hacking.html). Making a small enhancement/bugfix/documentation fix/etc (does not need to be related to your proposal) to Scipy before applying for the GSoC is a hard requirement; it can help you get some idea how things will work during GSoC. 
 
 Start on your proposal early, post a draft to the mailing list and iterate based on the feedback you receive. This will not only improve the quality of your proposal, but also help you find a suitable mentor.
 
