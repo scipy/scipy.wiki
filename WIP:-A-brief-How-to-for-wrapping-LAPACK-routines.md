@@ -98,12 +98,42 @@ The `argone, argtwo` are basically the arguments that f2py uses to pass to the F
         integer intent(in):: x
         integer intent(in):: a = 4*x
         integer intent(in):: b = MAX(1,x)
+        double 
         integer intent(out):: c
 
     end subroutine myrout
 
-Ignore those extras  for a moment that we have injected just to make the example believable. The key point is that even though underlying LAPACK function does not use `x` it has to show up in the wrapper arguments. Hence every variable appears in the wrapper signature.
+Ignore those extra lines that we have injected just to make the example believable for a moment. The key point is that even though underlying LAPACK function does not use `x` it has to show up in the wrapper arguments. Hence every variable appears in the wrapper signature.
 
 # Type and Call Specifications
+
+Here again we go through the basic call and type specs that might be needed. Take the previous example
+
+    subroutine myrout(a,b,c,x,n)
+
+        callstatement (*f2py_func)(&a,&b,&c,arr,&n)
+        callprotoargument int*,int*,int*,complex_double*,int*
+
+        integer intent(in):: x
+        integer intent(in):: a = 4*x
+        integer intent(in):: b = MAX(1,x)
+        double complex intent(in), dimension(n):: arr
+        integer intent(hide),depend(arr):: n=len(arr)
+        integer intent(out):: c
+
+    end subroutine myrout
+
+## `callstatement` and `callprotoargument`
+
+Here the `callstatement` describes the way the underlying routine should be called and involves usually &references. There are certain details that requires quite some pass-by-reference / pass-by-pointer introduction thus we'll just touch these issues. If this line is omitted `f2py` would actually try to guess the actual function signature by guessing and it is not always the correct signature. So it is a good practice to actually give a signature manually to keep things transparent. For further details, we refer to the `f2py` documentation. This part requires a bit deeper understanding of C and f2py internals hence we would just give rough guideline which in most cases would be sufficient. For scalars, chars you can refer to them by adding `&` prefix and for all other arrays you just use the variable name as have shown above. If there is a mistake, the compiler often gives an accurate information about the mismatches thus it is relatively easy to catch and fix these.
+
+`callprotoargument` is also the type specifications for the arguments. and all are pointer-to-(int,double etc.) declarations.
+
+One thing to notice that the `callprotoargument` uses the C-like type declarations while the body of the wrapper uses FORTRAN-like declarations (see the first items at each line in the body). Actually this is the reason for the shorthand notations `<ftype>`,`<ctype>` and so on.
+
+## Type declarations in the body
+
+
+
 
 # Testing the wrapped LAPACK routine
