@@ -14,5 +14,7 @@
 
 ## Backwards incompatible changes
 
+Functions in the `ndimage` module now always return their output array. Before this most functions only returned the output array if it had been allocated by the function, and would return `None` if it had been provided by the user.
+
 
 ## Other changes
