@@ -53,7 +53,7 @@ The aim of this project is to create a module which will allow to conveniently d
    5. The main difficulty in implementing this class is to implement conversions between an arbitrary representation to/from the internal representation. There are some peculiar points.
 2. Apart from `Rotation` class we can include some useful algorithms regarding rotations. Some that I'm aware of:
    1. Interpolation between orientations using SLERP algorithm [4].
-   2. Finding a rotation which gives the best match between the set of vectors measured in two frames [5].
+   2. Finding a rotation which gives the best match between the set of vectors measured in two frames. Note that some methods produce general orthogonal transformations, i.e., allow reflections [5].
    3. "Cubic spline" interpolation for the set of orientations [6].
    4. Optimal "averaging" of orientations [7].
    5. Orthogonalization of a 3x3 matrix, one of simpler approaches is described in [8].
