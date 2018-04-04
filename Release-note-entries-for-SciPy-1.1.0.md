@@ -10,7 +10,7 @@
 
 ### ``scipy.optimize`` improvements
 
-The method ``trust-constr`` have been added to the function ``scipy.optimize.minimize``. The method switches between two implementations depending on the problem definition. For equality constrained problems it is an implementation of a trust-region sequential quadratic programming solver and, when inequality constraints  are imposed, it swiches to a trust-region interior point method. Both methods are appropriate for large scale problems. Quasi-Newton options ``BFGS`` and ``SR1`` were implemented and can be use to approximate second order derivatives for this new method. Also, finite-differences can be used to approximate either first-order or second order derivatives.
+The method ``trust-constr`` have been added to the function ``scipy.optimize.minimize``. The method switches between two implementations depending on the problem definition. For equality constrained problems it is an implementation of a trust-region sequential quadratic programming solver and, when inequality constraints  are imposed, it swiches to a trust-region interior point method. Both methods are appropriate for large scale problems. Quasi-Newton options ``BFGS`` and ``SR1`` were implemented and can be use to approximate second order derivatives for this new method. Also, finite-differences can be used to approximate either first-order or second-order derivatives.
 
 
 ## Deprecated features
