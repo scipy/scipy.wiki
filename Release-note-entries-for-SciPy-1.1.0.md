@@ -5,89 +5,141 @@
 # SciPy 1.1 release notes
 
 SciPy 1.1.0 is the culmination of X months of hard work. It contains
-many new features, numerous bug-fixes, improved test coverage and
-better documentation.  There have been a number of deprecations and
-API changes in this release, which are documented below.  All users
-are encouraged to upgrade to this release, as there are a large number
-of bug-fixes and optimizations.  Before upgrading, we recommend that users
-check that their own code does not use deprecated SciPy functionality
-(to do so, run your code with ``python -Wd`` and check for
-``DeprecationWarning`` s).  Our development attention will now shift to
-bug-fix releases on the 1.0.x branch, and on adding new features on the
-master branch.
-
+many new features, numerous bug-fixes, improved test coverage and better
+documentation. There have been a number of deprecations and API changes
+in this release, which are documented below. All users are encouraged to
+upgrade to this release, as there are a large number of bug-fixes and
+optimizations. Before upgrading, we recommend that users check that
+their own code does not use deprecated SciPy functionality (to do so,
+run your code with `python -Wd` and check for `DeprecationWarning` s).
+Our development attention will now shift to bug-fix releases on the
+1.1.x branch, and on adding new features on the master branch.
 
 This release requires Python 2.7 or 3.4+ and NumPy 1.8.2 or greater.
 
+This release has improved but not necessarily 100% compatibility with
+the [PyPy](https://pypy.org/) Python implementation. For running on
+PyPy, PyPy 6.0+ and Numpy 1.15.0+ are required.
 
-## New features
+New features
+------------
 
-### `scipy.integrate` improvements
+### scipy.integrate improvements
 
-The argument ``tfirst`` has been added to the function
-`scipy.integrate.odeint`.  This allows `odeint` to use the same
-user functions as `scipy.integrate.solve_ivp` and `scipy.integrate.ode`
-without the need for wrapping them in a function that swaps the first
-two arguments.
+The argument `tfirst` has been added to the function
+scipy.integrate.odeint. This allows odeint to use the same user
+functions as scipy.integrate.solve\_ivp and scipy.integrate.ode without
+the need for wrapping them in a function that swaps the first two
+arguments.
 
+Error messages from `quad()` are now clearer.
 
-### `scipy.linalg` improvements
+### scipy.linalg improvements
 
-The function `scipy.linalg.ldl` has been added for factorization of
+The function scipy.linalg.ldl has been added for factorization of
 indefinite symmetric/hermitian matrices into triangular and block
 diagonal matrices.
 
+Python wrappers for LAPACK `sygst`, `hegst` added in
+`scipy.linalg.lapack`.
 
-### `scipy.misc` improvements
+Added scipy.linalg.null\_space, scipy.linalg.cdf2rdf,
+scipy.linalg.rsf2csf.
 
-An electrocardiogram has been added as an example dataset for a one-dimensional signal. It can be accessed through `scipy.misc.electrocardiogram`.
+### scipy.misc improvements
 
+An electrocardiogram has been added as an example dataset for a
+one-dimensional signal. It can be accessed through
+scipy.misc.electrocardiogram.
 
-### `scipy.optimize` improvements
+### scipy.optimize improvements
 
-The method `trust-constr` has been added to the function `scipy.optimize.minimize`. The method switches between two implementations depending on the problem definition. For equality constrained problems it is an implementation of a trust-region sequential quadratic programming solver and, when inequality constraints  are imposed, it swiches to a trust-region interior point method. Both methods are appropriate for large scale problems. Quasi-Newton options `BFGS` and `SR1` were implemented and can be use to approximate second order derivatives for this new method. Also, finite-differences can be used to approximate either first-order or second-order derivatives.
+The method trust-constr has been added to the function
+scipy.optimize.minimize. The method switches between two implementations
+depending on the problem definition. For equality constrained problems
+it is an implementation of a trust-region sequential quadratic
+programming solver and, when inequality constraints are imposed, it
+swiches to a trust-region interior point method. Both methods are
+appropriate for large scale problems. Quasi-Newton options BFGS and SR1
+were implemented and can be use to approximate second order derivatives
+for this new method. Also, finite-differences can be used to approximate
+either first-order or second-order derivatives.
 
+Random-to-Best/1/bin and Random-to-Best/1/exp mutation strategies were
+added to scipy.optimize.differential\_evolution as 'randtobest1bin'
+and 'randtobest1exp', respectively. Note: These names were already in
+use but implemented a different mutation strategy. See [Backwards
+incompatible changes](#backwards-incompatible-changes), below. The
+`init` keyword for the scipy.optimize.differential\_evolution function
+can now accept an array. This array allows the user to specify the
+entire population.
 
-### `scipy.signal` improvements
+Minor improvements in scipy.optimize.basinhopping.
 
-Three new functions for peak finding in one-dimensional arrays were added.
-`scipy.signal.find_peaks` searches for peaks (local maxima) based on simple value
-comparison of neighbouring samples and returns those peaks whose properties match
-optionally specified conditions for their height, prominence, width, threshold
-and distance to each other. `scipy.signal.peak_prominences` and
-`scipy.signal.peak_widths` can directly calculate the prominences or widths of
-known peaks.
+### scipy.signal improvements
 
+Three new functions for peak finding in one-dimensional arrays were
+added. scipy.signal.find\_peaks searches for peaks (local maxima) based
+on simple value comparison of neighbouring samples and returns those
+peaks whose properties match optionally specified conditions for their
+height, prominence, width, threshold and distance to each other.
+scipy.signal.peak\_prominences and scipy.signal.peak\_widths can
+directly calculate the prominences or widths of known peaks.
 
-### `scipy.sparse` improvements
+### scipy.sparse improvements
 
-An in-place ``resize`` method has been added to all sparse matrix formats,
-which was only available for `scipy.sparse.dok_matrix` in previous releases.
+An in-place `resize` method has been added to all sparse matrix formats,
+which was only available for `scipy.sparse.dok_matrix` in previous
+releases.
 
+### scipy.special improvements
 
-### `scipy.stats` improvements
+Added Owen's T function as owens\_t.
 
-The Moyal distribution has been added as `scipy.stats.moyal`.
+Accuracy improvements in chndtr, digamma, gammaincinv, lambertw, zetac.
 
+### scipy.stats improvements
 
-## Deprecated features
+The Moyal distribution has been added as scipy.stats.moyal.
 
+Added the normal inverse Gaussian distribution as
+scipy.stats.norminvgauss.
 
-## Backwards incompatible changes
+Deprecated features
+-------------------
+
+The iterative linear equation solvers in scipy.sparse.linalg had a
+sub-optimal way of how absolute tolerance is considered. The default
+behavior will be changed in a future Scipy release to a more standard
+and less surprising one. To silence deprecation warnings, set the
+`atol=` parameter explicitly.
+
+Backwards incompatible changes
+------------------------------
 
 Previously, `scipy.linalg.orth` used a singular value cutoff value
 appropriate for double precision numbers also for single-precision
-input. The cutoff value is now tunable, and the default has been
-changed to depend on the input data precision.
+input. The cutoff value is now tunable, and the default has been changed
+to depend on the input data precision.
 
-In previous versions of Scipy, the 'randtobest1bin' and 'randtobest1exp'
-mutation strategies in `scipy.optimize.differential_evolution` were actually
-implemented using the Current-to-Best/1/bin and Current-to-Best/1/exp
-strategies, respectively. These strategies were renamed to 'currenttobest1bin'
-and 'currenttobest1exp' and the implementations of 'randtobest1bin' and
+In previous versions of Scipy, the 'randtobest1bin' and
+'randtobest1exp' mutation strategies in
+scipy.optimize.differential\_evolution were actually implemented using
+the Current-to-Best/1/bin and Current-to-Best/1/exp strategies,
+respectively. These strategies were renamed to 'currenttobest1bin' and
+'currenttobest1exp' and the implementations of 'randtobest1bin' and
 'randtobest1exp' strategies were corrected.
 
-Functions in the `ndimage` module now always return their output array. Before this most functions only returned the output array if it had been allocated by the function, and would return `None` if it had been provided by the user.
+Functions in the ndimage module now always return their output array.
+Before this most functions only returned the output array if it had been
+allocated by the function, and would return `None` if it had been
+provided by the user.
 
+Distance metrics in `scipy.spatial.distance` now require non-negative
+weights.
 
-## Other changes
+`scipy.special.loggamma` returns now real-valued result when the input
+is real-valued.
+
+Other changes
+-------------
