@@ -98,7 +98,7 @@ releases.
 
 Added Owen's T function as scipy.special.owens\_t.
 
-Accuracy improvements in chndtr, digamma, gammaincinv, lambertw, zetac.
+Accuracy improvements in `chndtr`, `digamma`, `gammaincinv`, `lambertw`, `zetac`.
 
 ### scipy.stats improvements
 
