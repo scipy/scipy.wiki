@@ -95,6 +95,11 @@ height, prominence, width, threshold and distance to each other.
 scipy.signal.peak\_prominences and scipy.signal.peak\_widths can
 directly calculate the prominences or widths of known peaks.
 
+Added ZPK versions of frequency transformations:
+`scipy.signal.bilinear_zpk`, `scipy.signal.lp2bp_zpk`,
+`scipy.signal.lp2bs_zpk`, `scipy.signal.lp2hp_zpk`,
+`scipy.signal.lp2lp_zpk`.
+
 Added `scipy.signal.windows.general_cosine` and
 `scipy.signal.windows.general_hamming`.
 
