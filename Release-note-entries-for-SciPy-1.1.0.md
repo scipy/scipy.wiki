@@ -134,6 +134,9 @@ behavior will be changed in a future Scipy release to a more standard
 and less surprising one. To silence deprecation warnings, set the
 `atol=` parameter explicitly.
 
+`scipy.signal.windows.slepian` is deprecated, replaced
+by `scipy.signal.windows.dpss`.
+
 Backwards incompatible changes
 ------------------------------
 
