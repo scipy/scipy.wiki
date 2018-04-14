@@ -83,6 +83,9 @@ incompatible changes](#backwards-incompatible-changes), below. The
 can now accept an array. This array allows the user to specify the
 entire population.
 
+Add an `adaptive` option to Nelder-Mead to use step parameters adapted to
+the dimensionality of the problem.
+
 Minor improvements in `scipy.optimize.basinhopping`.
 
 ### scipy.signal improvements
