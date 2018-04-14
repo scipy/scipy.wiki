@@ -2,7 +2,7 @@
 
 *To authors: if you're unsure about the formatting, please follow an example from https://raw.githubusercontent.com/scipy/scipy/master/doc/release/0.19.0-notes.rst*
 
-*Note also that the material on this page should be written in Markdown syntax. For literal text and routine names etc., use single backticks `like this`*
+*Note also that the material on this page should be written in Markdown syntax. For literal text and routine names etc., use single backticks `like this` --- they'll be processed into source code links as appropriate*
 
 ----
 
