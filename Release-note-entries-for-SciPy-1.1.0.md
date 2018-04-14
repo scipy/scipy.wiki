@@ -56,6 +56,11 @@ An electrocardiogram has been added as an example dataset for a
 one-dimensional signal. It can be accessed through
 scipy.misc.electrocardiogram.
 
+### scipy.ndimage improvements
+
+The routines `scipy.ndimage.binary_opening`, and `scipy.ndimage.binary_closing`
+now support masks and  different border values.
+
 ### scipy.optimize improvements
 
 The method trust-constr has been added to the function
