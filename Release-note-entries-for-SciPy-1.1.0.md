@@ -2,6 +2,8 @@
 
 *To authors: if you're unsure about the formatting, please follow an example from https://raw.githubusercontent.com/scipy/scipy/master/doc/release/0.19.0-notes.rst*
 
+----
+
 # SciPy 1.1 release notes
 
 SciPy 1.1.0 is the culmination of X months of hard work. It contains
