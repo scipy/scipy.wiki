@@ -68,8 +68,8 @@ for this new method. Also, finite-differences can be used to approximate
 either first-order or second-order derivatives.
 
 Random-to-Best/1/bin and Random-to-Best/1/exp mutation strategies were
-added to scipy.optimize.differential\_evolution as 'randtobest1bin'
-and 'randtobest1exp', respectively. Note: These names were already in
+added to scipy.optimize.differential\_evolution as `randtobest1bin`
+and `randtobest1exp`, respectively. Note: These names were already in
 use but implemented a different mutation strategy. See [Backwards
 incompatible changes](#backwards-incompatible-changes), below. The
 `init` keyword for the scipy.optimize.differential\_evolution function
