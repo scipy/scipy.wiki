@@ -155,3 +155,7 @@ is real-valued.
 
 Other changes
 -------------
+
+When building on Linux with GNU compilers, the ``.so`` Python extension
+files now hide all symbols except those required by Python, which can avoid
+problems when embedding Python.
