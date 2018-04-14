@@ -4,7 +4,7 @@
 
 ----
 
-# SciPy 1.1 release notes
+# SciPy 1.1.0 release notes
 
 SciPy 1.1.0 is the culmination of X months of hard work. It contains
 many new features, numerous bug-fixes, improved test coverage and better
