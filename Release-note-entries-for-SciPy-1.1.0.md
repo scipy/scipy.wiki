@@ -124,13 +124,13 @@ appropriate for double precision numbers also for single-precision
 input. The cutoff value is now tunable, and the default has been changed
 to depend on the input data precision.
 
-In previous versions of Scipy, the 'randtobest1bin' and
-'randtobest1exp' mutation strategies in
+In previous versions of Scipy, the `randtobest1bin` and
+`randtobest1exp` mutation strategies in
 scipy.optimize.differential\_evolution were actually implemented using
 the Current-to-Best/1/bin and Current-to-Best/1/exp strategies,
-respectively. These strategies were renamed to 'currenttobest1bin' and
-'currenttobest1exp' and the implementations of 'randtobest1bin' and
-'randtobest1exp' strategies were corrected.
+respectively. These strategies were renamed to `currenttobest1bin` and
+`currenttobest1exp` and the implementations of `randtobest1bin` and
+`randtobest1exp` strategies were corrected.
 
 Functions in the ndimage module now always return their output array.
 Before this most functions only returned the output array if it had been
