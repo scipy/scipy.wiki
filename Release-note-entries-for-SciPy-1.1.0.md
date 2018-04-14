@@ -63,27 +63,27 @@ now support masks and  different border values.
 
 ### scipy.optimize improvements
 
-The method trust-constr has been added to the function
-scipy.optimize.minimize. The method switches between two implementations
+The method `trust-constr` has been added to
+`scipy.optimize.minimize`. The method switches between two implementations
 depending on the problem definition. For equality constrained problems
 it is an implementation of a trust-region sequential quadratic
 programming solver and, when inequality constraints are imposed, it
-swiches to a trust-region interior point method. Both methods are
+switches to a trust-region interior point method. Both methods are
 appropriate for large scale problems. Quasi-Newton options BFGS and SR1
 were implemented and can be use to approximate second order derivatives
 for this new method. Also, finite-differences can be used to approximate
 either first-order or second-order derivatives.
 
 Random-to-Best/1/bin and Random-to-Best/1/exp mutation strategies were
-added to scipy.optimize.differential\_evolution as `randtobest1bin`
+added to `scipy.optimize.differential_evolution` as `randtobest1bin`
 and `randtobest1exp`, respectively. Note: These names were already in
 use but implemented a different mutation strategy. See [Backwards
 incompatible changes](#backwards-incompatible-changes), below. The
-`init` keyword for the scipy.optimize.differential\_evolution function
+`init` keyword for the `scipy.optimize.differential_evolution` function
 can now accept an array. This array allows the user to specify the
 entire population.
 
-Minor improvements in scipy.optimize.basinhopping.
+Minor improvements in `scipy.optimize.basinhopping`.
 
 ### scipy.signal improvements
 
