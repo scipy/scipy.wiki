@@ -95,6 +95,9 @@ height, prominence, width, threshold and distance to each other.
 scipy.signal.peak\_prominences and scipy.signal.peak\_widths can
 directly calculate the prominences or widths of known peaks.
 
+Added `scipy.signal.windows.general_cosine` and
+`scipy.signal.windows.general_hamming`.
+
 ### scipy.sparse improvements
 
 An in-place `resize` method has been added to all sparse matrix formats,
