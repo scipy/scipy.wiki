@@ -137,18 +137,11 @@ and less surprising one. To silence deprecation warnings, set the
 `scipy.signal.windows.slepian` is deprecated, replaced
 by `scipy.signal.windows.dpss`.
 
-The window functions in `scipy.signal` are moved to
-`scipy.signal.windows` (concerns `boxcar`, `triang`, 
-`parzen`, `bohman`, `blackman`,
-`nuttall`, `blackmanharris`, `flattop`, `bartlett`,
-`barthann`, `hamming`, `kaiser`, `gaussian`,
-`general_gaussian`, `chebwin`, `slepian`, `cosine`,
-`hann`, `exponential`, `tukey`).
-They are still available directly in `scipy.signal`,
-but this is deprecated and e.g.
-`scipy.signal.boxcar` should be replaced with                        
-`scipy.signal.windows.boxcar`, which will work also
-in previous Scipy releases.
+The window functions in `scipy.signal` are now available in
+`scipy.signal.windows`. They will remain also available in 
+the old location in the `scipy.signal` namespace  in future 
+Scipy versions. However, importing them from `scipy.signal.windows` 
+is preferred, and new window functions will be added only there.
 
 Indexing sparse matrices with floating-point numbers
 instead of integers is deprecated.
