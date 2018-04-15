@@ -150,6 +150,11 @@ but this is deprecated and e.g.
 `scipy.signal.windows.boxcar`, which will work also
 in previous Scipy releases.
 
+Indexing sparse matrices with floating-point numbers
+instead of integers is deprecated.
+
+The function `scipy.stats.itemfreq` is deprecated.
+
 Backwards incompatible changes
 ------------------------------
 
