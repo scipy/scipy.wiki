@@ -137,6 +137,19 @@ and less surprising one. To silence deprecation warnings, set the
 `scipy.signal.windows.slepian` is deprecated, replaced
 by `scipy.signal.windows.dpss`.
 
+The window functions in `scipy.signal` are moved to
+`scipy.signal.windows` (concerns `boxcar`, `triang`, 
+`parzen`, `bohman`, `blackman`,
+`nuttall`, `blackmanharris`, `flattop`, `bartlett`,
+`barthann`, `hamming`, `kaiser`, `gaussian`,
+`general_gaussian`, `chebwin`, `slepian`, `cosine`,
+`hann`, `exponential`, `tukey`).
+They are still available directly in `scipy.signal`,
+but this is deprecated and e.g.
+`scipy.signal.boxcar` should be replaced with                        
+`scipy.signal.windows.boxcar`, which will work also
+in previous Scipy releases.
+
 Backwards incompatible changes
 ------------------------------
 
