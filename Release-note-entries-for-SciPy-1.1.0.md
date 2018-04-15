@@ -70,7 +70,7 @@ it is an implementation of a trust-region sequential quadratic
 programming solver and, when inequality constraints are imposed, it
 switches to a trust-region interior point method. Both methods are
 appropriate for large scale problems. Quasi-Newton options BFGS and SR1
-were implemented and can be use to approximate second order derivatives
+were implemented and can be used to approximate second order derivatives
 for this new method. Also, finite-differences can be used to approximate
 either first-order or second-order derivatives.
 
@@ -103,7 +103,8 @@ Added ZPK versions of frequency transformations:
 `scipy.signal.lp2bs_zpk`, `scipy.signal.lp2hp_zpk`,
 `scipy.signal.lp2lp_zpk`.
 
-Added `scipy.signal.windows.general_cosine` and
+Added `scipy.signal.windows.dpss`,
+`scipy.signal.windows.general_cosine` and
 `scipy.signal.windows.general_hamming`.
 
 ### scipy.sparse improvements
