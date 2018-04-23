@@ -23,7 +23,7 @@ This release requires Python 2.7 or 3.4+ and NumPy 1.8.2 or greater.
 
 This release has improved but not necessarily 100% compatibility with
 the [PyPy](https://pypy.org/) Python implementation. For running on
-PyPy, PyPy 6.0+ and Numpy 1.15.0+ are required.
+PyPy, PyPy 6.0+ and Numpy 1.14.3+ are required.
 
 New features
 ------------
