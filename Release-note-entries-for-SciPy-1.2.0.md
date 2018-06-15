@@ -49,7 +49,7 @@ New features
 
 Deprecated features
 -------------------
-
+The functions ``hyp2f0``, ``hyp1f2`` and ``hyp3f0`` in ``scipy.special`` have been deprecated.
 
 Backwards incompatible changes
 ------------------------------
