@@ -42,6 +42,7 @@ New features
 
 
 ### scipy.sparse improvements
+Todo: improved conversions between formats (gh-8937)
 
 ### scipy.special improvements
 
