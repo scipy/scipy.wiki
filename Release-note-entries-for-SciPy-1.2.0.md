@@ -42,7 +42,10 @@ New features
 
 
 ### scipy.sparse improvements
-Todo: improved conversions between formats (gh-8937)
+
+The `scipy.sparse.bsr_matrix.tocsr` method was implemented directly instead of converting via COO format, and the `scipy.sparse.bsr_matrix.tocsc` method was also routed via CSR conversion instead of COO. The efficiency of both conversions was improved.
+
+The bug that SuperLU or umfpack solver crashes on matrices with non-canonical format in `scipy.sparse.linalg` was fixed. The solver wrapper canonicalizes the matrix if necessary before calling the SuperLU or umfpack solver. 
 
 ### scipy.special improvements
 
