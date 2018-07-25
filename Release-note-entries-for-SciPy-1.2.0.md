@@ -57,7 +57,7 @@ The functions ``hyp2f0``, ``hyp1f2`` and ``hyp3f0`` in ``scipy.special`` have be
 
 Backwards incompatible changes
 ------------------------------
-
+Support for the Bento build system has been removed.  Bento has not been maintained for several years, and did not have good Python 3 or wheel support, hence it was time to remove it.
 
 Other changes
 -------------
