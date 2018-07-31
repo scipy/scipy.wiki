@@ -40,6 +40,7 @@ New features
 
 ### scipy.signal improvements
 
+Digital filter design functions now include a parameter to specify the sampling rate.  Previously, digital filters could only be specified using normalized frequency, but different functions used different scales (e.g. 0 to 1 for `butter` vs 0 to π for `freqz`), leading to errors and confusion.  With the `fs` parameter, ordinary frequencies can now be entered directly into functions, with the normalization handled internally.
 
 ### scipy.sparse improvements
 
