@@ -18,6 +18,9 @@ Maintainer of the box: ?
 
 # mail.scipy.org
 
+Disbanded ~2018-08-20.
+
+<s>
 Hosted at Rackspace (23.253.247.54)
 
 Maintainer of the box: ?
@@ -38,7 +41,7 @@ Mailing lists maintained:
 - NumPy-Tickets	[no description available]
 - Pyxg	[no description available]
 - Scipy-tickets	[no description available]
-
+</s>
 
 # Mailing-lists on python.org
 - AstroPy	Astronomical Python mailing list
