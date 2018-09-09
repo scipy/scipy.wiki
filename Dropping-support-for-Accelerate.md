@@ -1,3 +1,5 @@
+**UPDATE: the plan was implemented in gh-8670 which is merged and will appear in 1.2.0**
+
 Motivation
 ----------
 
