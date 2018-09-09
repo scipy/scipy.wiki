@@ -43,8 +43,7 @@ Maintainer of the service: lately Didrik Pinte
 
 # central.scipy.org
 
-Hosted on domain.par.clever-cloud.com
-Maintainer ?
+Disbanded in 2018.
 
 # SSL certificates
 
