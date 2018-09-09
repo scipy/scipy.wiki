@@ -20,29 +20,6 @@ Maintainer of the box: ?
 
 Disbanded ~2018-08-20.
 
-<s>
-Hosted at Rackspace (23.253.247.54)
-
-Maintainer of the box: ?
-
-Services:
-- mailman
-- planet.scipy.org (update with an hourly cron job running `cd /var/www/planet; python planet.py scipy/config.ini`)
-
-Mailing lists maintained:
-- Announce	[no description available]
-- APUG	Austin Python Users Group
-- Ipython-tickets	[no description available]
-- IPython-User	Discussions about using IPython. http://ipython.org
-- Mailman	[no description available]
-- Nipy-devel	NIPY Developer's List
-- NumPy-Refactor	[no description available]
-- NumPy-Refactor-Git	[no description available]
-- NumPy-Tickets	[no description available]
-- Pyxg	[no description available]
-- Scipy-tickets	[no description available]
-</s>
-
 # Mailing-lists on python.org
 - AstroPy	Astronomical Python mailing list
 - IPython-dev	IPython developers list
