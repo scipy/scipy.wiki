@@ -16,6 +16,13 @@ Hosted on AWS (50.17.248.72) under the Enthought account.
 
 Maintainer of the box: ?
 
+# planet.scipy.org
+
+Hosted on Netlify.
+Static HTML content generator & config at: https://github.com/pv/staticplanet
+
+Maintainer: @pv
+
 # mail.scipy.org
 
 Disbanded ~2018-08-20.
