@@ -18,10 +18,10 @@ Maintainer of the box: ?
 
 # planet.scipy.org
 
-Hosted on Netlify.
+Hosted on Netlify under personal account.
 Static HTML content generator & config at: https://github.com/pv/staticplanet
 
-Maintainer: @pv
+Contact: @pv
 
 # mail.scipy.org
 
