@@ -18,7 +18,7 @@ Maintainer of the box: ?
 
 # planet.scipy.org
 
-Hosted on Netlify under personal account.
+Hosted on Netlify under free account.
 Static HTML content generator & config at: https://github.com/pv/staticplanet
 
 Contact: @pv
