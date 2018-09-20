@@ -42,6 +42,10 @@ New features
 
 Digital filter design functions now include a parameter to specify the sampling rate.  Previously, digital filters could only be specified using normalized frequency, but different functions used different scales (e.g. 0 to 1 for `butter` vs 0 to π for `freqz`), leading to errors and confusion.  With the `fs` parameter, ordinary frequencies can now be entered directly into functions, with the normalization handled internally.
 
+`find_peaks` and related functions no longer raise an exception if the properties of a peak have unexpected values (e.g. a prominence of 0). A `PeakPropertyWarning` is given instead.
+
+The new keyword argument `plateau_size` was added to `find_peaks`. `plateau_size` may be used to select peaks based on the length of the flat top of a peak.
+
 ### scipy.sparse improvements
 
 The `scipy.sparse.bsr_matrix.tocsr` method was implemented directly instead of converting via COO format, and the `scipy.sparse.bsr_matrix.tocsc` method was also routed via CSR conversion instead of COO. The efficiency of both conversions was improved.
