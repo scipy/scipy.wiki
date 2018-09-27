@@ -38,6 +38,10 @@ New features
 
 ### scipy.optimize improvements
 
+The one-dimensional nonlinear solvers have been given a unified interface `scipy.optimize.root_scalar`, similar to the `scipy.optimize.root` interface for multi-dimensional solvers. `scipy.optimize.root_scalar(f, bracket=[a ,b], method="brenth")` is equivalent to `scipy.optimize.brenth(f, a ,b)`.  If no `method` is specified, an appropriate one will be selected based upon the bracket and the number of derivatives available.
+
+The so-called Algorithm 748 of Alefeld, Potra and Shi for root-finding within an enclosing interval has been added as `scipy.optimize.toms748`. This provides guaranteed convergence to a root with convergence rate per function evaluation of approximately 1.65 (for sufficiently nice functions.) 
+
 ### scipy.signal improvements
 
 Digital filter design functions now include a parameter to specify the sampling rate.  Previously, digital filters could only be specified using normalized frequency, but different functions used different scales (e.g. 0 to 1 for `butter` vs 0 to π for `freqz`), leading to errors and confusion.  With the `fs` parameter, ordinary frequencies can now be entered directly into functions, with the normalization handled internally.
@@ -70,4 +74,3 @@ In addition to numerous bug fix changes, the simplex solver now passes a user-sp
 
 Other changes
 -------------
-
