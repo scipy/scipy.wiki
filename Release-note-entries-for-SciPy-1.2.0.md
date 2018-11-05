@@ -65,6 +65,8 @@ The bug that SuperLU or umfpack solver crashes on matrices with non-canonical fo
 
 ### scipy.stats improvements
 
+The Yeo-Johnson power transformation is now supported (`yeojohnson`,`yeojohnson_llf`, `yeojohnson_normmax`, `yeojohnson_normplot`). Unlike the Box-Cox transformation, the Yeo-Johnson transformation can accept negative values.
+
 Deprecated features
 -------------------
 The functions ``hyp2f0``, ``hyp1f2`` and ``hyp3f0`` in ``scipy.special`` have been deprecated.
