@@ -61,6 +61,8 @@ The `scipy.sparse.bsr_matrix.tocsr` method was implemented directly instead of c
 
 The bug that SuperLU or umfpack solver crashes on matrices with non-canonical format in `scipy.sparse.linalg` was fixed. The solver wrapper canonicalizes the matrix if necessary before calling the SuperLU or umfpack solver. 
 
+The `largest` option of the `scipy.sparse.linalg.lobpcg()` was fixed to work. The order of the eigenvalues was made consistent with the ARPACK solver (`eigs()`), i.e. ascending for the smallest eigenvalues, and descending for the largest eigenvalues.
+
 ### scipy.special improvements
 
 ### scipy.stats improvements
