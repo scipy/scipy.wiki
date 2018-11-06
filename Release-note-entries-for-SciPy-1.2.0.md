@@ -65,7 +65,9 @@ The `largest` option of the `scipy.sparse.linalg.lobpcg()` was fixed to have a c
 
 ### scipy.spatial improvements
 
-The function `scipy.spatial.distance.jaccard` was modified to return 0 instead of `np.nan` when two all-zero vectors are compared.
+The function `scipy.spatial.distance.jaccard` was modified to return 0 instead of `np.nan` when two all-zero vectors are compared. 
+
+Support for the Jensen Shannon distance, the square-root of the divergence, has been added under `scipy.spatial.distance.jensenshannon`
 
 ### scipy.special improvements
 
