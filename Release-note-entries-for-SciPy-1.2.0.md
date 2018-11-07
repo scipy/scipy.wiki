@@ -67,6 +67,8 @@ The bug that SuperLU or umfpack solver crashes on matrices with non-canonical fo
 
 The `largest` option of the `scipy.sparse.linalg.lobpcg()` was fixed to have a correct (and expected) behavior. The order of the eigenvalues was made consistent with the ARPACK solver (`eigs()`), i.e. ascending for the smallest eigenvalues, and descending for the largest eigenvalues.
 
+The `scipy.sparse.random` function is now faster and also supports integer and complex values by passing the appropriate value to the `dtype` argument.
+
 ### scipy.spatial improvements
 
 The function `scipy.spatial.distance.jaccard` was modified to return 0 instead of `np.nan` when two all-zero vectors are compared. 
