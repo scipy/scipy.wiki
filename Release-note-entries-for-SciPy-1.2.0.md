@@ -51,6 +51,8 @@ The so-called Algorithm 748 of Alefeld, Potra and Shi for root-finding within an
 `dual_annealing` is a new method which uses two annealing processes to accelerate the convergence towards the global minimum of an objective mathematical function. The first annealing process controls the stochastic Markov chain searching and the second annealing process controls the deterministic minimization.  
 So, dual annealing is a hybrid method that takes advantages of stochastic and local deterministic searching in an efficient way.
 
+`shgo` (simplicial homology global optimization) is a powerful new general purpose global optimization (GO) algorithm appropriate for solving black box and derivative free optimization (DFO) problems. The algorithm is proven to convergence to the global solution in finite time and shows [highly competitive performance compared to cutting edge commercial and open source open source algorithms available in literature](https://stefan-endres.github.io/files/shgo_jogo.pdf). The convergence holds for non-linear inequality and equality constraints. In addition to returning a global minimum, the algorithm also returns any other global and local minima found after every iteration. This makes it useful for exploring the solutions in a domain.
+
 ### scipy.signal improvements
 
 Digital filter design functions now include a parameter to specify the sampling rate.  Previously, digital filters could only be specified using normalized frequency, but different functions used different scales (e.g. 0 to 1 for `butter` vs 0 to π for `freqz`), leading to errors and confusion.  With the `fs` parameter, ordinary frequencies can now be entered directly into functions, with the normalization handled internally.
