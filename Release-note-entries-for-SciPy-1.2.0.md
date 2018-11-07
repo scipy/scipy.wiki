@@ -28,6 +28,10 @@ For running on PyPy, PyPy3 6.0+ and Numpy 1.15.0 are required.
 New features
 ------------
 
+### scipy.cluster improvements
+
+`scipy.cluster.vq.kmeans2` gained a new initialization method, kmeans++.
+
 ### scipy.integrate improvements
 
 ### scipy.linalg improvements
