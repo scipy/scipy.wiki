@@ -77,6 +77,8 @@ The function `scipy.spatial.distance.jaccard` was modified to return 0 instead o
 
 Support for the Jensen Shannon distance, the square-root of the divergence, has been added under `scipy.spatial.distance.jensenshannon`
 
+An optional keyword was added to the function `scipy.spatial.cKDTree.query_ball_point()` to sort or not sort the returned indices. Not sorting the indices can speed up calls.
+
 ### scipy.special improvements
 
 ### scipy.stats improvements
