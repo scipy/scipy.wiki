@@ -41,6 +41,8 @@ New features
 
 ### scipy.optimize improvements
 
+The `scipy.optimize.brute` minimizer obtained a new keyword `workers`, which can be used to parallelize computation.
+
 ### scipy.signal improvements
 
 ### scipy.sparse improvements
