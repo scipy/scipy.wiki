@@ -6,18 +6,17 @@ This page lists a number of ideas for Google Summer of Code projects for SciPy, 
 
 ### Guidelines & requirements
 
-SciPy plans to participate in GSoC'19 under the [umbrella of Python Software Foundation](http://python-gsoc.org).  Please read that page carefully, it contains important advice on the process.
-
-Also read [advice on writing a proposal](http://turnbull.sk.tsukuba.ac.jp/Blog/SPAM.txt#how-to-spam-in-detail) (written with the Mailman project in mind, but generally applicable)
+SciPy plans to participate in GSoC'19 under the [umbrella of Python Software Foundation](http://python-gsoc.org). 
 
 We expect from students that they're at least comfortable with Python (intermediate level). Some projects may also require Cython or C skills. Knowing how to use Git is also important; this can be learned before the official start of GSoC if needed though.
 
-### Getting started on SciPy
+If you have an idea of what you would like to work on (see below for ideas) and are considering participating:
 
-Potential candidates should take a look at [the guidelines on how to contribute to Scipy](http://scipy.github.io/devdocs/hacking.html). Making a small enhancement/bugfix/documentation fix/etc (does not need to be related to your proposal) to Scipy before applying for the GSoC is a hard requirement; it can help you get some idea how things will work during GSoC. 
-
-Start on your proposal early, post a draft to the mailing list and iterate based on the feedback you receive. This will not only improve the quality of your proposal, but also help you find a suitable mentor.
-
+1. Read the [PSF page](http://python-gsoc.org/) carefully, it contains important advice on the process.
+2. Read [advice on writing a proposal](http://turnbull.sk.tsukuba.ac.jp/Blog/SPAM.txt#how-to-spam-in-detail) (written with the Mailman project in mind, but generally applicable)
+3. Look at [the guidelines on how to contribute to Scipy](http://scipy.github.io/devdocs/hacking.html).
+4. Make a enhancement/bugfix/documentation fix -- it does not have to be big, and it does not need to be related to your proposal. Doing so before applying for the GSoC is a hard requirement for SciPy. It helps everyone you get some idea how things would work during GSoC.
+5. Start writing your proposal early, post a draft to the [scipy-dev mailing list](https://www.scipy.org/scipylib/mailing-lists.html) and iterate based on the feedback you receive. This will both improve the quality of your proposal and help you find a suitable mentor.
 
 ## SciPy Project ideas
 
