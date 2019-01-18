@@ -23,12 +23,20 @@ Start on your proposal early, post a draft to the mailing list and iterate based
 
 ### Revamp scipy.fftpack
 
-NumPy now has [pocketfft](https://github.com/numpy/numpy/pull/11888), we should also have it for SciPy. It would also be good to have a backend system for fft implementations, such as pyfftw, mkl-fft, and possibly cupy. Finally, the APIs of numpy.fft and scipy.fftpack [should agree better](https://github.com/scipy/scipy/issues/2487). This is a lower priority because it's hard (requiring lots of discussion on impact on users if we deprecate things, etc.), but it's an important one as well. (Ideas adapted from [scipy-dev](https://mail.python.org/pipermail/scipy-dev/2018-December/023221.html).)
+Revamping the `scipy.fftpack` interface will allow us to address a number of maintenance issues, and increase performance (both accuracy and speed). Possible goals and related benefits:
+
+- NumPy now has [pocketfft](https://github.com/numpy/numpy/pull/11888), we should also have it for SciPy. Of particular interest regarding performance is the Bluestein algorithm (or chirp Z-transform), which we have been wanting to add to fftpack for a long time.
+- In general it would be good to have a backend system for fft implementations, such as pyfftw, mkl-fft, and possibly cupy. At the moment pyFFTW is monkeypatching SciPy, and mkl_fft provides fftpack-compatible functions as well. We should provide a method to support such packages.
+- The APIs of numpy.fft and scipy.fftpack [should agree better](https://github.com/scipy/scipy/issues/2487). This is a lower priority because it's hard (requiring lots of discussion on impact on users if we deprecate things, etc.), but it's an important one as well. The large overlap with numpy.fft has to change (both are too widely used to deprecate one); in the documentation we should make clear that scipy.fftpack is preferred over numpy.fft. If there are differences in signature or functionality, the best version should be picked case by case (example: numpy’s rfft is preferred, see gh-2487).
+- We probably want to deprecate fftpack.convolve as public function (it was not meant to be public). 
+
+This project will require in-depth API thinking, and robust, possibly extensive discussions with other devs on GitHub and the SciPy mailing lists.
 
 - Required knowledge: Python, linear algebra
 - Difficulty level: medium
-- Potential mentors: Ralf Gommers
+- Potential mentors: Ralf Gommers, Eric Larson
 
+(Ideas and text adapted from [scipy-dev](https://mail.python.org/pipermail/scipy-dev/2018-December/023221.html) and the [scipy detailed roadmap](https://scipy.github.io/devdocs/roadmap-detailed.html#scipy-roadmap-detailed).)
 
 ### Your own idea
 
