@@ -35,7 +35,7 @@ This project will require in-depth API thinking, and robust, possibly extensive 
 - Difficulty level: medium
 - Potential mentors: Ralf Gommers, Eric Larson
 
-(Ideas and text adapted from [scipy-dev](https://mail.python.org/pipermail/scipy-dev/2018-December/023221.html) and the [scipy detailed roadmap](https://scipy.github.io/devdocs/roadmap-detailed.html#scipy-roadmap-detailed).)
+(Ideas and text adapted from [scipy-dev](https://mail.python.org/pipermail/scipy-dev/2018-December/023221.html) and the [scipy detailed roadmap](https://scipy.github.io/devdocs/roadmap-detailed.html#fftpack).)
 
 ### Your own idea
 
