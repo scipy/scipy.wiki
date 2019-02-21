@@ -53,6 +53,8 @@ The `scipy.optimize.brute` minimizer obtained a new keyword `workers`, which can
 
 ### scipy.stats improvements
 
+A new function ``scipy.stats.median_absolute_deviation`` was added.
+
 Deprecated features
 -------------------
 
