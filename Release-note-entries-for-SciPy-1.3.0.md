@@ -45,6 +45,8 @@ The `scipy.optimize.brute` minimizer obtained a new keyword `workers`, which can
 
 ### scipy.signal improvements
 
+Two additional methods of discretization are now supported by `scipy.signal.cont2discrete`: `impulse` and `foh`.
+
 ### scipy.sparse improvements
 
 ### scipy.spatial improvements
