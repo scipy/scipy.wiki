@@ -63,7 +63,5 @@ Deprecated features
 Backwards incompatible changes
 ------------------------------
 
-Binary operations between two sparse matrices (addition, subtraction, etc) no longer have the side effect of eliminating explicit zeros.
-
 Other changes
 -------------
