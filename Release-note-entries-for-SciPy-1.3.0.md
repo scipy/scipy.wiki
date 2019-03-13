@@ -49,6 +49,8 @@ Two additional methods of discretization are now supported by `scipy.signal.cont
 
 ### scipy.sparse improvements
 
+A new optional flag was added to the csgraph.djisktra implementation that allows users to query the shortest path to ANY of the passed in indices, as opposed to the shortest path to EVERY passed index, resulting in vastly improved performance for applications where this is desirable. 
+
 ### scipy.spatial improvements
 
 ### scipy.special improvements
