@@ -52,6 +52,7 @@ Two additional methods of discretization are now supported by `scipy.signal.cont
 A new optional flag was added to the csgraph.djisktra implementation that allows users to query the shortest path to ANY of the passed in indices, as opposed to the shortest path to EVERY passed index, resulting in vastly improved performance for applications where this is desirable. 
 
 ### scipy.spatial improvements
+`scipy.spatial.ConvexHull` now has a `good` attribute that can be used alongsize the `QGn` Qhull options to determine which external facets of a convex hull are visible from an external query point.
 
 ### scipy.special improvements
 
