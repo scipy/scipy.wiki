@@ -68,3 +68,20 @@ Backwards incompatible changes
 
 Other changes
 -------------
+
+Authors
+=======
+
+* Lucas Roberts (rlucas7)
+
+Issues closed for 1.3.0
+------------------------
+
+- `#9785 <https://github.com/scipy/scipy/issues/9785>`__: Abort Trap 6 in unit tests for morestats
+
+Pull requests for 1.3.0
+------------------------
+
+- `#9798 <https://github.com/scipy/scipy/pull/9798>`__: BUG: fixes abort trap 6 error in scipy issue 9785 in unit tests
+- `#9674 <https://github.com/scipy/scipy/pull/9674>`__: DOC: add dev setup description for PRs to local repo
+- `#9660 <https://github.com/scipy/scipy/pull/9660/>`__: ENH: add pearson, tippett, and mudholkar-george to `combine_pvalues`
