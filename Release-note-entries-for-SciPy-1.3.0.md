@@ -59,6 +59,7 @@ A new optional flag was added to the csgraph.djisktra implementation that allows
 ### scipy.stats improvements
 
 New functions ``scipy.stats.median_absolute_deviation`` and ``scipy.stats.gstd`` were added.
+The ``scipy.stats.combine_pvalues`` method now supports `pearson` `tippett` and `mudholkar_george` pvalue combination methods.
 
 Deprecated features
 -------------------
