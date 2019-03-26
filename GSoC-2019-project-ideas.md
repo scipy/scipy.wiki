@@ -46,6 +46,24 @@ This project will require in-depth API thinking, and robust, possibly extensive 
 
 (Ideas and text adapted from [scipy-dev](https://mail.python.org/pipermail/scipy-dev/2018-December/023221.html) and the [scipy detailed roadmap](https://scipy.github.io/devdocs/roadmap-detailed.html#fftpack).)
 
+### Improve ODE solvers
+
+Since version 1.0 scipy includes a set of ODE [solvers](http://scipy.github.io/devdocs/generated/scipy.integrate.solve_ivp.html#scipy.integrate.solve_ivp) implemented in pure Python. It gives the advantage of the ease of their modification and extension. There are many possible ways to improve and refine the existing solver or implement new ones. The exact plan of work should be determined by a student, based on his or her expertise and interests. Here we list possible directions:
+
+1. Implement a test/benchmark suite of ODE/DAE problems. A good starting point is https://archimede.dm.uniba.it/~testset
+2. Implement DOP853 Runge-Kutta method. This high-order method, popular in celestial mechanics, has a rather complex math behind it and a non-trivial implementation. There exists a canonical Fortran [source code](http://www.unige.ch/~hairer/prog/nonstiff/dop853.f), however its literal translation into Python 
+doesn't seem a satisfactory or viable approach. Ideally, a student should produce a thorough and easy-to-understand theoretical derivation of the core formulas of the method as a part of his work. The ideas behing the method are explained in "Solving Ordinary Differential Equations, Part I". There is an [ongoing work](https://github.com/scipy/scipy/pull/9290), which is likely to be correct but needs to be checked, explained (in terms of math) and finished.
+3. Improve adaptive step-size control strategies for better computational stability and predictable behavior as suggested [here](https://github.com/scipy/scipy/issues/9822). This item is going to require a lot of experiments, tuning and ad-hoc decisions. A suite of test problems is going to be essential.
+4. Implement a solver of implicit differential equations and [differential-algebraic equations](https://en.wikipedia.org/wiki/Differential-algebraic_system_of_equations). A suitable form for such equations is ``M(t, y) y' = f(t, y)`` and in case of DAEs matrix `M(t, y)` is singular. It seems that this solver is better to be implemented as a separate function, focused on a high-quality implementation of a single algorithm. This task assumes selecting a suitable algorithm, its thorough understanding, API design, implementation and testing.
+5. Implement a solver of [delayed differential equations](https://en.wikipedia.org/wiki/Delay_differential_equation). There are several possible types and forms of such equations, a most appropriate of which must be selected. For the rest, this task is similar to the previous one.
+6. Student own ideas.
+
+A reasonable plan would be to work on 2 and either 1 and 3 or one of 4 and 5.
+
+- Required knowledge and skills: Python, strong background in mathematics or numerical methods, ability to grasp essential information from papers and books
+- Difficulty level: medium to high
+- Potentail mentors: Nikolay Mayorov, Peter Solfest
+
 ### Your own idea
 
 The above projects are just suggestions --- it is also very good to suggest a project idea of your own if you have something in mind that you want to do. Ask people on the [mailing list](http://scipy.org/scipylib/mailing-lists.html) for suggestions in this case.
