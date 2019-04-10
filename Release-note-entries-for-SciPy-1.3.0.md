@@ -43,6 +43,8 @@ New features
 
 The `scipy.optimize.brute` minimizer obtained a new keyword `workers`, which can be used to parallelize computation.
 
+A Cython API for bounded scalar-function root-finders in `scipy.optimize` is available in a new module `scipy.optimize.cython_optimize` via `cimport`. The Cython optimize zeros API can be used with `nogil` and `prange` to loop over an array of function arguments to solve for an array of roots more quickly than with pure Python.
+
 ### scipy.signal improvements
 
 Two additional methods of discretization are now supported by `scipy.signal.cont2discrete`: `impulse` and `foh`.
