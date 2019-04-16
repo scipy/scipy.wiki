@@ -63,6 +63,8 @@ A new optional flag was added to the csgraph.djisktra implementation that allows
 New functions ``scipy.stats.median_absolute_deviation`` and ``scipy.stats.gstd`` were added.
 The ``scipy.stats.combine_pvalues`` method now supports `pearson` `tippett` and `mudholkar_george` pvalue combination methods.
 
+The ``scipy.stats.ortho_group`` and ``scipy.stats.special_ortho_group`` `rvs(dim)` functions' algorithms were updated from a `O(dim^4)` implementation to a `O(dim^3)` which gives large speed improvements for `dim>100`.
+
 Deprecated features
 -------------------
 
