@@ -56,6 +56,8 @@ A new optional flag was added to the csgraph.djisktra implementation that allows
 ### scipy.spatial improvements
 `scipy.spatial.ConvexHull` now has a `good` attribute that can be used alongsize the `QGn` Qhull options to determine which external facets of a convex hull are visible from an external query point.
 
+``scipy.spatial.cKDTree.query_ball_point`` has been modernized to use some newer Cython features, including GIL handling and exception translation. An issue with `return_sorted=True` and scalar queries was fixed, and a new mode named `return_length` was added. `return_length` only computes the length of the returned indices list instead of allocating the array every time.
+
 ### scipy.special improvements
 
 ### scipy.stats improvements
