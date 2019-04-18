@@ -65,6 +65,8 @@ The ``scipy.stats.combine_pvalues`` method now supports `pearson` `tippett` and 
 
 The ``scipy.stats.ortho_group`` and ``scipy.stats.special_ortho_group`` `rvs(dim)` functions' algorithms were updated from a `O(dim^4)` implementation to a `O(dim^3)` which gives large speed improvements for `dim>100`.
 
+A rewrite of ``scipy.stats.pearsonr`` to use a more robust algorithm, provide meaningful `Error` and `Warning` feedback on potentially pathological input, and fix at least five separate reported issues in the original implementation.
+
 Deprecated features
 -------------------
 
