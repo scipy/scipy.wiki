@@ -21,9 +21,10 @@ run your code with ``python -Wd`` and check for ``DeprecationWarning`` s).
 Our development attention will now shift to bug-fix releases on the
 1.3.x branch, and on adding new features on the master branch.
 
-This release requires Python >=3.5 and NumPy >=1.13.3.
+This release requires Python >=3.5 and NumPy >=1.13.3 (NumPy >= 1.14.5
+for Python >= 3.7).
 
-For running on PyPy, PyPy3 6.0+ and NumPy 1.15.0 are required.
+For running on PyPy, PyPy3 6.0+ and NumPy >=1.15.0 are required.
 
 
 New features
@@ -41,22 +42,22 @@ New features
 
 ### scipy.optimize improvements
 
-The `scipy.optimize.brute` minimizer obtained a new keyword `workers`, which can be used to parallelize computation.
+The `scipy.optimize.brute` minimizer obtained a new keyword ``workers``, which can be used to parallelize computation.
 
-A Cython API for bounded scalar-function root-finders in `scipy.optimize` is available in a new module `scipy.optimize.cython_optimize` via `cimport`. The Cython optimize zeros API can be used with `nogil` and `prange` to loop over an array of function arguments to solve for an array of roots more quickly than with pure Python.
+A Cython API for bounded scalar-function root-finders in `scipy.optimize` is available in a new module `scipy.optimize.cython_optimize` via ``cimport``. The Cython optimize zeros API can be used with ``nogil`` and ``prange`` to loop over an array of function arguments to solve for an array of roots more quickly than with pure Python.
 
 ### scipy.signal improvements
 
-Two additional methods of discretization are now supported by `scipy.signal.cont2discrete`: `impulse` and `foh`.
+Two additional methods of discretization are now supported by `scipy.signal.cont2discrete`: ``impulse`` and ``foh``.
 
 ### scipy.sparse improvements
 
-A new optional flag was added to the csgraph.djisktra implementation that allows users to query the shortest path to ANY of the passed in indices, as opposed to the shortest path to EVERY passed index, resulting in vastly improved performance for applications where this is desirable. 
+A new optional flag was added to the ``csgraph.dijsktra`` implementation that allows users to query the shortest path to ANY of the passed in indices, as opposed to the shortest path to EVERY passed index, resulting in vastly improved performance for applications where this is desirable. 
 
 ### scipy.spatial improvements
-`scipy.spatial.ConvexHull` now has a `good` attribute that can be used alongsize the `QGn` Qhull options to determine which external facets of a convex hull are visible from an external query point.
+`scipy.spatial.ConvexHull` now has a `good` attribute that can be used alongsize the ``QGn`` Qhull options to determine which external facets of a convex hull are visible from an external query point.
 
-``scipy.spatial.cKDTree.query_ball_point`` has been modernized to use some newer Cython features, including GIL handling and exception translation. An issue with `return_sorted=True` and scalar queries was fixed, and a new mode named `return_length` was added. `return_length` only computes the length of the returned indices list instead of allocating the array every time.
+``scipy.spatial.cKDTree.query_ball_point`` has been modernized to use some newer Cython features, including GIL handling and exception translation. An issue with ``return_sorted=True`` and scalar queries was fixed, and a new mode named ``return_length`` was added. `return_length` only computes the length of the returned indices list instead of allocating the array every time.
 
 ### scipy.special improvements
 
@@ -65,9 +66,9 @@ A new optional flag was added to the csgraph.djisktra implementation that allows
 New functions ``scipy.stats.median_absolute_deviation`` and ``scipy.stats.gstd`` were added.
 The ``scipy.stats.combine_pvalues`` method now supports `pearson` `tippett` and `mudholkar_george` pvalue combination methods.
 
-The ``scipy.stats.ortho_group`` and ``scipy.stats.special_ortho_group`` `rvs(dim)` functions' algorithms were updated from a `O(dim^4)` implementation to a `O(dim^3)` which gives large speed improvements for `dim>100`.
+The ``scipy.stats.ortho_group`` and ``scipy.stats.special_ortho_group`` ``rvs(dim)`` functions' algorithms were updated from a ``O(dim^4)`` implementation to a ``O(dim^3)`` which gives large speed improvements for ``dim>100``.
 
-A rewrite of ``scipy.stats.pearsonr`` to use a more robust algorithm, provide meaningful `Error` and `Warning` feedback on potentially pathological input, and fix at least five separate reported issues in the original implementation.
+A rewrite of ``scipy.stats.pearsonr`` to use a more robust algorithm, provide meaningful exceptions and warnings on potentially pathological input, and fix at least five separate reported issues in the original implementation.
 
 Deprecated features
 -------------------
