@@ -79,6 +79,8 @@ Backwards incompatible changes
 Other changes
 -------------
 
+Our tutorial has been expanded with a new section on global optimizers
+
 Authors
 =======
 
