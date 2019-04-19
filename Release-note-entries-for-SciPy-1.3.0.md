@@ -81,7 +81,7 @@ Other changes
 
 Our tutorial has been expanded with a new section on global optimizers
 
-There has been a rework of the ``stats.distributions`` tutorials.
+There has been a rework of the `stats.distributions` tutorials.
 
 Authors
 =======
