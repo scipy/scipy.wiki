@@ -34,6 +34,10 @@ New features
 
 ### scipy.integrate improvements
 
+### scipy.interpolate improvements
+
+New class `CubicHermiteSpline` is introduced. It is a piecewise-cubic interpolator which matches observed values and first derivatives. Existing cubic interpolators `CubicSpline`, `PchipInterpolator` and `Akima1DInterpolator` were made subclasses of `CubicHermiteSpline`.
+
 ### scipy.linalg improvements
 
 ### scipy.misc improvements
