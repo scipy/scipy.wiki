@@ -104,6 +104,8 @@ Bug #9254 has been fixed in `scipy.optimize` scalar-function root-finders Brent,
 
 `scipy.ndimage` functions including `binary_erosion`, `binary_closing`, and `binary_dilation` now require an integer value for the number of iterations, which alleviates a number of reported issues
 
+Fixed normal approximation in case `zero_method == "pratt"` in ``scipy.stats.wilcoxon``
+
 Authors
 =======
 
