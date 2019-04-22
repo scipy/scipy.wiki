@@ -60,6 +60,8 @@ A Cython API for bounded scalar-function root-finders in `scipy.optimize` is ava
 
 Two additional methods of discretization are now supported by `scipy.signal.cont2discrete`: ``impulse`` and ``foh``.
 
+``scipy.signal.firls`` now uses faster solvers
+
 ### scipy.sparse improvements
 
 A new optional flag was added to the ``csgraph.dijsktra`` implementation that allows users to query the shortest path to ANY of the passed in indices, as opposed to the shortest path to EVERY passed index, resulting in vastly improved performance for applications where this is desirable. 
