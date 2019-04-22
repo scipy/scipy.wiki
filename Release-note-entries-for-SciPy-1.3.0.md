@@ -40,6 +40,8 @@ New class `CubicHermiteSpline` is introduced. It is a piecewise-cubic interpolat
 
 ### scipy.linalg improvements
 
+Added wrappers for `?syconv` routines, which convert a symmetric matrix given by a triangular matrix factorization into two matrices and vice versa.
+
 ### scipy.misc improvements
 
 ### scipy.ndimage improvements
