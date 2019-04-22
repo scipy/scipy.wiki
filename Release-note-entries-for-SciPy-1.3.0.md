@@ -93,6 +93,8 @@ Our tutorial has been expanded with a new section on global optimizers
 
 There has been a rework of the `stats.distributions` tutorials.
 
+Bug #9254 has been fixed in `scipy.optimize` scalar-function root-finders Brent, Ridder, and bisection, to be consistent with Newton and TOMS478. If the maximum iterations has been exceeded, `disp` is false, and `full_output` is true, then the convergence flag of the result is now set to `CONVERR`, a convergence error.
+
 Authors
 =======
 
