@@ -86,6 +86,9 @@ Deprecated features
 Backwards incompatible changes
 ------------------------------
 
+### scipy.linalg changes
+For ``pinv``, ``pinv2``, and ``pinvh``, the default cutoff values are changed for consistency (see the docs for the actual values). 
+
 Other changes
 -------------
 
