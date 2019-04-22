@@ -102,6 +102,8 @@ Bug #9254 has been fixed in `scipy.optimize` scalar-function root-finders Brent,
 
 ``scipy.optimize.curve_fit`` no longer fails if `xdata` and `ydata` dtypes differ; they are both now automatically cast to `float64`.
 
+`scipy.ndimage` functions including `binary_erosion`, `binary_closing`, and `binary_dilation` now require an integer value for the number of iterations, which alleviates a number of reported issues
+
 Authors
 =======
 
