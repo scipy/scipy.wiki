@@ -38,6 +38,10 @@ New features
 
 New class `CubicHermiteSpline` is introduced. It is a piecewise-cubic interpolator which matches observed values and first derivatives. Existing cubic interpolators `CubicSpline`, `PchipInterpolator` and `Akima1DInterpolator` were made subclasses of `CubicHermiteSpline`.
 
+### scipy.io improvements
+
+`scipy.io.arff.loadarff` now supports relational attributes.
+
 ### scipy.linalg improvements
 
 Added wrappers for `?syconv` routines, which convert a symmetric matrix given by a triangular matrix factorization into two matrices and vice versa.
