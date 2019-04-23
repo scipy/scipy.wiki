@@ -108,6 +108,9 @@ Bug #9254 has been fixed in `scipy.optimize` scalar-function root-finders Brent,
 
 Fixed normal approximation in case `zero_method == "pratt"` in ``scipy.stats.wilcoxon``
 
+Fixes for incorrect probabilities, broadcasting issues and thread-safety
+related to `stats` distributions setting member variables inside `_argcheck()`
+
 Authors
 =======
 
