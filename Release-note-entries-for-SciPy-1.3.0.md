@@ -111,7 +111,7 @@ Fixed normal approximation in case `zero_method == "pratt"` in ``scipy.stats.wil
 Fixes for incorrect probabilities, broadcasting issues and thread-safety
 related to `stats` distributions setting member variables inside `_argcheck()`
 
-``scipy.optimize.newton`` now correctly raises a `RuntimeError` in the case that a derivative of value zero is obtained, which is a special case of failing to converge
+``scipy.optimize.newton`` now correctly raises a `RuntimeError`, when default arguments are used, in the case that a derivative of value zero is obtained, which is a special case of failing to converge
 
 Authors
 =======
