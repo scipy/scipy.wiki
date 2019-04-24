@@ -84,6 +84,8 @@ The ``scipy.stats.ortho_group`` and ``scipy.stats.special_ortho_group`` ``rvs(di
 
 A rewrite of ``scipy.stats.pearsonr`` to use a more robust algorithm, provide meaningful exceptions and warnings on potentially pathological input, and fix at least five separate reported issues in the original implementation.
 
+Improved the precision of `hypergeom.logcdf` and `hypergeom.logsf`
+
 Deprecated features
 -------------------
 
