@@ -86,6 +86,8 @@ A rewrite of ``scipy.stats.pearsonr`` to use a more robust algorithm, provide me
 
 Improved the precision of `hypergeom.logcdf` and `hypergeom.logsf`
 
+Added exact computation for Kolmogorov-Smirnov (KS) two-sample test, replacing the previously approximate computation for the two-sided test ``stats.ks_2samp``. Also added a one-sided, two-sample KS test, and a keyword `alternative` to ``stats.ks_2samp``.
+
 Deprecated features
 -------------------
 
