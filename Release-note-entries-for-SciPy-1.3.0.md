@@ -98,7 +98,7 @@ Backwards incompatible changes
 For ``pinv``, ``pinv2``, and ``pinvh``, the default cutoff values are changed for consistency (see the docs for the actual values). 
 
 ### scipy.stats changes
-Previously, `ks_2samp(data1, data2)` would run a two-sided test and return the approximated p-value. The new signature, `ks_2samp(data1, data2, alternative="two-sided", method="auto"`, still runs the two-sided tests but returns the exact p-value for small samples and the approximated value for large samples. `method = "asymp"` would be equivalent to the old version but `auto` is the better choice.
+Previously, `ks_2samp(data1, data2)` would run a two-sided test and return the approximated p-value. The new signature, `ks_2samp(data1, data2, alternative="two-sided", method="auto"`, still runs the two-sided test by default but returns the exact p-value for small samples and the approximated value for large samples. `method = "asymp"` would be equivalent to the old version but `auto` is the better choice.
 
 Other changes
 -------------
