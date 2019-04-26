@@ -62,7 +62,7 @@ A Cython API for bounded scalar-function root-finders in `scipy.optimize` is ava
 
 Two additional methods of discretization are now supported by `scipy.signal.cont2discrete`: ``impulse`` and ``foh``.
 
-``scipy.signal.firls`` now uses faster solvers
+``scipy.signal.firls`` now uses faster solvers.
 
 ### scipy.sparse improvements
 
@@ -84,7 +84,7 @@ The ``scipy.stats.ortho_group`` and ``scipy.stats.special_ortho_group`` ``rvs(di
 
 A rewrite of ``scipy.stats.pearsonr`` to use a more robust algorithm, provide meaningful exceptions and warnings on potentially pathological input, and fix at least five separate reported issues in the original implementation.
 
-Improved the precision of `hypergeom.logcdf` and `hypergeom.logsf`
+Improved the precision of `hypergeom.logcdf` and `hypergeom.logsf`.
 
 Added exact computation for Kolmogorov-Smirnov (KS) two-sample test, replacing the previously approximate computation for the two-sided test ``stats.ks_2samp``. Also added both one-sided, two-sample KS tests, and a keyword `alternative` to ``stats.ks_2samp`` to specify which test to apply.
 
@@ -103,7 +103,7 @@ Previously, `ks_2samp(data1, data2)` would run a two-sided test and return the a
 Other changes
 -------------
 
-Our tutorial has been expanded with a new section on global optimizers
+Our tutorial has been expanded with a new section on global optimizers.
 
 There has been a rework of the `stats.distributions` tutorials.
 
@@ -111,14 +111,14 @@ There has been a rework of the `stats.distributions` tutorials.
 
 ``scipy.optimize.curve_fit`` no longer fails if `xdata` and `ydata` dtypes differ; they are both now automatically cast to `float64`.
 
-`scipy.ndimage` functions including `binary_erosion`, `binary_closing`, and `binary_dilation` now require an integer value for the number of iterations, which alleviates a number of reported issues
+`scipy.ndimage` functions including `binary_erosion`, `binary_closing`, and `binary_dilation` now require an integer value for the number of iterations, which alleviates a number of reported issues.
 
-Fixed normal approximation in case `zero_method == "pratt"` in ``scipy.stats.wilcoxon``
+Fixed normal approximation in case `zero_method == "pratt"` in ``scipy.stats.wilcoxon``.
 
 Fixes for incorrect probabilities, broadcasting issues and thread-safety
-related to `stats` distributions setting member variables inside `_argcheck()`
+related to `stats` distributions setting member variables inside `_argcheck()`.
 
-``scipy.optimize.newton`` now correctly raises a `RuntimeError`, when default arguments are used, in the case that a derivative of value zero is obtained, which is a special case of failing to converge
+``scipy.optimize.newton`` now correctly raises a `RuntimeError`, when default arguments are used, in the case that a derivative of value zero is obtained, which is a special case of failing to converge.
 
 Authors
 =======
