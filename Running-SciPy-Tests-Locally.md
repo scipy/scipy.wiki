@@ -39,7 +39,7 @@ Other useful options include:
 - `-m` or `--mode` `full` to run the full test suite, including slow tests. For example, `python runtests.py -g -m full`
 - `--` to send remaining command line arguments to `pytest` instead of `runtest.py`. For instance, while `-n` sent to `pytest.py` activates the `--no-build` option, `-n` sent to `pytest` runs the tests on multiple cores; e.g. `python runtests.py -- -n 4` runs tests using four cores. _Note: `pytest_xdist` must be installed for testing on multiple cores._
 
-Other options not documented here are listed in the `main` function of the source code for [`runtests.py`](https://github.com/scipy/scipy/blob/master/runtests.py). For much more information about `pytest`, see the [`pytest` documentation](https://docs.pytest.org/en/latest/usage.html)
+Other options not documented here are listed in the `main` function of the source code for [`runtests.py`](https://github.com/scipy/scipy/blob/master/runtests.py). For much more information about `pytest`, see the [`pytest` documentation](https://docs.pytest.org/en/latest/usage.html).
 
 ## Tips:
 If you built SciPy from source but are having trouble running tests after a change to the codebase, try deleting the `scipy/build` directory. This forces `runtest.py` to completely rebuild SciPy before performing tests.
