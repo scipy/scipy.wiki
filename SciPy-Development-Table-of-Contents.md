@@ -17,12 +17,12 @@ This table of contents is designed to help you quickly find the information you 
 # Editing SciPy
 - [SciPy Development Workflow](https://docs.scipy.org/doc/numpy/dev/gitwash/development_workflow.html) lays out what to do after your development environment is set up.
 - [SciPy Development Workflow](https://youtu.be/HgU01gJbzMY) is also the name of a five-minute video example of fixing a bug and submitting a pull request.
+ - [PEP8 and SciPy](https://github.com/scipy/scipy/wiki/PEP8-and-SciPy) gives some tips for ensuring that your code is PEP8 compliant.
 - [Working with Source Code](https://docs.scipy.org/doc/numpy/dev/gitwash/index.html) is a guide to using `git`, the distributed version-control system used to manage the changes made to SciPy code from around the world. It is written in the context of NumPy, but working with SciPy is essentially identical - just substitute the text SciPy/`scipy` wherever NumPy/`numpy` appears.
 - [SciPy Structure](http://scipy.github.io/devdocs/hacking.html#scipy-structure) contains some important notes about how SciPy code is organized. 
 - [SciPy API](https://docs.scipy.org/doc/scipy/reference/api.html) documents the structure of the SciPy API. If you are going to import other SciPy code, read this first.
 - [NumPy Distutils - Users Guide](https://github.com/numpy/numpy/blob/master/doc/DISTUTILS.rst.txt) - Check this out before adding any new files to SciPy.
 - [SciPy Developer Guide](https://docs.scipy.org/doc/scipy/reference/dev/index.html) has background information including how decisions are made and how a release is prepared.
- - [PEP8 in SciPy](https://github.com/scipy/scipy/wiki/PEP8-in-SciPy) gives some tips for ensuring that your code is PEP8 compliant.
 
 # Unit Tests
 - [NumPy/SciPy Testing Guidelines](https://github.com/numpy/numpy/blob/master/doc/TESTS.rst.txt) is the definitive guide to writing SciPy unit tests.
