@@ -22,7 +22,7 @@ This table of contents is designed to help you quickly find the information you 
 - [SciPy API](https://docs.scipy.org/doc/scipy/reference/api.html) documents the structure of the SciPy API. If you are going to import other SciPy code, read this first.
 - [NumPy Distutils - Users Guide](https://github.com/numpy/numpy/blob/master/doc/DISTUTILS.rst.txt) - Check this out before adding any new files to SciPy.
 - [SciPy Developer Guide](https://docs.scipy.org/doc/scipy/reference/dev/index.html) has background information including how decisions are made and how a release is prepared.
- - TODO: add information about PEP8 compliance
+ - [PEP8 in SciPy](https://github.com/scipy/scipy/wiki/PEP8-in-SciPy) gives some tips for ensuring that your code is PEP8 compliant.
 
 # Unit Tests
 - [NumPy/SciPy Testing Guidelines](https://github.com/numpy/numpy/blob/master/doc/TESTS.rst.txt) is the definitive guide to writing SciPy unit tests.
