@@ -26,7 +26,8 @@ This table of contents is designed to help you quickly find the information you 
 
 # Unit Tests
 - [NumPy/SciPy Testing Guidelines](https://github.com/numpy/numpy/blob/master/doc/TESTS.rst.txt) is the definitive guide to writing SciPy unit tests.
-- TODO: add information about running unit tests locally, interpreting unit tests results on GitHub, and checking code coverage
+- [Running SciPy Tests Locally](https://github.com/scipy/scipy/wiki/Running-SciPy-Tests) documents `runtests.py`, a convenient script for building SciPy and running tests locally
+- TODO: interpreting unit tests results on GitHub, and checking code coverage
 
 # Documentation
 - [numpydoc docstring guide](https://numpydoc.readthedocs.io/en/latest/format.html) contains everything you need to know about writing docstrings, which are currently rendered to produce HTML documentation using [Sphinx](http://www.sphinx-doc.org/en/master/)
