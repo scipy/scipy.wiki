@@ -11,7 +11,7 @@ This table of contents is designed to help you quickly find the information you 
 - [Building from Source](http://scipy.github.io/devdocs/building/index.html) - The first thing you'll need to do is install the required software and build SciPy from source. This guide will get you there. _Note: Unfortunately, the toolchain for creating a development environment on Windows are quite fragile; we suggest starting with macOS._
 - [Anaconda SciPy Dev Part I (macOS)](https://youtu.be/1rPOSNd0ULI) is a quick-start video for macOS users. It shows every step of the setup process from installing a Python distribution (Anaconda) to testing your in-place build.
 - [Anaconda SciPy Dev Part II (macOS)](https://youtu.be/Faz29u5xIZc) is a highly recommended next step for making your development environment easy to work with.
- - TODO: Add quick-start page
+ - TODO: Add quick-start page to accompany videos
 - [Recommended Development Setup](http://scipy.github.io/devdocs/hacking.html#recommended-development-setup) includes some additional notes about the development setup.
 
 # Editing SciPy
@@ -22,17 +22,18 @@ This table of contents is designed to help you quickly find the information you 
 - [SciPy API](https://docs.scipy.org/doc/scipy/reference/api.html) documents the structure of the SciPy API. If you are going to import other SciPy code, read this first.
 - [NumPy Distutils - Users Guide](https://github.com/numpy/numpy/blob/master/doc/DISTUTILS.rst.txt) - Check this out before adding any new files to SciPy.
 - [SciPy Developer Guide](https://docs.scipy.org/doc/scipy/reference/dev/index.html) has background information including how decisions are made and how a release is prepared.
+ - TODO: add information about PEP8 compliance
 
 # Unit Tests
 - [NumPy/SciPy Testing Guidelines](https://github.com/numpy/numpy/blob/master/doc/TESTS.rst.txt) is the definitive guide to writing SciPy unit tests.
-- TODO: Add information about running unit tests locally, interpreting unit tests results on GitHub, and checking code coverage
+- TODO: add information about running unit tests locally, interpreting unit tests results on GitHub, and checking code coverage
 
 # Documentation
 - [numpydoc docstring guide](https://numpydoc.readthedocs.io/en/latest/format.html) contains everything you need to know about writing docstrings, which are currently rendered to produce HTML documentation using [Sphinx](http://www.sphinx-doc.org/en/master/)
-- TODO: Add information about rendering documentation locally and viewing CircleCI documentation artifacts
+- TODO: add information about rendering documentation locally and viewing CircleCI documentation artifacts
 
 # Benchmarks
 - [SciPy Benchmarks](https://github.com/scipy/scipy/tree/master/benchmarks) explains how to add benchmarks to SciPy using Airspeed Velocity
 
 # Cython
-- TODO: Add information about adding Cython code and interpreting the annotation HTML
+- TODO: add information about adding Cython code and interpreting the annotation HTML
