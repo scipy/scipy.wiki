@@ -42,4 +42,4 @@ Other useful options include:
 Other options not documented here are listed in the `main` function of the source code for [`runtests.py`](https://github.com/scipy/scipy/blob/master/runtests.py). For much more information about `pytest`, see the [`pytest` documentation](https://docs.pytest.org/en/latest/usage.html)
 
 ## Tips:
-If you built SciPy from source but are having trouble running tests after a change to the codebase, try deleting the `scipy/build` directory. This forces `runtest.py` to completelåy rebuild SciPy before performing tests.
+If you built SciPy from source but are having trouble running tests after a change to the codebase, try deleting the `scipy/build` directory. This forces `runtest.py` to completely rebuild SciPy before performing tests.
