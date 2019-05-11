@@ -12,3 +12,8 @@ Once a PR is opened, you can check that documentation renders correctly on the c
 1. Next to "ci/circleci: build_docs", select "Details".
 1. Find the CircleCI job number. This is the 4-5 digit number in the URL of the page you are brought to, and it is listed on the page; e.g. "Jobs >> scipy >> scipy >> pull/10166 >> **13179** (build_docs)". Note that this is _not_ the same as the PR number.
 1. Visit `https://circle-artifacts.com/gh/scipy/scipy/13179/artifacts/0/html-scipyorg/index.html` after replacing `13179` with your CircleCI job number.
+
+If you are a SciPy core developer, checking cloud-built documentation becomes a little more convenient. 
+1. Log into CircleCI with your GitHub account.
+1. Visit the "ci/circleci: build_docs" job page as explained above.
+1. Select the "Artifacts" tab and find `index.html`.
