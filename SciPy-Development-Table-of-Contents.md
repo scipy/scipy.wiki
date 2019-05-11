@@ -9,8 +9,9 @@ This table of contents is designed to help you quickly find the information you 
 
 # Development Environment
 - [Building from Source](http://scipy.github.io/devdocs/building/index.html) - The first thing you'll need to do is install the required software and build SciPy from source. This guide will get you there. _Note: Unfortunately, the toolchain for creating a development environment on Windows are quite fragile; we suggest starting with macOS._
-- [Anaconda SciPy Dev Part I (macOS)](https://youtu.be/1rPOSNd0ULI) is a quick start video for macOS users. It shows every step of the setup process from installing a Python distribution (Anaconda) to testing your in-place build.
+- [Anaconda SciPy Dev Part I (macOS)](https://youtu.be/1rPOSNd0ULI) is a quick-start video for macOS users. It shows every step of the setup process from installing a Python distribution (Anaconda) to testing your in-place build.
 - [Anaconda SciPy Dev Part II (macOS)](https://youtu.be/Faz29u5xIZc) is a highly recommended next step for making your development environment easy to work with.
+ - TODO: Add quick-start page
 - [Recommended Development Setup](http://scipy.github.io/devdocs/hacking.html#recommended-development-setup) includes some additional notes about the development setup.
 
 # Editing SciPy
@@ -27,7 +28,7 @@ This table of contents is designed to help you quickly find the information you 
 - TODO: Add information about running unit tests locally, interpreting unit tests results on GitHub, and checking code coverage
 
 # Documentation
-- [`numpydoc` docstring guide](https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard) contains everything you need to know about writing docstrings, which are currently rendered to produce HTML documentation using [Sphinx](http://www.sphinx-doc.org/en/master/)
+- [numpydoc docstring guide](https://numpydoc.readthedocs.io/en/latest/format.html) contains everything you need to know about writing docstrings, which are currently rendered to produce HTML documentation using [Sphinx](http://www.sphinx-doc.org/en/master/)
 - TODO: Add information about rendering documentation locally and viewing CircleCI documentation artifacts
 
 # Benchmarks
