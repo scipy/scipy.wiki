@@ -4,8 +4,7 @@ This table of contents is designed to help you quickly find the information you 
 - [Editing SciPy](#editing-scipy) - how to edit SciPy Python code, with tips on finding which module contains SciPy functionality to be edited, adding new modules to SciPy, and complying with PEP8 style standards
 - [Unit tests](#unit-tests) - how to write and run unit tests for SciPy with the pytest framework
 - [Documentation](#documentation) - how to write reStructuredText documentation that complies with docstring standards, build documentation locally, and view documentation built during continuous integration checks
-- [Pull requests](#prs) - how to push a local branch to a personal fork of SciPy on GitHub, create a "Pull Request" to have commits "pulled" into the master branch of SciPy, and interpret the results of continuous integration checks
-- [Benchmarks[(#benchmarks) - how to benchmark code with AirSpeed Velocity
+- [Benchmarks](#benchmarks) - how to benchmark code with AirSpeed Velocity
 - [Cython](#cython) - how to add fast, compiled code to SciPy
 
 # Development Environment
@@ -20,18 +19,16 @@ This table of contents is designed to help you quickly find the information you 
 - [Working with Source Code](https://docs.scipy.org/doc/numpy/dev/gitwash/index.html) is a guide to using `git`, the distributed version-control system used to manage the changes made to SciPy code from around the world. It is written in the context of NumPy, but working with SciPy is essentially identical - just substitute the text SciPy/`scipy` wherever NumPy/`numpy` appears.
 - [SciPy Structure](http://scipy.github.io/devdocs/hacking.html#scipy-structure) contains some important notes about how SciPy code is organized. 
 - [SciPy API](https://docs.scipy.org/doc/scipy/reference/api.html) documents the structure of the SciPy API. If you are going to import other SciPy code, read this first.
+- [NumPy Distutils - Users Guide](https://github.com/numpy/numpy/blob/master/doc/DISTUTILS.rst.txt) - Check this out before adding any new files to SciPy.
 - [SciPy Developer Guide](https://docs.scipy.org/doc/scipy/reference/dev/index.html) has background information including how decisions are made and how a release is prepared.
 
 # Unit Tests
-- [NumPy/SciPy Testing Guidelines](https://github.com/numpy/numpy/blob/master/doc/TESTS.rst.txt) is the definitive guide to writing unit tests.
+- [NumPy/SciPy Testing Guidelines](https://github.com/numpy/numpy/blob/master/doc/TESTS.rst.txt) is the definitive guide to writing SciPy unit tests.
 - TODO: Add information about running unit tests locally, interpreting unit tests results on GitHub, and checking code coverage
 
 # Documentation
 - [`numpydoc` docstring guide](https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard) contains everything you need to know about writing docstrings, which are currently rendered to produce HTML documentation using [Sphinx](http://www.sphinx-doc.org/en/master/)
 - TODO: Add information about rendering documentation locally and viewing CircleCI documentation artifacts
-
-# Pull Requests
-- TODO: Add information about the PR process
 
 # Benchmarks
 - [SciPy Benchmarks](https://github.com/scipy/scipy/tree/master/benchmarks) explains how to add benchmarks to SciPy using Airspeed Velocity
