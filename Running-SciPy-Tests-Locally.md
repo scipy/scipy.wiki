@@ -4,7 +4,7 @@ To run all tests, navigate to the root SciPy directory at the command line and e
 ```
 python runtests.py -v
 ```
-where `-v` activates the `--verbose` option. This builds SciPy (_TODO: Where?_) and runs the tests.
+where `-v` activates the `--verbose` option. This builds SciPy (or updates an existing build) and runs the tests.
 
 To run tests on a particular submodule, such as `optimize`, use the `--submodule` option:
 ``` 
@@ -32,10 +32,10 @@ python runtests.py -v -t scipy/optimize/tests/test_linprog.py::TestLinprogIPDens
 ```
 
 Other useful options include:
-- `-c` or `--coverage` to output test line coverage information in `scipy/build/coverage` _Note: [`pytest-cov`](https://pypi.org/project/pytest-cov/) must be installed`_
+- `-c` or `--coverage` to generate a test coverage report in `scipy/build/coverage/index.html`. _Note: [`pytest-cov`](https://pypi.org/project/pytest-cov/) must be installed._
 - `-n` or `--no-build` to prevent SciPy from updating the build before testing
 - `-j` or `--parallel` to engage multiple cores when building SciPy
-- `-g` or `--debug` to run a debug build _Note: what is a debug build?_
+- `-g` or `--debug` to run a debug build
 - `-m` or `--mode` `full` to run the full test suite, including slow tests. For example, `python runtests.py -g -m full`
 - `--` to send remaining command line arguments to `pytest` instead of `runtest.py`. For instance, while `-n` sent to `pytest.py` activates the `--no-build` option, `-n` sent to `pytest` runs the tests on multiple cores; e.g. `python runtests.py -- -n 4` runs tests using four cores. _Note: [`pytest-xdist`](https://pypi.org/project/pytest-xdist/) must be installed for testing on multiple cores._
 
