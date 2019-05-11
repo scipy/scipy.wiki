@@ -1,0 +1,13 @@
+SciPy docstrings are rendered to html using [Sphinx](http://www.sphinx-doc.org/en/master/). Writing docstrings is covered in the [numpydoc docstring guide](https://numpydoc.readthedocs.io/en/latest/format.html); this document explains how to check that docstrings render properly.
+
+To render the documentation on your own machine (macOS or Linux):
+1. Install [Sphinx](http://www.sphinx-doc.org/en/master/).
+1. In a terminal window, browse to the `scipy/doc` directory. Note the presence of the file `Makefile`.
+1. Enter `make html`. This uses the [Make build automation tool](https://en.wikipedia.org/wiki/Make_(software)) to execute the documentation build instructions from the `Makefile`. Unfortunately, this can take a while, even for small changes.
+1. View the documentation in `scipy/doc/build/html`.  _Note: mention that it will look different than the documentation online? Or can we fix make html-scipyorg?_
+
+Once a PR is opened, you can check that documentation renders correctly on the cloud.
+1. At the bottom of the PR, select "Show all Checks".
+1. Next to "ci/circleci: build_docs", select "Details".
+1. Find the CircleCI job number. This is the 4-5 digit number in the URL of the page you are brought to, and it is listed on the page; e.g. "Jobs >> scipy >> scipy >> pull/10166 >> **13179** (build_docs)". Note that this is _not_ the same as the PR number.
+1. Visit `https://circle-artifacts.com/gh/scipy/scipy/13179/artifacts/0/html-scipyorg/index.html` after replacing `13179` with your CircleCI job number.
