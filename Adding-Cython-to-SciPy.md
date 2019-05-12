@@ -1,7 +1,7 @@
 As written on the [Cython website](https://cython.org/):
 > Cython is an optimising static compiler for both the Python programming language and the extended Cython programming language (based on Pyrex). It makes writing C extensions for Python as easy as Python itself.
 
-If your code currently performs a lot of loops in Python, it might benefit from compilation with Cython. This document is intended to be a very brief introduction to adding Cython code to SciPy: just enough to see how to use Cython with SciPy. Once you have your code compiling, you can learn more about how to optimize it by reviewing the [Cython documentation](http://docs.cython.org/en/latest/).
+If your code currently performs a lot of loops in Python, it might benefit from compilation with Cython. This document is intended to be a very brief introduction: just enough to see how to use Cython with SciPy. Once you have your code compiling, you can learn more about how to optimize it by reviewing the [Cython documentation](http://docs.cython.org/en/latest/).
 
 There are only two things you need to do in order for SciPy compile your code with Cython:
 1. Include your code in a file with a `.pyx` extension rather than a `.py` extension. All files with a `.pyx` extension are automatically converted by Cython to `.c` files when SciPy is built.
