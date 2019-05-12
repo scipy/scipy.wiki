@@ -67,12 +67,12 @@ Currently we have _two_ versions of SciPy: the latest release as installed by An
    where:
    - `anaconda3` is the root directory of your Anaconda installation; 
    - `conda`, `activate.d`, and `deactivate.d` are new folders; and
-   - `env_vars.sh` is the name of two new files
+   - `env_vars.sh` is the name of two new plain text files
       with the contents
       - `export PYTHONPATH=/scipy` (where `scipy` is to be replaced with the full path of the SciPy root directory), and
       - `unset PYTHONPATH`,
       respectively.
-1. In a new terminal window, test your setup. If you activate your virtual environment (e.g. `conda activate scipydev`) and run Python code that imports from SciPy, any changes you make to the SciPy code should be reflected when the code runs. After deactivating the virtual environment (`conda deactivate`), importing from SciPy imports from the version of SciPy installed by Anaconda.
+1. In a new terminal window, test your setup. If you activate your virtual environment (e.g. `conda activate scipydev`) and run Python code that imports from SciPy, any changes you make to the SciPy code should be reflected when the code runs. After deactivating the virtual environment (`conda deactivate`), Python imports from the version of SciPy installed by Anaconda.
 
 
    
