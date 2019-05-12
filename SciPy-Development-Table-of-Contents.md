@@ -35,4 +35,4 @@ This table of contents is designed to help you quickly find the information you 
 - [SciPy Benchmarks](https://github.com/scipy/scipy/tree/master/benchmarks) explains how to add benchmarks to SciPy using Airspeed Velocity
 
 # Cython
-- TODO: add information about adding Cython code and interpreting the annotation HTML
+- [Adding Cython to SciPy](https://github.com/scipy/scipy/wiki/Adding-Cython-to-SciPy) - Extending and compiling Python code with Cython can significantly improve its performance; this document helps you get started.
