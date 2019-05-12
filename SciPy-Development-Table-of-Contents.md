@@ -8,11 +8,9 @@ This table of contents is designed to help you quickly find the information you 
 - [Cython](#cython) - how to add fast, compiled code to SciPy
 
 # Development Environment
-- [Building from Source](http://scipy.github.io/devdocs/building/index.html) - The first thing you'll need to do is install the required software and build SciPy from source. This guide will get you there. _Note: Unfortunately, the toolchain for creating a development environment on Windows are quite fragile; we suggest starting with macOS._
-- [Anaconda SciPy Dev Part I (macOS)](https://youtu.be/1rPOSNd0ULI) is a quick-start video for macOS users. It shows every step of the setup process from installing a Python distribution (Anaconda) to testing your in-place build.
-- [Anaconda SciPy Dev Part II (macOS)](https://youtu.be/Faz29u5xIZc) is a highly recommended next step for making your development environment easy to work with.
- - TODO: Add quick-start page to accompany videos
+- [Development Environment Quickstart Guide (macOS)](https://github.com/scipy/scipy/wiki/Development-Environment-Quickstart-Guide-(macOS)) presents a step-by-step process for setting up a convenient SciPy development environment.
 - [Recommended Development Setup](http://scipy.github.io/devdocs/hacking.html#recommended-development-setup) includes some additional notes about the development setup.
+- [Building from Source](http://scipy.github.io/devdocs/building/index.html) - If you don't have macOS, try these instructions to help you build SciPy on your operating system.
 
 # Editing SciPy
 - [SciPy Development Workflow](https://docs.scipy.org/doc/numpy/dev/gitwash/development_workflow.html) lays out what to do after your development environment is set up.
