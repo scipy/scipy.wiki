@@ -43,7 +43,7 @@ The only thing left is to add an extension from this `.c` file using [`numpy.dis
    config.add_extension('mycython', sources=['mycython.c'],)  # this was new
    config.add_extension('_bglu_dense', sources=['_bglu_dense.c'])  # was already there
    ```
-6. Time it:
+6. Rebuild SciPy. Time it:
    ```
    from scipy.optimize.mycython import myfun
    %timeit myfun()
