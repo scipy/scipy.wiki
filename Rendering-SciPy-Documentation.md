@@ -4,7 +4,7 @@ To render the documentation on your own machine (macOS or Linux):
 1. Install [Sphinx](http://www.sphinx-doc.org/en/master/) or ensure that your installation is up to date.
 1. In a terminal window, browse to the `scipy/doc` directory. Note the presence of the file `Makefile`.
 1. Execute `git submodule update`. _Note: what does this do?_
-1. Enter `make html-scipy`. This uses the [Make build automation tool](https://en.wikipedia.org/wiki/Make_(software)) to execute the documentation build instructions from the `Makefile`. Unfortunately, this can take a while, even for small changes.
+1. Enter `make html-scipyorg`. This uses the [Make build automation tool](https://en.wikipedia.org/wiki/Make_(software)) to execute the documentation build instructions from the `Makefile`. Unfortunately, this can take a while, even for small changes.
 1. View the documentation in `scipy/doc/build/html-scipyorg`. 
 
 Once a PR is opened, you can check that documentation renders correctly on the cloud.
