@@ -76,4 +76,6 @@ The only thing left is to add an extension from this `.c` file using [`numpy.dis
    ```
    68.6 ns ± 1.95 ns per loop
    ```
-   The Cython code ran about 10 million times faster than the original Python code. In this case, the compiler probably optimized-away the loop, simply returning the final result. This sort of speedup is not typical for real code, but this exercise certainly illustrates the power of Cython when the alternative is many low-level operations in Python.
+   The Cython code ran about 10 million times faster than the original Python code. 
+
+In this case, the compiler probably optimized-away the loop, simply returning the final result. This sort of speedup is not typical for real code, but this exercise certainly illustrates the power of Cython when the alternative is many low-level operations in Python.
