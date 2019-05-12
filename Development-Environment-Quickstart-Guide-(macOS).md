@@ -6,11 +6,9 @@ This quickstart guide will cover:
 * creating a virtual environment that adds this development version of SciPy to the Python path
 on macOS.
 
-Its companion videos [Anaconda SciPy Dev: Part I (macOS)](https://youtu.be/1rPOSNd0ULI) and [Anaconda SciPy Dev: Part II (macOS)](https://youtu.be/Faz29u5xIZc) show many of the steps being performed. This guide may diverge slightly from the videos slightly over time with the goal of keeping this guide the simplest, up-to-date procedure.
+Its companion videos [Anaconda SciPy Dev: Part I (macOS)](https://youtu.be/1rPOSNd0ULI) and [Anaconda SciPy Dev: Part II (macOS)](https://youtu.be/Faz29u5xIZc) show many of the steps being performed. This guide may diverge slightly from the videos over time with the goal of keeping this guide the simplest, up-to-date procedure.
 
-This guide assumes that you are starting without an existing Python 3 installation. If you already have Python 3, you might want to uninstall it first to avoid ambiguity over which Python version is being used at the command line.
-
-_Note that this is not the only way to set up a development environment; there are many choices of Python distribution, C/Fortran compiler, and installation options. The steps here can often be adapted for other choices, but we cannot provide documentation tailored for them._
+_This guide assumes that you are starting without an existing Python 3 installation. If you already have Python 3, you might want to uninstall it first to avoid ambiguity over which Python version is being used at the command line. It is probably also possible to use your existing Python installation. This guide does not present the only way to set up a development environment; there are many valid choices of Python distribution, C/Fortran compiler, and installation options. The steps here can often be adapted for other choices, but we cannot provide documentation tailored for them._
 
 1. Download, install, and test the latest release of the [Anaconda Distribution of Python](https://www.anaconda.com/distribution/).  
 In addition to the latest version of Python 3, the Anaconda distribution includes dozens of the most popular Python packages for scientific computing, the Spyder integrated development environment (IDE), the `conda` package manager, and tools for managing virtual environments. 
@@ -43,5 +41,6 @@ We installed `python3` with Anaconda. `setup.py` is a script in the root directo
 1. Test the build: Enter `python3 runtests.py -v`
 `runtests.py` is another script in the SciPy root directory. It runs a suite of tests that make sure SciPy is working as it should, and `-v` activates the `--verbose` option to show all the test output.
 
-If the tests were successful, you now have a working development build of SciPy! (To be continued...)
+If the tests were successful, you now have a working development build of SciPy! You could stop here, but you would only be able to use this development build from within the SciPy root directory. This would be inconvenient, for instance, if you wrote a script to test your changes to SciPy but wanted to save them elsewhere on your computer. Without taking additional steps, this script would run using the version of SciPy that was distributed with Anaconda rather than the development version you just built.
+(To be continued...)
 
