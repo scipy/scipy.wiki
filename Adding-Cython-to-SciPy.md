@@ -43,7 +43,8 @@ The only thing left is to add an extension from this `.c` file using [`numpy.dis
    config.add_extension('mycython', sources=['mycython.c'],)  # this was new
    config.add_extension('_bglu_dense', sources=['_bglu_dense.c'])  # was already there
    ```
-6. Rebuild SciPy. Time it:
+6. Rebuild SciPy. Note that a `.so` file has been added to the `/scipy/optimize` directory.
+7. Time it:
    ```
    from scipy.optimize.mycython import myfun
    %timeit myfun()
@@ -53,12 +54,12 @@ The only thing left is to add an extension from this `.c` file using [`numpy.dis
    359 ms ± 6.98 ms per loop
    ```
    Cython sped up the pure Python code by a factor of ~2.
-7. That's not much of an improvement in the scheme of things. To see why, it helps to have Cython create an "annotated" version of our code to show bottlenecks. In a terminal window, call Cython on your `.pyx` file with the `-a` flag:
+8. That's not much of an improvement in the scheme of things. To see why, it helps to have Cython create an "annotated" version of our code to show bottlenecks. In a terminal window, call Cython on your `.pyx` file with the `-a` flag:
    ```
    cython -a scipy/optimize/mycython.pyx
    ```
    Note that this creates a new `.html` file in the `/scipy/optimize` directory. Open the `.html` file in any browser.
-8. The yellow-highlighted lines in the file indicate potential interaction between the compiled code and Python, which slows things down considerably. The intensity of the highlighting indicates the estimated severity of the interaction. In this case, much of the interaction can be avoided if we define the variable `i` as an integer so that Cython doesn't have to consider the possibility of it being a general Python object:
+9. The yellow-highlighted lines in the file indicate potential interaction between the compiled code and Python, which slows things down considerably. The intensity of the highlighting indicates the estimated severity of the interaction. In this case, much of the interaction can be avoided if we define the variable `i` as an integer so that Cython doesn't have to consider the possibility of it being a general Python object:
    ```
    def myfun():
        cdef int i = 1  # our first line of Cython code
@@ -67,7 +68,7 @@ The only thing left is to add an extension from this `.c` file using [`numpy.dis
        return i
    ```
    Recreating the annotated `.html` file shows that most of the Python interaction has disappeared.
-9. Rebuild SciPy, open an fresh IPython console, and `%timeit`:
+10. Rebuild SciPy, open an fresh IPython console, and `%timeit`:
    ```
    from scipy.optimize.mycython import myfun
    %timeit myfun()
