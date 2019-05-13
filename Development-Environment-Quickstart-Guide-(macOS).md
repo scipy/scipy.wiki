@@ -14,7 +14,7 @@ _This guide assumes that you are starting without an existing Python 3 installat
 (Consider following along with the companion video [Anaconda SciPy Dev: Part I (macOS)](https://youtu.be/1rPOSNd0ULI).) 
 1. Download, install, and test the latest release of the [Anaconda Distribution of Python](https://www.anaconda.com/distribution/).  
 In addition to the latest version of Python 3, the Anaconda distribution includes dozens of the most popular Python packages for scientific computing, the Spyder integrated development environment (IDE), the `conda` package manager, and tools for managing virtual environments. 
-1. (Optional) Install Apple Developer Tools. 
+1. Install Apple Developer Tools. 
 An easy way to do this is to [open a terminal window](https://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line), enter the command `xcode-select --install`, and follow the prompts. Apple Developer Tools includes [`git`](https://git-scm.com/), the software we need to download and manage the SciPy source code.
 1. Browse to the [SciPy repository on GitHub](https://github.com/scipy/scipy) and [create your own fork](https://help.github.com/en/articles/fork-a-repo).
 You might need to create a GitHub account if you don't already have one.
@@ -26,14 +26,12 @@ The URL will be the same as your fork's url, except it will end in ".git".
 1. Enter the command `git clone` followed by your fork's .git URL.
 Note that this creates in the terminal's working directory a `scipy` folder containing the SciPy source code.
 1. In the terminal, navigate into the `scipy` root directory (e.g. `cd scipy`).
-1. (Optional) Install [Homebrew](https://brew.sh/).
+1. Install [Homebrew](https://brew.sh/).
 Enter into the terminal<br>
 `/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`<br>
 or follow the installation instructions listed on the Homebrew website. 
 Homebrew is a package manager for macOS that will help you download `gcc`, the software we will use to compile C, C++, and Fortran code included in SciPy.
-1. (Optional) Use Homebrew to install `gcc` by entering the command `brew install gcc`.
-1. Instead of installing Homebrew and using it to install `gcc`, you can install `gcc` with `conda`, the package manager that came with the Anaconda distribution of Python. Enter `conda install gcc` in the terminal.
-1. If you didn't install Apple Developer tools above, you can install `git` with `conda`: `conda install git`.
+1. Use Homebrew to install `gcc` by entering the command `brew install gcc`.
 1. In the terminal, update/upgrade all of SciPy's dependencies: `conda update setuptools wheel cython numpy matplotlib pytest`
 1. (Optional) Check your present working directory by entering `pwd` at the terminal. You should be in the root `/scipy` directory, not in a directory ending `/scipy/scipy`.
 1. Do an in-place build.
