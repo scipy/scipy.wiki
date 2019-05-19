@@ -24,15 +24,15 @@ This table of contents is designed to help you quickly find the information you 
 
 # Unit Tests
 - **[NumPy/SciPy Testing Guidelines](https://github.com/numpy/numpy/blob/master/doc/TESTS.rst.txt)** is the definitive guide to writing SciPy unit tests.
-- [Running SciPy Tests Locally](https://github.com/scipy/scipy/wiki/Running-SciPy-Tests) documents `runtests.py`, a convenient script for building SciPy and running tests locally
+- **[Running SciPy Tests Locally](https://github.com/scipy/scipy/wiki/Running-SciPy-Tests)** documents `runtests.py`, a convenient script for building SciPy and running tests locally.
 - TODO: interpreting unit tests results on GitHub, and checking code coverage
 
 # Documentation
-- **[numpydoc docstring guide](https://numpydoc.readthedocs.io/en/latest/format.html)** contains everything you need to know about writing docstrings, which are rendered to produce HTML documentation using [Sphinx](http://www.sphinx-doc.org/en/master/)
+- **[numpydoc docstring guide](https://numpydoc.readthedocs.io/en/latest/format.html)** contains everything you need to know about writing docstrings, which are rendered to produce HTML documentation using [Sphinx](http://www.sphinx-doc.org/en/master/).
 - **[Rendering SciPy Documentation](https://github.com/scipy/scipy/wiki/Rendering-SciPy-Documentation)** - It's important to check how changes to the documentation render before merging a PR; this document explains how you can do that.
 
 # Benchmarks
-- [SciPy Benchmarks](https://github.com/scipy/scipy/tree/master/benchmarks) explains how to add benchmarks to SciPy using Airspeed Velocity
+- [SciPy Benchmarks](https://github.com/scipy/scipy/tree/master/benchmarks) explains how to add benchmarks to SciPy using Airspeed Velocity.
 
 # Cython
 - [Adding Cython to SciPy](https://github.com/scipy/scipy/wiki/Adding-Cython-to-SciPy) - Extending and compiling Python code with Cython can significantly improve its performance. This document helps you get started.
