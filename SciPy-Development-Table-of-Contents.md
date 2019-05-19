@@ -29,7 +29,7 @@ This table of contents is designed to help you quickly find the information you 
 
 # Documentation
 - **[numpydoc docstring guide](https://numpydoc.readthedocs.io/en/latest/format.html)** contains everything you need to know about writing docstrings, which are rendered to produce HTML documentation using [Sphinx](http://www.sphinx-doc.org/en/master/)
-- [Rendering SciPy Documentation](https://github.com/scipy/scipy/wiki/Rendering-SciPy-Documentation) - It's important to check how changes to the documentation render before merging a PR; this document explains how you can do that.
+- **[Rendering SciPy Documentation](https://github.com/scipy/scipy/wiki/Rendering-SciPy-Documentation)** - It's important to check how changes to the documentation render before merging a PR; this document explains how you can do that.
 
 # Benchmarks
 - [SciPy Benchmarks](https://github.com/scipy/scipy/tree/master/benchmarks) explains how to add benchmarks to SciPy using Airspeed Velocity
