@@ -17,6 +17,7 @@ Even in `/scipy/optimize/_bglu_dense.pyx`, most of the code resembles Python. Th
 The only thing left is to add an extension from this `.c` file using [`numpy.distutils`](https://docs.scipy.org/doc/numpy/reference/distutils.html). This takes just a single line in [`scipy/optimize/setup.py`](https://github.com/scipy/scipy/blob/master/scipy/optimize/setup.py): `config.add_extension('_bglu_dense', sources=['_bglu_dense.c'])`, `_bglu_dense.c` is the source and `_bglu_dense` is the name of the extension (for consistency). When SciPy is built, `_bglu_dense.c` will be compiled to machine code, and we will be able to import the `LU` and `BGLU` classes from the extension `_bglu_dense`. 
 
 # Excercise
+_See a video run-through of this example: [Cythonizing SciPy Code](https://youtu.be/K9bF7cjUJ7c)_
 0. Update Cython and create a new branch (e.g. `git checkout -b cython_test`) in which to make some experimental changes to SciPy
 1. Add some simple Python code in a `.py` file in the `/scipy/optimize` directory, say `/scipy/optimize/mypython.py`. For example:
    ```
