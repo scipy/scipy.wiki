@@ -1,6 +1,6 @@
 SciPy docstrings are rendered to html using [Sphinx](http://www.sphinx-doc.org/en/master/). Writing docstrings is covered in the [numpydoc docstring guide](https://numpydoc.readthedocs.io/en/latest/format.html); this document explains how to check that docstrings render properly.
 
-_For a video walkthrough, please see [Building SciPy Documentation with Sphinx](https://youtu.be/d_rxU6EiXrg)._
+_For a video walkthrough, please see [Building SciPy Documentation with Sphinx](https://youtu.be/kGSYU39EhJQ)._
 
 To render the documentation on your own machine (macOS or Linux):
 1. Install [Sphinx](http://www.sphinx-doc.org/en/master/) or ensure that your installation is up to date.
