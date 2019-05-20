@@ -34,9 +34,9 @@ python runtests.py -v -t scipy/optimize/tests/test_linprog.py::TestLinprogIPDens
 Other useful options include:
 - `-c` or `--coverage` to generate a test coverage report in `scipy/build/coverage/index.html`. _Note: [`pytest-cov`](https://pypi.org/project/pytest-cov/) must be installed._
 - `-n` or `--no-build` to prevent SciPy from updating the build before testing
-- `-j` or `--parallel` to engage multiple cores when building SciPy
+- `-j` or `--parallel` _n_  to engage _n_ cores when building SciPy; e.g. `python runtests.py -j 4` engages four cores. As of [#10172](https://github.com/scipy/scipy/pull/10172) this also runs the tests on four cores if [`pytest-xdist`](https://pypi.org/project/pytest-xdist/) is installed. 
 - `-m` or `--mode` `full` to run the full test suite, including slow tests. For example, `python runtests.py -m full`
-- `--` to send remaining command line arguments to `pytest` instead of `runtest.py`. For instance, while `-n` sent to `pytest.py` activates the `--no-build` option, `-n` sent to `pytest` runs the tests on multiple cores; e.g. `python runtests.py -- -n 4` runs tests using four cores. _Note: [`pytest-xdist`](https://pypi.org/project/pytest-xdist/) must be installed for testing on multiple cores._
+- `--` to send remaining command line arguments to `pytest` instead of `runtest.py`. For instance, while `-n` sent to `pytest.py` activates the `--no-build` option, `-n` sent to `pytest` runs the tests on multiple cores; e.g. `python runtests.py -- -n 4` runs tests using four cores. _Note: [`pytest-xdist`](https://pypi.org/project/pytest-xdist/)  must be installed for testing on multiple cores._
 
 Other options not documented here are listed in the `main` function of the source code for [`runtests.py`](https://github.com/scipy/scipy/blob/master/runtests.py). For much more information about `pytest`, see the [`pytest` documentation](https://docs.pytest.org/en/latest/usage.html).
 
