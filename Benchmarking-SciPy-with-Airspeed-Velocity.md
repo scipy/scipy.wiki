@@ -17,7 +17,7 @@ For more information about writing benchmarks, see the [asv documentation](https
 
 # Running benchmarks locally
 
-_Note: before beginning, ensure that [airspeed velocity](https://github.com/airspeed-velocity/asv) is installed.`
+_Note: before beginning, ensure that [airspeed velocity](https://github.com/airspeed-velocity/asv) is installed._
 
 After contributing new benchmarks, you should test them locally before submitting a pull request. 
 
