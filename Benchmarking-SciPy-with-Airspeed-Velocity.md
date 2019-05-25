@@ -1,19 +1,19 @@
 As written in the [airspeed velocity (asv) documentation](https://asv.readthedocs.io/en/stable/):
 > airspeed velocity (asv) is a tool for benchmarking Python packages over their lifetime. Runtime, memory consumption and even custom-computed values may be tracked. The results are displayed in an interactive web frontend that requires only a basic static webserver to host.
 
-To see what this means, take a look at [airspeed velocity of an unladen scipy](https://pv.github.io/scipy-bench/).  Each plot summarizes the execution time of a particular test over the commit history of the project; that is, as each commit is merged, the benchmark test is run, its execution time is measured, and the elapsed time is plotted. In addition to tracking the performance of the code a commit is _intended_ to affect, running _all_ benchmarks for each commit is particularly helpful for identifying unintentional regressions: significant increases in the execution time of one or more benchmark tests. As SciPy is a web of interconnected code, the repercussions of a small change may not be immediately obvious to a contributor, and this benchmark suite makes it easier to detect regressions and identify the commit that caused them. So when you contribute substantial new features - or notice a feature that doesn't already have a benchmark test - please consider writing benchmarks.  
+To see what this means, take a look at [airspeed velocity of an unladen scipy](https://pv.github.io/scipy-bench/).  Each plot summarizes the execution time of a particular test over the commit history of the project; that is, as each commit is merged, the benchmark test is run, its execution time is measured, and the elapsed time is plotted. In addition to tracking the performance of the code a commit is _intended_ to affect, running _all_ benchmarks for each commit is helpful for identifying unintentional regressions: significant increases in the execution time of one or more benchmark tests. As SciPy is a web of interconnected code, the repercussions of a small change may not be immediately obvious to a contributor, so this benchmark suite makes it easier to detect regressions and identify the commit that caused them. When you contribute a substantial new feature - or notice a feature that doesn't already have a benchmark test - please consider writing benchmarks.  
 
 # Writing benchmarks
 
+_The [Writing benchmarks](https://asv.readthedocs.io/en/stable/writing_benchmarks.html) section of the airspeed velocity documentation is the definitive guide to writing benchmarks. Please see also the [SciPy benchmarks readme](https://github.com/scipy/scipy/blob/master/benchmarks/README.rst)._
+
 To see how benchmarks are written, take a look at [`scipy/benchmarks/benchmarks/optimize_linprog.py`](https://github.com/scipy/scipy/blob/master/benchmarks/benchmarks/optimize_linprog.py). Each subclass of `Benchmark` defines a benchmark test. For example, the `KleeMinty` class defines a benchmark test based on the [Klee-Minty hypercube problem](https://en.wikipedia.org/wiki/Klee%E2%80%93Minty_cube), a diabolical test of the simplex algorithm for linear programming. The class has four parts:
-* `setup` prepares the benchmark to run. The execution time of this function is _not_ counted in the benchmark results, so this is a good place to set up all variables that define the problem. In the `KleeMinty` example, this involves generating arrays `c`, `A_ub`, and `b_ub` corresponding with a Klee-Minty hypercube in `dims` dimensions and storing them as instance variables of a `KleeMinty` object (`self`).
-* `time_klee_minty` actually runs the benchmark test. This function executes after a `KleeMinty` object has been instantiated and `setup` has run, so it gets the arrays defining the problem from `self`. Note that the prefix `time_` in the function name indicates to `asv` that the execution time of this function _is_ to be counted in the benchmark results.
-* `params` is a list of lists defining parameters of the test. Benchmarks are run for all possible combinations of these parameters. For example, the first time the benchmark is run, the first element of `methods` (`revised simplex`) is passed into `setup` and `time_klee_minty` as the first argument, `meth`, and the first element of `[3, 6, 9]` (`3`) is passed into  `setup` and `time_klee_minty` as the second argument, `dims`. The next time the benchmark is run, `setup` and `time_klee_minty` are passed `revised simplex` and `6` as arguments, and so on until all combinations of parameters have been used.
-* `param_names` is a list of human-readable names for each element of the `params` list. 
+* `setup` prepares the benchmark to run. The execution time of this function is _not_ counted in the benchmark results, so this is a good place to set up all variables that define the problem. In the `KleeMinty` example, this involves generating arrays `c`, `A_ub`, and `b_ub` corresponding with a Klee-Minty hypercube in `dims` dimensions and storing them as instance variables.
+* `time_klee_minty` actually runs the benchmark test. This function executes after a `KleeMinty` object has been instantiated and `setup` has run, so it gets the arrays defining the problem from `self`. Note that the prefix `time` in the function name indicates to `asv` that the execution time of this function _is_ to be counted in the benchmark results.
+* `params` is a list of lists defining parameters of the test. Benchmarks are run for all possible combinations of these parameters. For example, the first time the benchmark is run, the first element of `methods` (`simplex`) is passed into `setup` and `time_klee_minty` as the first argument, `meth`, and the first element of `[3, 6, 9]` (`3`) is passed into  `setup` and `time_klee_minty` as the second argument, `dims`. The next time the benchmark is run, `setup` and `time_klee_minty` are passed `revised simplex` and `6` as arguments, and so this continues until all combinations of parameters have been used.
+* `param_names` is a list of human-readable names for each element of the `params` list. These are used for presenting results. 
 
-Results of this benchmark over the past few years are available by clicking on the [KleeMinty.time_klee_minty](https://pv.github.io/scipy-bench/) link at [airspeed velocity of an unladen scipy](https://pv.github.io/scipy-bench/).  Note that each trace of the plot corresponds with a combination of benchmark parameters and environment settings (e.g. Cython version), that the human-readable `param_names` are used in the control panel on the left, and that the visibility of the traces can be toggled using the control panel.
-
-For more information about writing benchmarks, see the [asv documentation](https://asv.readthedocs.io/en/stable/writing_benchmarks.html) and the [SciPy benchmarks readme](https://github.com/scipy/scipy/blob/master/benchmarks/README.rst).
+Results of this benchmark over the past few years are available by clicking on the [KleeMinty.time_klee_minty](https://pv.github.io/scipy-bench/#optimize_linprog.KleeMinty.time_klee_minty) link at [airspeed velocity of an unladen scipy](https://pv.github.io/scipy-bench/).  Note that each trace of the plot corresponds with a combination of benchmark parameters and environment settings (e.g. Cython version), and that the visibility of the traces can be toggled using the control panel on the left.
 
 # Running benchmarks locally
 
@@ -50,24 +50,26 @@ To use it, navigate to `scipy/benchmarks` in the console and then execute:
 ```
 python run.py run
 ```
-just as the asv documentation suggests `asv run`. This would run the whole benchmark suite and save the results for comparison against future commits.
+Just like `asv run` from the asv documentation, this command runs the whole benchmark suite and saves the results for comparison against future commits.
 
 To run only a single benchmark, such as `KleeMinty` from `optimize_linprog.py`:
 ``` 
 python run.py run --bench optimize_linprog.KleeMinty
 ```
+(Note that the `--bench` option here is sent to `asv`; its meaning is different than the `--bench` option for `runtests.py`.)
 
 One great feature of `asv` is that it can automatically run a benchmark not just for the current commit, but for every commit in a range. `linprog` `method='interior-point'` was merged into SciPy with commit [`7fa17f2369e0e5ad055b23cc1a5ee079f9e8ca32`](https://github.com/scipy/scipy/commit/7fa17f2369e0e5ad055b23cc1a5ee079f9e8ca32), so let's run the `KleeMinty` benchmark for 10 commits between then and now to track its performance over time.
 ``` 
 python run.py run --bench optimize_linprog.KleeMinty --steps 10 7fa17f..
 ```
+_Note: this will take a while, because SciPy has to be rebuilt for each commit! For more information about specifying ranges of commits, see the [git revisions documentation](https://git-scm.com/docs/gitrevisions#_specifying_ranges)._
 
 To "publish" the results (prepare them to be viewed) and "preview" them in an interactive console:
 ``` 
 python run.py publish
 python run.py preview
 ```
-ASV will report that it is running a server so that you can review the results in a browser. Simply browse to [http://127.0.0.1:8080](http://127.0.0.1:8080) (local machine port 8080). 
+ASV will report that it is running a server. Using any browser, you can review the results by navigating to [http://127.0.0.1:8080](http://127.0.0.1:8080) (local machine, port 8080). 
 
-For much more information about the `asv` commands accessible via `run.py`, see the airspeed velocity [Commands](https://asv.readthedocs.io/en/stable/commands.html#commands) documentation. For more information about specifying ranges of commits, see the [git revisions documentation](https://git-scm.com/docs/gitrevisions#_specifying_ranges).
+For much more information about the `asv` commands accessible via `run.py`, see the airspeed velocity [Commands](https://asv.readthedocs.io/en/stable/commands.html#commands) documentation. (Tip: check out the `asv find` command and the `--quick`, `--skip-existing-commits`, and `--profile` options for `asv run`.)
  
