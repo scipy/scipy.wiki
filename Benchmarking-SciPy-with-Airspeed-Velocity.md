@@ -13,7 +13,7 @@ To see how benchmarks are written, take a look at [`scipy/benchmarks/benchmarks/
 
 Results of this benchmark over the past few years are available by clicking on the [KleeMinty.time_klee_minty](https://pv.github.io/scipy-bench/) link at [airspeed velocity of an unladen scipy](https://pv.github.io/scipy-bench/).  Note that each trace of the plot corresponds with a combination of benchmark parameters and environment settings (e.g. Cython version), that the human-readable `param_names` are used in the control panel on the left, and that the visibility of the traces can be toggled using the control panel.
 
-For more information about writing benchmarks, see the [asv documentation](https://asv.readthedocs.io/en/stable/writing_benchmarks.html).
+For more information about writing benchmarks, see the [asv documentation](https://asv.readthedocs.io/en/stable/writing_benchmarks.html) and the [SciPy benchmarks readme](https://github.com/scipy/scipy/blob/master/benchmarks/README.rst).
 
 # Running benchmarks locally
 
@@ -42,9 +42,9 @@ To compare benchmark results between the active branch and another, such as `mas
 python runtests.py --bench-compare master optimize_linprog.KleeMinty
 ```
 
-All of the commands above display the results in plain text in the console, and the results are not saved for comparison with future commits. For greater control, a graphical view, and to have results saved for tracking, you can use `scipy/benchmarks/run.py` to run the benchmarks. 
+All of the commands above display the results in plain text in the console, and the results are not saved for comparison with future commits. For greater control, a graphical view, and to have results saved for future comparison, you can use [`scipy/benchmarks/run.py`](https://github.com/scipy/scipy/blob/master/benchmarks/run.py) to run the benchmarks. 
 
-`run.py` is a "wrapper" for the `asv` terminal command, the use of which is described in the [airspeed velocity documentation](https://asv.readthedocs.io/en/stable/using.html#running-benchmarks). `run.py` simply sets some environment variables for you, then sends all command line arguments to `asv`. 
+`run.py` is a "wrapper" for the `asv` terminal command, the use of which is described in [Using airspeed velocity](https://asv.readthedocs.io/en/stable/using.html#running-benchmarks). `run.py` simply sets some environment variables for you, then sends all remaining command line arguments to `asv`. 
 
 To use it, navigate to `scipy/benchmarks` in the console and then execute:
 ```
