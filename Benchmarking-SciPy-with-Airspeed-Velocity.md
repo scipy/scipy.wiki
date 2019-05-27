@@ -1,3 +1,5 @@
+_This document introduces benchmarking, including reviewing SciPy benchmark test results online, writing a benchmark test, and running it locally. For a video run-through of writing a test and running it locally, see [Benchmarking SciPy](https://youtu.be/edLQ8KRpupQ)._
+
 As written in the [airspeed velocity (asv) documentation](https://asv.readthedocs.io/en/stable/):
 > airspeed velocity (asv) is a tool for benchmarking Python packages over their lifetime. Runtime, memory consumption and even custom-computed values may be tracked. The results are displayed in an interactive web frontend that requires only a basic static webserver to host.
 
