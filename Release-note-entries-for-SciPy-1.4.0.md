@@ -70,6 +70,11 @@ Deprecated features
 Backwards incompatible changes
 ------------------------------
 
+scipy.special changes
+---------------------
+
+The deprecated functions `hyp2f0`, `hyp1f2`, and `hyp3f0` have been removed.
+
 
 Other changes
 -------------
