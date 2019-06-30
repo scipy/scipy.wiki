@@ -78,3 +78,5 @@ The deprecated functions `hyp2f0`, `hyp1f2`, and `hyp3f0` have been removed.
 
 Other changes
 -------------
+
+The `LSODA` method of `scipy.integrate.solve_ivp` now correctly detects stiff problems.
