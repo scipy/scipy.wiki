@@ -41,6 +41,7 @@ New features
 
 
 ### scipy.linalg improvements
+- New boolean keyword argument `check_finite` for `scipy.linalg.norm`; whether to check that the input matrix contains only finite numbers. Disabling may give a performance gain, but may result in problems (crashes, non-termination) if the inputs do contain infinities or NaNs.
 
 ### scipy.misc improvements
 
