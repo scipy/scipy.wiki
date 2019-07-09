@@ -58,6 +58,9 @@ It is now possible to use linear and non-linear constraints with `scipy.optimize
 
 ### scipy.spatial improvements
 
+The bundled Qhull library was upgraded to version 2019.1,
+fixing several issues. Scipy-specific patches are no longer
+applied to it.
 
 ### scipy.special improvements
 
