@@ -32,6 +32,20 @@ New features
 
 ### scipy.cluster improvements
 
+### scipy.fft added
+
+`scipy.fft` is a new submodule that supersedes the `scipy.fftpack` submodule. For the most part, this is a drop-in replacement for `numpy.fft` and `scipy.fftpack` alike. With some important differences, `scipy.fft`:
+- uses NumPy's conventions for real transforms (`rfft`). This means the return value is a complex array, half the size of the full `fft` output. This is different from the output of `fftpack` which returned a real array representing complex components packed together.
+- does not include the convolutions or pseudo-differential operators from `fftpack`.
+
+This submodule is based on the pypocketfft library, developed by the author of pocketfft which was recently adopted by NumPy as well. pypocketfft offers a number of advantages over fftpack:
+- support for `long double` (`np.longfloat`) precision transforms.
+- faster multi-dimensional transforms using vectorisation
+- Bluestein’s algorithm removes the worst-case O(n^2) complexity of FFTPACK
+- the global interpreter lock (GIL) is released during transforms
+
+Note that `scipy.fftpack` has not been deprecated and will continue to be maintained but is now considered legacy. New code is recommended to use `scipy.fft` instead, where possible.
+
 ### scipy.integrate improvements
 
 ### scipy.interpolate improvements
