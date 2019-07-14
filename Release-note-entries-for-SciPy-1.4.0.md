@@ -110,3 +110,5 @@ Other changes
 -------------
 
 The `LSODA` method of `scipy.integrate.solve_ivp` now correctly detects stiff problems.
+
+`scipy.spatial.ckdtree` now accepts and correctly handles empty input data
