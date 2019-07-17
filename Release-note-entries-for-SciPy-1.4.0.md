@@ -76,6 +76,8 @@ The bundled Qhull library was upgraded to version 2019.1,
 fixing several issues. Scipy-specific patches are no longer
 applied to it.
 
+`scipy.spatial.SphericalVoronoi` has linear memory complexity and has improved performance.
+
 ### scipy.special improvements
 
 
