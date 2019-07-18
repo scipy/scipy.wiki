@@ -36,6 +36,7 @@ New features
 
 `scipy.fft` is a new submodule that supersedes the `scipy.fftpack` submodule. For the most part, this is a drop-in replacement for `numpy.fft` and `scipy.fftpack` alike. With some important differences, `scipy.fft`:
 - uses NumPy's conventions for real transforms (`rfft`). This means the return value is a complex array, half the size of the full `fft` output. This is different from the output of `fftpack` which returned a real array representing complex components packed together.
+- the inverse real to real transforms (`idct` and `idst`) are normalized for `norm=None` in the same way as `ifft`. This means the identity `idct(dct(x)) == x` is now true for all `norm` modes.
 - does not include the convolutions or pseudo-differential operators from `fftpack`.
 
 This submodule is based on the pypocketfft library, developed by the author of pocketfft which was recently adopted by NumPy as well. pypocketfft offers a number of advantages over fftpack:
