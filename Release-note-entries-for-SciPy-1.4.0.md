@@ -65,6 +65,8 @@ Note that `scipy.fftpack` has not been deprecated and will continue to be mainta
 ### scipy.optimize improvements
 It is now possible to use linear and non-linear constraints with `scipy.optimize.differential_evolution`, this uses an approach by Lampinen (A constraint handling approach for the differential evolution algorithm. Proceedings of the 2002 Congress on Evolutionary Computation. CEC'02 (Cat. No. 02TH8600). Vol. 2. IEEE, 2002).
 
+`scipy.optimize.linear_sum_assignment` has been re-written in C++ to improve performance.
+
 ### scipy.signal improvements
 
 
