@@ -39,13 +39,16 @@ New features
 - the inverse real to real transforms (`idct` and `idst`) are normalized for `norm=None` in the same way as `ifft`. This means the identity `idct(dct(x)) == x` is now true for all `norm` modes.
 - does not include the convolutions or pseudo-differential operators from `fftpack`.
 
-This submodule is based on the pypocketfft library, developed by the author of pocketfft which was recently adopted by NumPy as well. pypocketfft offers a number of advantages over fftpack:
+This submodule is based on the pypocketfft library, developed by the author of pocketfft which was recently adopted by NumPy as well. pypocketfft offers a number of advantages over fortran FFTPACK:
 - support for `long double` (`np.longfloat`) precision transforms.
 - faster multi-dimensional transforms using vectorisation
 - Bluestein’s algorithm removes the worst-case O(n^2) complexity of FFTPACK
 - the global interpreter lock (GIL) is released during transforms
 
 Note that `scipy.fftpack` has not been deprecated and will continue to be maintained but is now considered legacy. New code is recommended to use `scipy.fft` instead, where possible.
+
+### scipy.fftpack improvements
+`scipy.fftpack` now uses pypocketfft to perform its FFTs, offering the same speed and accuracy benefits listed for `scipy.fft` above but without the improved API.
 
 ### scipy.integrate improvements
 
