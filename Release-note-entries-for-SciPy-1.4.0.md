@@ -86,6 +86,7 @@ applied to it.
 
 ### scipy.special improvements
 
+Added `scipy.special.voigt` function.
 
 ### scipy.stats improvements
 
