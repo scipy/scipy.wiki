@@ -116,6 +116,14 @@ The deprecated functions `hyp2f0`, `hyp1f2`, and `hyp3f0` have been removed.
 The function `i0` is no longer registered with `numpy.dual`, so that `numpy.dual.i0` will unconditionally refer to the NumPy version regardless of whether `scipy.special` is imported.
 
 
+scipy.sparse changes
+--------------------
+
+Sparse matrix reshape now raises an error if shape is not two-dimensional,
+rather than guessing what was meant. The behavior is now the same as before
+Scipy 1.1.0.
+
+
 Other changes
 -------------
 
