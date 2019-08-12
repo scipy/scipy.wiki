@@ -1,4 +1,4 @@
-This document shows how to start developing SciPy in a Docker container. 
+This document shows how to start developing SciPy in a Docker container. These instructions should be considered a work in progress.
 
 ## Docker
 Docker is a program for running Linux virtual machines within a host operating system. There are Docker hosts for several OS's including macOS, Linux, 
@@ -34,6 +34,27 @@ Storage Driver: overlay2
 3) In a terminal window change the directory (using the `cd` command) to the folder that contains the SciPy git repository.
 4) Start up the Docker container with the following command:
 ```
-docker run -it -v scipy:/home/scipy scipy:wip /bin/bash
+docker run -it --rm -v $PWD/scipy:/home/scipy andyfaff/scipy-dev /bin/bash
 ```
-This command starts (`run`) an interactive (`-it`) Docker container named `wip` from the `scipy` [Docker Hub repository](). When the Docker container starts the the `scipy` directory from the current directory of the host is made available in the container as `/home/scipy`. The changes you make from the container to any of the files in that directory are also visible in the host, and vice-versa.
+This command starts (`run`) an interactive (`-it`) Docker container named `scipy-dev` from the `andyfaff` [Docker Hub repository](https://cloud.docker.com/repository/docker/andyfaff/scipy-dev). When the Docker container starts the the `scipy` directory from the current directory of the host (`$PWD`) is made available in the container as `/home/scipy`. The changes you make from the container to any of the files in that directory are also visible in the host, and vice-versa. When the container is shutdown it is removed (`--rm`)
+5) You should now be in the container, with something like
+```
+root@468e1b9564e4:/# 
+```
+as a prompt.
+
+6) You can navigate to the scipy source directory
+```
+cd /home/scipy
+```
+7) Now build scipy
+```
+python setup.py build
+```
+8) Try running the test suite
+```
+python runtests.py
+```
+9) You can make changes in a text editor/IDE in your host OS, and they will be visible within the container.
+
+The development workflow then follows the normal approach 
