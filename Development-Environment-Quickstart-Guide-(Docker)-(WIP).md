@@ -7,10 +7,10 @@ and Windows. [You can find the installation instructions here](https://docs.dock
 ## Setup a copy of the scipy repository on your computer
 Instructions listed here are intended for entry into a Terminal window, or a Windows Command window. We will use *Terminal window* as a collective term.
 
-1) Browse to the SciPy repository on GitHub and create your own fork. You might need to create a GitHub account if you don't already have one.
-2) Browse to your fork. Your fork will have a URL like https://github.com/andyfaff/scipy, except with your GitHub username in place of "andyfaff".
+1) Browse to the SciPy repository on [GitHub](https://github.com/scipy/scipy) and create your [own fork](https://help.github.com/en/articles/fork-a-repo). You might need to create a GitHub account if you don't already have one.
+2) Browse to your fork. Your fork will have a URL like [https://github.com/andyfaff/scipy](https://github.com/andyfaff/scipy), except with your GitHub username in place of "andyfaff".
 3) Click the big, green "Clone or download" button, and copy the ".git" URL to the clipboard. The URL will be the same as your fork's url, except it will end in ".git".
-4) Create a folder for the SciPy source code in a convenient place on your computer. Navigate to it in the terminal window.
+4) Create a folder for the SciPy source code in a convenient place on your computer. [Navigate](https://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line) to it in the terminal window.
 5) Enter the command `git clone` followed by your fork's .git URL. Note that this creates in the terminal's working directory a `scipy` folder containing the SciPy source code. This assumes that you have a `git` command line client that is available on your PATH, you can follow these [instructions to install a git client](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
 
 ## Starting Docker
@@ -49,23 +49,22 @@ as a prompt.
 ```
 cd /home/scipy
 ```
-7) The container has both Python 3.6 and Python 3.7 available. To start using/building scipy we need to install some dependencies
+
+7) (Optional) Check your present working directory by entering `pwd` at the terminal. You should be in the `/home/scipy` directory.
+
+8) The container has both Python 3.6 and Python 3.7 available. To start using/building scipy we need to install some dependencies
 ```
 pip3.7 install numpy cython pytest
 ```
 If you want to work on Python 3.6 use the `pip3.6` command.
 
-8) Now build scipy
-```
-python3.7 setup.py build
-```
+9) Do an in-place build. Enter `python3.7 setup.py build_ext --inplace`. 
+This will compile the C, C++, and Fortran code that comes with SciPy. `setup.py` is a script in the root directory of SciPy, which is why you have to be in the SciPy root directory to call it. `build_ext` is a command defined in `setup.py`, and `--inplace` is an option we'll use to ensure that the compiling happens in the SciPy directory you already have rather than some other folder on your computer.
 If you want to work on Python 3.6 use the `python3.6` command.
 
-9) Try running the test suite
-```
-python3.7 runtests.py
-```
+10) Test the build: Enter `python3.7 runtests.py -v`.
+`runtests.py` is another script in the SciPy root directory. It runs a suite of tests that make sure SciPy is working as it should, and -v activates the --verbose option to show all the test output.
 
-10) You can make changes in a text editor/IDE in your host OS, and they will be visible within the container. Alternatively use `vi` within the container to make changes.
+11) You can make changes in a text editor/IDE in your host OS, and they will be visible within the container. Alternatively use `vi` within the container to make changes.
 
 If you would like to contribute changes to the SciPy project, then the development workflow is very similar to that of [NumPy](https://docs.scipy.org/doc/numpy/dev/gitwash/).
