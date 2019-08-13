@@ -32,29 +32,40 @@ Storage Driver: overlay2
 ```
 
 3) In a terminal window change the directory (using the `cd` command) to the folder that contains the SciPy git repository.
+
 4) Start up the Docker container with the following command:
 ```
 docker run -it --rm -v $PWD/scipy:/home/scipy andyfaff/scipy-dev /bin/bash
 ```
-This command starts (`run`) an interactive (`-it`) Docker container named `scipy-dev` from the `andyfaff` [Docker Hub repository](https://cloud.docker.com/repository/docker/andyfaff/scipy-dev). When the Docker container starts the the `scipy` directory from the current directory of the host (`$PWD`) is made available in the container as `/home/scipy`. The changes you make from the container to any of the files in that directory are also visible in the host, and vice-versa. When the container is shutdown it is removed (`--rm`)
+This command starts (`run`) an interactive (`-it`) Docker container named `scipy-dev` (based on Ubuntu Bionic) from the `andyfaff` [Docker Hub repository](https://cloud.docker.com/repository/docker/andyfaff/scipy-dev). When the Docker container starts the the `scipy` directory from the current directory of the host (`$PWD`) is made available in the container as `/home/scipy`. The changes you make from the container to any of the files in that directory are also visible in the host, and vice-versa.
+
 5) You should now be in the container, with something like
 ```
 root@468e1b9564e4:/# 
 ```
 as a prompt.
 
-6) You can navigate to the scipy source directory
+6) Navigate to the scipy source directory, which is shared by the host OS.
 ```
 cd /home/scipy
 ```
-7) Now build scipy
+7) The container has both Python 3.6 and Python 3.7 available. To start using/building scipy we need to install some dependencies
 ```
-python setup.py build
+pip3.7 install numpy cython pytest
 ```
-8) Try running the test suite
-```
-python runtests.py
-```
-9) You can make changes in a text editor/IDE in your host OS, and they will be visible within the container.
+If you want to work on Python 3.6 use the `pip3.6` command.
 
-The development workflow then follows the normal approach 
+8) Now build scipy
+```
+python3.7 setup.py build
+```
+If you want to work on Python 3.6 use the `python3.6` command.
+
+9) Try running the test suite
+```
+python3.7 runtests.py
+```
+
+10) You can make changes in a text editor/IDE in your host OS, and they will be visible within the container. Alternatively use `vi` within the container to make changes.
+
+If you would like to contribute changes to the SciPy project, then the development workflow is very similar to that of [NumPy](https://docs.scipy.org/doc/numpy/dev/gitwash/).
