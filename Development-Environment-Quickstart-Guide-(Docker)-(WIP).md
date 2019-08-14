@@ -35,9 +35,9 @@ Storage Driver: overlay2
 
 4) Start up the Docker container with the following command:
 ```
-docker run -it --rm -v $PWD/scipy:/home/scipy andyfaff/scipy-dev /bin/bash
+docker run -it --rm -v $PWD/scipy:/home/scipy scipy/scipy-dev /bin/bash
 ```
-This command starts (`run`) an interactive (`-it`) Docker container named `scipy-dev` (based on Ubuntu Bionic) from the `andyfaff` [Docker Hub repository](https://cloud.docker.com/repository/docker/andyfaff/scipy-dev). When the Docker container starts the the `scipy` directory from the current directory of the host (`$PWD`) is made available in the container as `/home/scipy`. The changes you make from the container to any of the files in that directory are also visible in the host, and vice-versa.
+This command starts (`run`) an interactive (`-it`) Docker container named `scipy-dev` (based on Ubuntu Bionic) from the `andyfaff` [Docker Hub repository](https://cloud.docker.com/repository/docker/scipy/scipy-dev). When the Docker container starts the the `scipy` directory from the current directory of the host (`$PWD`) is made available in the container as `/home/scipy`. The changes you make from the container to any of the files in that directory are also visible in the host, and vice-versa.
 
 5) You should now be in the container, with something like
 ```
