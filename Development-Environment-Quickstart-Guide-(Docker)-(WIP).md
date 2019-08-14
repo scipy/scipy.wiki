@@ -54,7 +54,7 @@ cd /home/scipy
 
 8) The container has both Python 3.6 and Python 3.7 available. To start using/building scipy we need to install some dependencies
 ```
-pip3.7 install numpy cython pytest
+pip3.7 install numpy cython pytest pybind11
 ```
 If you want to work on Python 3.6 use the `pip3.6` command.
 
