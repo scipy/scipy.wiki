@@ -65,6 +65,6 @@ If you want to work on Python 3.6 use the `python3.6` command.
 10) Test the build: Enter `python3.7 runtests.py -v`.
 `runtests.py` is another script in the SciPy root directory. It runs a suite of tests that make sure SciPy is working as it should, and -v activates the --verbose option to show all the test output.
 
-11) You can make changes in a text editor/IDE in your host OS, and they will be visible within the container. Alternatively use `vi` within the container to make changes.
+11) You can make changes in a text editor/IDE in your host OS, and they will be visible within the container. Alternatively use the `vi` text editor within the container to make changes. No changes made within the container are retained when the container is exited, only changes made to files/folders within mounted volumes are kept.
 
 If you would like to contribute changes to the SciPy project, then the development workflow is very similar to that of [NumPy](https://docs.scipy.org/doc/numpy/dev/gitwash/).
