@@ -52,6 +52,8 @@ Note that `scipy.fftpack` has not been deprecated and will continue to be mainta
 
 ### scipy.integrate improvements
 
+- New `OdeSolver` is implemented --- `DOP853`. This is a high-order explicit Runge-Kutta method originally implemented in Fortran. Now we provide a pure Python implementation usable through `solve_ivp` with all its features.
+
 ### scipy.interpolate improvements
 
 
