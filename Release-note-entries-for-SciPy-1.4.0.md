@@ -44,6 +44,7 @@ This submodule is based on the pypocketfft library, developed by the author of p
 - faster multi-dimensional transforms using vectorisation
 - Bluestein’s algorithm removes the worst-case O(n^2) complexity of FFTPACK
 - the global interpreter lock (GIL) is released during transforms
+- optional multithreading of multi-dimensional transforms via the `workers` argument
 
 Note that `scipy.fftpack` has not been deprecated and will continue to be maintained but is now considered legacy. New code is recommended to use `scipy.fft` instead, where possible.
 
