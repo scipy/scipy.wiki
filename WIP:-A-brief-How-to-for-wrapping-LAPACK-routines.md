@@ -98,7 +98,6 @@ The `argone, argtwo` are basically the arguments that f2py uses to pass to the F
         integer intent(in):: x
         integer intent(in):: a = 4*x
         integer intent(in):: b = MAX(1,x)
-        double 
         integer intent(out):: c
 
     end subroutine myrout
