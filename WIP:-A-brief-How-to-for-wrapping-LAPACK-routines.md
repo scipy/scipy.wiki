@@ -1,6 +1,6 @@
 SciPy relies on LAPACK/BLAS libraries extensively. Many of the user-facing functions such as eigenvalue computations or matrix factorizations make calls to compiled FORTRAN routines behind the scenes. All these calls are actually handled via NumPy `f2py` module. For user-created functions often `f2py` is smart enough to guess the signature of the wrapped functions but LAPACK routines often need more care since a wrong call could easily end up in a segmentation fault or a crash. 
 
-Here we will try reduce the burden on the uninitiated for wrapping LAPACK functions. This document is meant for absolute starters and most of the very complicated details might be (misre-)presented as simple mechanisms. The goal here is to make function wrapping easier but not explaining `f2py` internals. We refer to the [official `f2py` manual](https://docs.scipy.org/doc/numpy-dev/f2py/) for all details
+Here we will try reduce the burden on the uninitiated for wrapping LAPACK functions. This document is meant for absolute starters and most of the very complicated details might be (misre-)presented as simple mechanisms. The goal here is to make function wrapping easier but not explaining `f2py` internals. We refer to the [official `f2py` manual](https://numpy.org/devdocs/f2py/index.html) for all details
 
 ## A brief `f2py` recap
 
