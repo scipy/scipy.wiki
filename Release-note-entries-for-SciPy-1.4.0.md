@@ -97,7 +97,7 @@ applied to it.
 - The documentation of many functions has been improved.
 
 ### scipy.stats improvements
-
+- It is now possible to efficiently reuse `scipy.stats.binned_statistic_dd` with new values by providing the result of a previous call to the function.
 
 Deprecated features
 -------------------
