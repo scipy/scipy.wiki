@@ -87,6 +87,8 @@ applied to it.
 
 `scipy.spatial.SphericalVoronoi` now has linear memory complexity, improved performance, and supports single-hemisphere generators. Support has also been added for handling generators that lie on a great circle arc (geodesic input).
 
+`scipy.spatial.transform.Rotation` now includes functions for calculation of a mean rotation, generation of the 3D rotation groups, and reduction of rotations with rotational symmetries.
+
 ### scipy.special improvements
 
 - The Voigt function has been added as `scipy.special.voigt`.
