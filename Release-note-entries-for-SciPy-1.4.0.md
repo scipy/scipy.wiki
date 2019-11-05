@@ -117,6 +117,9 @@ The exception to this rule is using ``scipy.fft`` as a function --
 :mod:`scipy.fft` is now meant to be used only as a module, so the ability to
 call ``scipy.fft(...)`` will be removed in SciPy 1.5.0.
 
+In `scipy.spatial.Rotation` methods `from_dcm`, `as_dcm` were renamed to `from_matrix`, `as_matrix`
+respectively. The old names will be removed in SciPy 1.6.0.
+
 Backwards incompatible changes
 ------------------------------
 
