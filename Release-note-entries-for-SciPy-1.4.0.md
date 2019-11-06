@@ -102,6 +102,7 @@ applied to it.
 - The generalized inverse Gaussian distribution (`scipy.stats.geninvgauss`) has been added.
 - It is now possible to efficiently reuse `scipy.stats.binned_statistic_dd` with new values by providing the result of a previous call to the function.
 
+
 Deprecated features
 -------------------
 
@@ -145,3 +146,5 @@ Other changes
 The `LSODA` method of `scipy.integrate.solve_ivp` now correctly detects stiff problems.
 
 `scipy.spatial.ckdtree` now accepts and correctly handles empty input data
+`scipy.stats.binned_statistic_dd` now calculates the standard deviation statistic in a numerically stable way. 
+`scipy.stats.binned_statistic_dd` now throws an error is the input data contains either `np.nan` or `np.inf`. 
