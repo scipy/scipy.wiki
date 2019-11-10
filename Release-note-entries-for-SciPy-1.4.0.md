@@ -141,7 +141,9 @@ scipy.sparse changes
 
 Sparse matrix reshape now raises an error if shape is not two-dimensional,
 rather than guessing what was meant. The behavior is now the same as before
-Scipy 1.1.0.
+SciPy 1.1.0.
+
+It is now possible to use the LOBPCG method in ``sparse.linalg.svds``.
 
 
 Other changes
