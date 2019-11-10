@@ -82,6 +82,8 @@ It is now possible to use linear and non-linear constraints with `scipy.optimize
 
 ### scipy.sparse improvements
 
+It is now possible to use the LOBPCG method in ``sparse.linalg.svds``.
+
 
 ### scipy.spatial improvements
 
@@ -142,9 +144,6 @@ scipy.sparse changes
 Sparse matrix reshape now raises an error if shape is not two-dimensional,
 rather than guessing what was meant. The behavior is now the same as before
 SciPy 1.1.0.
-
-It is now possible to use the LOBPCG method in ``sparse.linalg.svds``.
-
 
 Other changes
 -------------
