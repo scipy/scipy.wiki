@@ -32,6 +32,10 @@ New features
 
 ### scipy.cluster improvements
 
+### scipy.constants improvements
+
+`scipy.constants` has been updated with the CODATA 2018 constants.
+
 ### scipy.fft added
 
 `scipy.fft` is a new submodule that supersedes the `scipy.fftpack` submodule. For the most part, this is a drop-in replacement for `numpy.fft` and `scipy.fftpack` alike. With some important differences, `scipy.fft`:
