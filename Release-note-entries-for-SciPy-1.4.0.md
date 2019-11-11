@@ -84,6 +84,8 @@ It is now possible to use linear and non-linear constraints with `scipy.optimize
 
 It is now possible to use the LOBPCG method in ``sparse.linalg.svds``.
 
+A solver for the maximum flow problem has been added as ``scipy.sparse.csgraph.maximum_flow``-
+
 
 ### scipy.spatial improvements
 
