@@ -82,10 +82,12 @@ It is now possible to use linear and non-linear constraints with `scipy.optimize
 
 ### scipy.sparse improvements
 
-It is now possible to use the LOBPCG method in ``sparse.linalg.svds``.
+It is now possible to use the LOBPCG method in `scipy.sparse.linalg.svds`.
 
-A solver for the maximum flow problem has been added as ``scipy.sparse.csgraph.maximum_flow``-
+A solver for the maximum flow problem has been added as `scipy.sparse.csgraph.maximum_flow`-
 
+`scipy.sparse.csgraph.maximum_bipartite_matching` now allows non-square inputs,
+no longer requires a perfect matching to exist, and has improved performance.
 
 ### scipy.spatial improvements
 
