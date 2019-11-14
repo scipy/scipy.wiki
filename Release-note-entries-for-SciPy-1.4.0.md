@@ -79,6 +79,9 @@ It is now possible to use linear and non-linear constraints with `scipy.optimize
 
 ### scipy.signal improvements
 
+The implementation of `choose_conv_method` has been updated to reflect the
+new FFT implementation. In addition, the performance has been significantly
+improved (with rather drastic improvements in edge cases).
 
 ### scipy.sparse improvements
 
