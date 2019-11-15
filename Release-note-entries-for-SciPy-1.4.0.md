@@ -87,13 +87,13 @@ improved (with rather drastic improvements in edge cases).
 
 It is now possible to use the LOBPCG method in `scipy.sparse.linalg.svds`.
 
-`LinearOperator` now supports new operation `rmatmat` for adjoint matrix-matrix multiplication, 
-in addition to `rmatvec` in `scipy.sparse.linalg`.
+`scipy.sparse.linalg.LinearOperator` now supports the operation ``rmatmat`` for
+adjoint matrix-matrix multiplication, in addition to ``rmatvec``.
 
-Multiple stability updates enable float32 support in LOBPCG eigenvalue solver for symmetric 
-and Hermitian eigenvalues problems in `scipy.sparse.linalg.eigen.lobpcg`.
+Multiple stability updates enable float32 support in the LOBPCG eigenvalue solver for symmetric 
+and Hermitian eigenvalues problems in `scipy.sparse.linalg.lobpcg`.
 
-A solver for the maximum flow problem has been added as `scipy.sparse.csgraph.maximum_flow`-
+A solver for the maximum flow problem has been added as `scipy.sparse.csgraph.maximum_flow`.
 
 `scipy.sparse.csgraph.maximum_bipartite_matching` now allows non-square inputs,
 no longer requires a perfect matching to exist, and has improved performance.
