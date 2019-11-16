@@ -56,8 +56,9 @@ Note that `scipy.fftpack` has not been deprecated and will continue to be mainta
 `scipy.fftpack` now uses pypocketfft to perform its FFTs, offering the same speed and accuracy benefits listed for `scipy.fft` above but without the improved API.
 
 ### scipy.integrate improvements
+New `scipy.integrate.quad_vec` function, providing functionality of `quad` for array-valued functions.
 
-- New `OdeSolver` is implemented --- `DOP853`. This is a high-order explicit Runge-Kutta method originally implemented in Fortran. Now we provide a pure Python implementation usable through `solve_ivp` with all its features.
+New `OdeSolver` is implemented --- `scipy.integrate.DOP853`. This is a high-order explicit Runge-Kutta method originally implemented in Fortran. Now we provide a pure Python implementation usable through `solve_ivp` with all its features.
 
 ### scipy.interpolate improvements
 
