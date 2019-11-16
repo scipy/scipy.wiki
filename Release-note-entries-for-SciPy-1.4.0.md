@@ -44,7 +44,7 @@ New features
 - does not include the convolutions or pseudo-differential operators from `fftpack`.
 
 This submodule is based on the pypocketfft library, developed by the author of pocketfft which was recently adopted by NumPy as well. pypocketfft offers a number of advantages over fortran FFTPACK:
-- support for `long double` (`np.longfloat`) precision transforms.
+- support for `long double` (`np.longfloat`) precision transforms
 - faster multi-dimensional transforms using vectorisation
 - Bluestein’s algorithm removes the worst-case O(n^2) complexity of FFTPACK
 - the global interpreter lock (GIL) is released during transforms
@@ -164,6 +164,6 @@ Other changes
 
 The `LSODA` method of `scipy.integrate.solve_ivp` now correctly detects stiff problems.
 
-`scipy.spatial.ckdtree` now accepts and correctly handles empty input data
+`scipy.spatial.ckdtree` now accepts and correctly handles empty input data.
 `scipy.stats.binned_statistic_dd` now calculates the standard deviation statistic in a numerically stable way. 
-`scipy.stats.binned_statistic_dd` now throws an error is the input data contains either `np.nan` or `np.inf`. 
+`scipy.stats.binned_statistic_dd` now throws an error if the input data contains either `np.nan` or `np.inf`. 
