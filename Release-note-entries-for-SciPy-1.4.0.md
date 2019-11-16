@@ -110,7 +110,7 @@ applied to it.
 
 ### scipy.special improvements
 
-- The Voigt function has been added as `scipy.special.voigt`.
+- The Voigt profile has been added as `scipy.special.voigt_profile`.
 - A real dispatch has been added for the Wright Omega function (`scipy.special.wrightomega`).
 - The analytic continuation of the Riemann zeta function has been added. (The Riemann zeta function is the one-argument variant of `scipy.special.zeta`.)
 - The complete elliptic integral of the first kind (`scipy.special.ellipk`) is now available in `scipy.special.cython_special`.
