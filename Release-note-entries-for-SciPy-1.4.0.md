@@ -166,4 +166,5 @@ The `LSODA` method of `scipy.integrate.solve_ivp` now correctly detects stiff pr
 
 `scipy.spatial.ckdtree` now accepts and correctly handles empty input data.
 `scipy.stats.binned_statistic_dd` now calculates the standard deviation statistic in a numerically stable way. 
-`scipy.stats.binned_statistic_dd` now throws an error if the input data contains either `np.nan` or `np.inf`. 
+`scipy.stats.binned_statistic_dd` now throws an error if the input data contains either `np.nan` or `np.inf`.
+Similarly, in `scipy.stats` now all continuous distributions' `.fit()` methods throw an error if the input data contain any instance of either `np.nan` or `np.inf`.
