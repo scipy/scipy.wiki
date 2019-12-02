@@ -45,6 +45,7 @@ New features
 ### scipy.io improvements
 
 ### scipy.linalg improvements
+* Python wrappers for LAPACK routines ?getc2 and ?gesc2 have been added.
 
 ### scipy.misc improvements
 
