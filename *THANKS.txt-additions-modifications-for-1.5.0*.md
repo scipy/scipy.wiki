@@ -4,4 +4,6 @@ John Doe for the cross-cross linear programming method and improvements to scipy
 
 Andrew Reed for improving scipy.stats.dlaplace.rvs. (@andrewreed, gh-11069)
 
+Atsushi Sakai for improving Dockerfile comment. (@AtsushiSakai, gh-11155)
+
 *The following entries will be **modified** (by replacement) in [THANKS.txt](https://github.com/scipy/scipy/blob/master/THANKS.txt) for SciPy 1.5.0. Plain text only, please. Please ensure the name matches an existing name exactly.* For our reference, please also include your GitHub username and PR number(s) within parentheses. (Text in parentheses will not appear in [THANKS.txt](https://github.com/scipy/scipy/blob/master/THANKS.txt).*
