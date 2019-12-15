@@ -10,4 +10,6 @@ Wenhui Xing for bug fix in scipy.signal.resample (@wenhui-prudencemed, gh-11167)
 
 Nico Schlömer for some clean-ups (@nschloe, gh-11159)
 
+Siddhesh Poyarekar for aarch64 testing and fixes (@siddhesh, gh-10935, gh-11181, gh-11182)
+
 *The following entries will be **modified** (by replacement) in [THANKS.txt](https://github.com/scipy/scipy/blob/master/THANKS.txt) for SciPy 1.5.0. Plain text only, please. Please ensure the name matches an existing name exactly.* For our reference, please also include your GitHub username and PR number(s) within parentheses. (Text in parentheses will not appear in [THANKS.txt](https://github.com/scipy/scipy/blob/master/THANKS.txt).*
