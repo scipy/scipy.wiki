@@ -72,6 +72,8 @@ Deprecated features
 
 ### scipy.special changes
 
+The `bdtr`, `bdtrc`, and `bdtri` functions are deprecating non-negative non-integral `n` arguments. With this release `n>0` is still supported for arbitrary `n`. However, a deprecation warning is emitted notifying that non-integral `n` will not be supported with SciPy `1.7.0` release. 
+
 ### scipy.spatial changes
 
 
