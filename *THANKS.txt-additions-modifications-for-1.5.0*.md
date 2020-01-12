@@ -6,6 +6,8 @@ Andrew Reed for improving scipy.stats.dlaplace.rvs. (@andrewreed, gh-11069)
 
 Atsushi Sakai for improving Dockerfile comment. (@AtsushiSakai, gh-11155)
 
+Atsushi Sakai for adding input validation for ellipord. (@AtsushiSakai, gh-11156)
+
 Wenhui Xing for bug fix in scipy.signal.resample (@wenhui-prudencemed, gh-11167)
 
 Nico Schlömer for some clean-ups (@nschloe, gh-11159)
