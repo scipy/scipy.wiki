@@ -52,6 +52,11 @@ New features
 ### scipy.ndimage improvements
 
 ### scipy.optimize improvements
+* The finite difference numerical differentiation used in various `minimize` methods that use gradients has several new features:
+ 1. 2-point, 3-point, or complex step finite differences can be used. Previously only a 2-step finite difference was available.
+ 2. There is now the possibility to use a relative step size, previously only an absolute step size was available.
+ 3. If the `minimize` method uses bounds the numerical differentiation strictly obeys those limits.
+ 4. The numerical differentiation machinery now makes use of a simple cache, which in some cases can reduce the number of function evaluations.
 
 ### scipy.signal improvements
 
