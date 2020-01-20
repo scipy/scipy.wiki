@@ -23,5 +23,7 @@ Chelsea Liu for bug fix and improvements to scipy.optimize.linprog (@zchelseal, 
 Lucas Roberts for improvements to scipy.{special, stats} (@rlucas7)
 
 Christian Clauss for resolving an undefined name and removing Python 2 code (@cclauss, gh-11337, gh-11338, gh-11340, gh-11342)
+
+Peter Bell for work on scipy.fft (@peterbell10)
  
 *The following entries will be **modified** (by replacement) in [THANKS.txt](https://github.com/scipy/scipy/blob/master/THANKS.txt) for SciPy 1.5.0. Plain text only, please. Please ensure the name matches an existing name exactly.* For our reference, please also include your GitHub username and PR number(s) within parentheses. (Text in parentheses will not appear in [THANKS.txt](https://github.com/scipy/scipy/blob/master/THANKS.txt).*
