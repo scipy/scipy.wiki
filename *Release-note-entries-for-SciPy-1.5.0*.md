@@ -35,7 +35,7 @@ New features
 ### scipy.constants improvements
 
 ### scipy.fft improvements
-1. A new keyword-only argument `plan` is added to all FFT functions in this module. It is reserved for downstream FFT vendors and currently not used in SciPy.
+1. A new keyword-only argument `plan` is added to all FFT functions in this module. It is reserved for passing in a precomputed plan provided by downstream FFT vendors, and it is currently not used in SciPy.
 
 ### scipy.fftpack improvements
 
