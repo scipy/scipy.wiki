@@ -61,6 +61,8 @@ New features
 
 ### scipy.signal improvements
 
+1. A new optional argument `include_nyquist` is added to `freqz` functions in this module. It is used for including the last frequency (Nyquist frequency).
+
 ### scipy.sparse improvements
 
 ### scipy.spatial improvements
