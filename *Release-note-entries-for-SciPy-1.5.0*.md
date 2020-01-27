@@ -58,12 +58,14 @@ New features
  2. There is now the possibility to use a relative step size, previously only an absolute step size was available.
  3. If the `minimize` method uses bounds the numerical differentiation strictly obeys those limits.
  4. The numerical differentiation machinery now makes use of a simple cache, which in some cases can reduce the number of function evaluations.
+* The performance of sparse presolve is greatly improved, with benchmarks showing speedups between 1.5x and 30x.
 
 ### scipy.signal improvements
 
 1. A new optional argument `include_nyquist` is added to `freqz` functions in this module. It is used for including the last frequency (Nyquist frequency).
 
 ### scipy.sparse improvements
+* Outer indexing is now faster when using a 2d column vector to select column indices.
 
 ### scipy.spatial improvements
 
