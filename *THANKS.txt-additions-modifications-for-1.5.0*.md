@@ -29,5 +29,7 @@ Peter Bell for work on scipy.fft (@peterbell10)
 Heshy Roskes for fixes in scipy.optimize and documentation fixes in scipy.interpolate (@hroskes, gh-9931, gh-9962, gh-11405)
 
 Leo Fang for adding a new `plan` argument to `scipy.fft` (@leofang, gh-11408)
+
+Charles Jekel for bug fix in optimize benchmarks (@cjekel, gh-11440)
  
 *The following entries will be **modified** (by replacement) in [THANKS.txt](https://github.com/scipy/scipy/blob/master/THANKS.txt) for SciPy 1.5.0. Plain text only, please. Please ensure the name matches an existing name exactly. For our reference, please also include your GitHub username and PR number(s) within parentheses. (Text in parentheses will not appear in [THANKS.txt](https://github.com/scipy/scipy/blob/master/THANKS.txt).)*
