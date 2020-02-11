@@ -46,6 +46,9 @@ New features
 ### scipy.io improvements
 
 ### scipy.linalg improvements
+
+* `scipy.linalg.eigh` has been renewed. Now various LAPACK drivers can be selected at will and also subset of eigenvalues can be requested via `subset_by_value` keyword. Another keyword `subset_by_index` is introduced. Keywords `turbo` and `eigvals` are deprecated.
+* Similarly, standard and generalized Hermitian eigenvalue LAPACK routines `?<sy/he>evx` are added and existing ones now have full `_lwork` counterparts.
 * Python wrappers for LAPACK routines `?getc2` and `?gesc2` have been added.
 
 ### scipy.misc improvements
@@ -89,6 +92,11 @@ The `bdtr`, `bdtrc`, and `bdtri` functions are deprecating non-negative non-inte
 
 Backwards incompatible changes
 ------------------------------
+
+### scipy.linalg changes
+
+* The output signatures of `?syevr`, `?heevr` have been changed from `w, v, info` to `w, v, m, isuppz, info`
+* The order of output arguments `w`, `v` of `<sy/he>{gv, gvd, gvx}` is swapped.
 
 ### scipy.special changes
 
