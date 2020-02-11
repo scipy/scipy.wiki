@@ -78,7 +78,7 @@ New features
 
 ### scipy.stats improvements
 * The function for generating random samples in `scipy.stats.dlaplace` has been improved. The new function generates random samples by calculating the difference between two independent and identically distributed geometric distributions. This new function is approximately twice as fast as the previous (default) function which generated samples by inverting the CDF. This new function also uses less memory than the previous function. For one sample, the new function uses ~25% less memory; for one million samples, it uses ~40% less memory; for ten million samples, it uses ~60% less memory.
-
+* `scipy.stats` functions that accept a seed for reproducible calculations using random number generation (e.g. random variates from distributions) can now use the modern `np.random.Generator` as well as the legacy `np.random.RandomState` as a seed.
 
 Deprecated features
 -------------------
