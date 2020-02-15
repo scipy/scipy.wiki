@@ -49,7 +49,10 @@ New features
 
 * `scipy.linalg.eigh` has been renewed. Now various LAPACK drivers can be selected at will and also subset of eigenvalues can be requested via `subset_by_value` keyword. Another keyword `subset_by_index` is introduced. Keywords `turbo` and `eigvals` are deprecated.
 * Similarly, standard and generalized Hermitian eigenvalue LAPACK routines `?<sy/he>evx` are added and existing ones now have full `_lwork` counterparts.
-* Python wrappers for LAPACK routines `?getc2` and `?gesc2` have been added.
+* Wrappers for the following LAPACK routines have been added to `scipy.linalg.lapack`:
+   * `?getc2`: computes the LU factorization of a general matrix with complete pivoting
+   * `?gesc2`: solves a linear system given an LU factorization from `?getc2`
+   * `?geqrfp`: computes the QR factorization of a general matrix with non-negative elements on the diagonal of R
 
 ### scipy.misc improvements
 
