@@ -34,4 +34,6 @@ Charles Jekel for bug fix in optimize benchmarks (@cjekel, gh-11440)
 
 G. D. McBain for correcting some misspellings in scipy.sparse.linalg.arpack (@gdmcbain, gh-11461)
 
+Lakshay Garg for fixing `scipy.special.fresnel` documentation (@lakshayg, gh-11519)
+
 *The following entries will be **modified** (by replacement) in [THANKS.txt](https://github.com/scipy/scipy/blob/master/THANKS.txt) for SciPy 1.5.0. Plain text only, please. Please ensure the name matches an existing name exactly. For our reference, please also include your GitHub username and PR number(s) within parentheses. (Text in parentheses will not appear in [THANKS.txt](https://github.com/scipy/scipy/blob/master/THANKS.txt).)*
