@@ -35,7 +35,8 @@ New features
 ### scipy.constants improvements
 
 ### scipy.fft improvements
-1. A new keyword-only argument `plan` is added to all FFT functions in this module. It is reserved for passing in a precomputed plan provided by downstream FFT vendors, and it is currently not used in SciPy.
+
+A new keyword-only argument `plan` is added to all FFT functions in this module. It is reserved for passing in a precomputed plan provided by downstream FFT vendors, and it is currently not used in SciPy.
 
 ### scipy.fftpack improvements
 
@@ -53,6 +54,8 @@ New features
    * `?getc2`: computes the LU factorization of a general matrix with complete pivoting
    * `?gesc2`: solves a linear system given an LU factorization from `?getc2`
    * `?geqrfp`: computes the QR factorization of a general matrix with non-negative elements on the diagonal of R
+
+The function `scipy.linalg.khatri_rao`, which computes the Khatri-Rao product, was added.
 
 ### scipy.misc improvements
 
