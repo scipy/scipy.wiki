@@ -67,7 +67,9 @@ The function `scipy.linalg.khatri_rao`, which computes the Khatri-Rao product, w
  2. There is now the possibility to use a relative step size, previously only an absolute step size was available.
  3. If the `minimize` method uses bounds the numerical differentiation strictly obeys those limits.
  4. The numerical differentiation machinery now makes use of a simple cache, which in some cases can reduce the number of function evaluations.
-* The performance of sparse presolve is greatly improved, with benchmarks showing speedups between 1.5x and 30x.
+* The `linprog` benchmark suite has been expanded considerably.
+* The performance of `linprog`'s dense pivot-based redundancy removal routine has been improved.
+* The performance of `linprog`'s sparse presolve is greatly improved, with benchmarks showing speedups between 1.5x and 30x.
 
 ### scipy.signal improvements
 
