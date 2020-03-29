@@ -1,0 +1,236 @@
+#####################
+A Few Notes On Cython
+#####################
+
+Written 2020/03/28, Nicholas McKibben
+
+Motivation
+==========
+
+So you found a C/C++ library that you think would be really nice to call from Python.  You have a few options:
+
+1. Rewrite the fool thing in Python
+2. Wrap the library using ctypes
+3. Wrap the library using Cython
+
+There are indeed more ways to do this, but these listed above are the most common ways to tackle this problem.
+
+Now, you should always prefer `1`.  Compatibility issues almost disappear if you write it in Python.  Obviously if everything were as easy as rewriting it in Python, you wouldn't be reading this document.  So the problem is obviously when the library is large and/or complicated enough that it is not worth it to rewrite and maintain yourself.
+
+ctypes (see `docs <https://docs.python.org/3/library/ctypes.html>`_) comes packaged with Python and can be great for simple things.  I am of the opinion that it is almost always the wrong thing to do (TM) in the context of scientific computing.  If it is really as simple as a quick ctypes wrapper, by all means, but it probably won't be.
+
+Enter `cython <https://cython.org/>`_.  It says about itself: "[Cython] makes writing C extensions for Python as easy as Python itself."  Of course you should never trust what anyone or anything says about itself.  It is a powerful tool and thus has some bloat and a learning curve.  In the context of scipy, the bloat is already there (it's used extensively in many modules) so the only thing left is learning how to use it.  ctypes will be an untenable solution in the context of scientific computing where working efficiently with numpy arrays and dynamically allocated arrays is important.  Fortunately, this is where Cython shines with lots of functionality right out of the box.
+
+Working with Cython
+===================
+
+Please see the `Cython docs <https://cython.readthedocs.io/en/latest/>`_.  These should be your gospel texts when developing with Cython.  There are often ways, varied and sundry, of working around core Cython mechanics to achieve some end, but there are no guarantees that a hack won't break in a future release or that behavior will be consistent across the code base.  There is almost always a way to do what you want that is sanctioned by the docs.  In the case that there isn't, resort to StackOverflow and hope for the best.
+
+There are lots of ways to think about Cython.  I think most people approach it as a way to speed their Python programs up.  Often you'll find a raw increase in performance just by adding a few typed variables, especially when you have a lot of looping.  Performance improvement is not the focus of this document.  We are approaching Cython as a tool to call highly performant C/C++ libraries from Python.
+
+I also find it helpful to treat Cython as another programming language itself.  Python is (mostly) a subset of that language -- most things that work in Python will work in Cython.  Sometimes you'll run into things that won't, for example, `namedtuple` doesn't work (currently).  As a rule, anything that you would like to be very Python-like, should be done in Python.  Cython also has elements of C, but anything you'd like to be very C/C++ should be done in C/C++.  Cython has deeper roots in C than C++, but C++ support is catching up.  As mentioned, Cython is very well suited for the things you want to tie together.
+
+This guide will be opinionated.  Here are some guiding principles
+
+- Make a `PXD` file for every header you want to use
+- You never have to manage memeory if you don't want to -- and you probably don't want to
+- Use your `PXD` files to write a single `PYX` file that will contain the wrapper
+
+Headers
+-------
+
+The external library you want to call should have its interfaces defined in header files.  These should include all classes and functions.
+
+There is a simple formula for making a `PXD`
+
+1. Make a `PXD` file with the same name (doesn't have to be, but makes it easier to organize).  So `[header].h` -> `[header].pxd`.
+2. Place all the `PXD` files in the same directory with a blank `__init__.pyd` file.  You can put them in separate directories, but pain and agony await for those that try this.
+3. Enumerate the things in the header that you need.
+
+You don't need to copy every single thing from the headers into the `PXD` files, only the things you need.  Cython is not able to read header files directly because parsing C++ is notoriously hard.  It's for this reason that automated `PXD` creation tools are no good and probably unmaintained.  I've had some success using Doxygen to create XML representations of classes and namespaces and parsing these to programatically construct the `PXD` files.  This is brittle and error prone because of some Cython oddities and some C++ oddities.  As scipy does not use Doxygen, I would recommend just doing it by hand.
+
+To wrap up: it's your job to copy down anything you need into a `PXD` file.
+
+Here's an example to look at and make some observations about:
+
+.. code:: cython
+
+    from libcpp cimport bool
+    from libcpp.string cimport string
+
+    from AnotherPXDFile cimport CppClass
+
+    ctypedef double ret_type
+
+    cdef extern from "[header].[h|hpp]" namespace "NAMESPACE::INNER::INNER_INNER" nogil:
+        ret_type function_name(size_t arg, int * another, const CppClass & thing)
+
+	cdef cppclass CppClass2:
+	     int member
+	     CppClass2(string & arg) except +
+	     void method(const bool flag) const
+
+Some observations:
+
+- `cimport` is used to import Cython things
+- Some types need be imported from Cython includes (see `here <https://github.com/cython/cython/tree/master/Cython/Includes`_)
+- There is apparently another `cdef cppclass` definition in `AnotherPXDFile.pxd` that defines `CppClass`.  We can `cimport` this class definition and use it as an extension type
+- There are analogs to Python things, like `def` -> `cdef` and `class` -> `cppclass`
+- There are analogs to C and C++ things, like `typedef` -> `ctypedef` and `class` -> `cppclass`
+- `cdef` things cannot be used in Python, read up on usage of `def` and `cpdef` `here <https://notes-on-cython.readthedocs.io/en/latest/function_declarations.html>`_ for when you can and can't use things
+- The function or class you will import into Python should be defined as `def` or `class`, respectively
+- You can define references and pointers
+- All the things in the `extern` declaration have counterparts in the header file it says its from
+- There's almost no reason to not release the GIL (`nogil` directive) when working with external C++ library.  So why not?  If you are writing your own Cython functions, you might need the GIL (if you're instantiating Python objects).
+- If you're using C++, use `cppclass` instead of `struct` whenever you have `struct` s, I've run into issues trying to define `struct`s and never run into problems calling them `cppclass` es.
+- To get exception forwarding for constructors, use `except +` after constructors (see `here <https://cython.readthedocs.io/en/latest/src/userguide/wrapping_CPlusPlus.html>`_)
+- Don't list destructors, Cython doesn't want them and doesn't care
+
+Quirks
+------
+
+- You don't have to have `namespace` (same as typing `namespace ""`)
+- You can alias things if it helps:
+
+.. code:: cython
+
+    cdef extern from "header.hpp" nogil: # <- no namespace if there isn't any
+        cdef cppclass AliasName "Name": # <- C++ code will see it as Name, but Cython will call it as AliasName
+	    pass
+
+You may need to alias things to get the desired effect.  For example, consider the following header file:
+
+.. code:: c++
+
+    enum class MyEnum {
+        FIRST = 0,
+	SECOND,
+	THIRD
+    };
+
+To do "the right thing", you'll have to make the `PXD` as follows:
+
+.. code:: cython
+
+    cdef extern from "header.h" nogil:
+        cdef enum MyEnum:
+	    FIRST "MyEnum::FIRST"
+	    SECOND "MyEnum::SECOND"
+	    THIRD "MyEnum::THIRD"
+
+Another instance is where you need to call the correct specialization of a function.  For example, consider the following header file:
+
+.. code:: c++
+
+    #include <string>
+    namespace MyNamespace {
+        class MyClass {
+	    void method(std::string & str);
+	    void method(int * not_str);
+	};
+    }
+
+To get the desired behavior, we need to recognize that Cython is limited by its Python roots and we need to do this:
+
+.. code:: cython
+
+    from libcpp.string cimport string
+    cdef extern from "header.hpp" namespace "MyNamespace" nogil:
+        cdef cppclass MyClass:
+	    void method(string & str)
+	    void method_int "MyNamespace::MyClass::method" (int * not_str)
+
+Could have renamed both of them, but just one needed to do one so Cython knows how to call each function.
+
+Also note that a class can only be allocated on the stack if it has a nullary constructor (a constructor with no arguments).  This is different than in C++ and is due to the way that Cython generates its code.  You'll need to allocate a pointer instead if you need a class without a nullary constructor, i.e.:
+
+.. code:: cython
+
+   ...
+   cdef HasNullaryConstructor a # OK: will work
+   cdef NoNullaryConstructor a(arg1, arg2) # ERROR: will not work
+   ...
+
+See the memory section on how to allocate pointers.
+
+Memory
+------
+
+Often C/C++ interfaces will require allocating memory.  In scipy, it would be strange to restrict yourself to `malloc` and `free` (and their CPython counterparts) since you have a C++ compiler with modern standard features.
+
+Always prefer unique_ptr:
+
+.. code:: c++
+
+    libcpp.memory cimport unique_ptr, make_unique
+    from MyPXD cimport NoNullaryConstructor
+    cdef unique_ptr[NoNullaryConstructor] a
+    a = make_unique[NoNullaryConstructor](arg1, arg2)
+
+This may not always work (because you need to be able to accept `const &` constructor args), so use the `unique_ptr` constructor.  You may also need to use an allocator to create an array, for the trivial example of an array of `double`:
+
+.. code:: c++
+
+    libcpp.memory cimport unique_ptr, allocator
+    cdef allocator[double] dbl_aloc
+    cdef unique_ptr[double] arr
+    arr.reset(double_al.allocate(num_els))
+
+If you use a smart pointer, the memory will garbage collect itself.  In case the library you are wrapping likes to control the memory, use `shared_ptr`.  This will avoid deallocation twice if the library is trying to do it too.
+
+In fact, most of the time you will probably not need to use smart pointers if all you need are arrays of basic types.  Use and prefer `memoryview` s instead of unique_ptr and malloc:
+
+.. code:: cython
+
+    cimport numpy as np
+    import numpy as np
+    cdef double[:, ::1] arr = np.empty((50, 100), dtype='double')
+
+- Make sure to `cimport numpy` to use efficient C interfaces when possible (Cython will figure this out for you)
+- Notice the `[:, ::1]` notation -- it means that we are in RowMajor order. `[::1, :]` would be Fortran order.  Use `np.ascontiguousarray(arr)` to make sure that you are RowMajor before passing to the Cython wrapper (if you expect RowMajor order)
+
+If you are using numpy arrays, you can get a memory view of any array.  If you need the underlying pointer (to pass to a C function, for example), you have to do something a little funky because of the way Cython tries to adopt Python-first syntax:
+
+.. code:: cython
+
+    cimport numpy as np
+    import numpy as np
+    cdef double[::1] arr = np.empty((n,), dtype='double')
+    double * arr_ptr = &arr[0]
+
+If you need to dereference pointers, then prepending `*` will not work, use either the `[0]` convention or `cython.operator.dereference()`.
+
+The Wrapper
+===========
+
+Now that we have the functions, classes we need, we can make the wrapper.  The wrapper will be a `pyx` file:
+
+.. code:: cython
+
+    from libcpp.string cimport string
+
+    from PYXFILE cimport Thing
+    from PYXFile2 cimport method
+
+    def wrapper(double[::1] arr, bool flag=True, pyarg=None):
+
+        cdef string arg
+        if pyarg is None:
+	    pyarg = b'Default arg' # <-- expects bytes (could use encode())
+	else:
+            arg = <string?>pyarg # <-- <type> casts as `type`, `?` does explicit type check
+
+        cdef Thing thing = method(&arr[0], flag, arg)
+
+	cdef int res = thing.get_result()
+
+	return res
+
+Building the Wrapper
+====================
+
+Use a distutils-style `setup.py` file.  There are good examples of these in the Cython doc as well as out in the wild.  I always refer to `this one <https://github.com/mckib2/pygrappa/blob/master/setup_cython.py>`_ when I need a simple one.
+
+You may also need to add the library you are wrapping as extensions in order to use them as shared libraries.  An example of that can be found `here <https://github.com/mckib2/HiGHS/blob/master/cython/setup.py>`.
+
+The scipy build system will do something similar to this.  Use the conventions of the modules you are developing for.
