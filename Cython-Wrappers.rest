@@ -226,11 +226,70 @@ Now that we have the functions, classes we need, we can make the wrapper.  The w
 
 	return res
 
+Memory-safe C++ Class Wrappers
+==============================
+
+Consider the case where you want to make a Python wrapper around a C++ class, say this one:
+
+```
+#ifndef MyClass_h
+#define MyClass_h
+namespace MyNamespace {
+class MyClass {
+public:
+    MyClass(bool flag);
+}; // MyClass
+} // MyNamespace
+#endif
+```
+
+So you might try to do the following in a Cython definition file:
+
+```
+# MyClass.pxd
+from libcpp cimport bool
+cdef extern from "MyClass.h" namespace "MyNamespace" nogil:
+    cdef cppclass MyClass:
+        MyClass(bool flag) except +
+        int method_I_want(int arg)
+```
+
+But how are you going to call it from Python?  You can't import a `cppclass` from a `pxd` file in the Python interpreter, so you need to make a `pyx` file with a class on top of it.  How should you do this?  A simple pattern for creating these sorts of wrappers consists of modifying the definition file to consist of a C++ version, Python version, and an owner/ptr model for memory management.  A `pyx` file will then simply implement the interfaces we desire to use in Python.
+
+```
+# MyClass.pxd using owner/ptr model
+from libcpp cimport bool
+from libcpp.memory cimport unique_ptr
+cdef extern from "MyClass.h" namespace "MyNamespace" nogil:
+    cdef cppclass CppMyClass "MyNamespace::MyClass":
+        CppMyClass(bool flag) except +
+        int method_I_want(int arg)
+
+# We must declare the cdef'd attributes/methods of classes in the PXD file
+cdef class MyClass:
+    cdef unique_ptr[CppMyClass] _owner # each instance "owns" it's own memory, auto garbage collect
+    cdef CppMyClass * _ptr # how to access the underlying C++ object
+
+###################################
+# MyClass.pyx
+from libcpp.memory cimport unique_ptr
+from .MyClass cimport CppMyClass, MyClass
+cdef class MyClass:
+    def __cinit__(self, bool flag):
+        # Here's the owner/ptr memory model:
+        self._owner = unique_ptr[CppMyClass](new CppMyClass(flag)) # prefer make_unique, but since argument isn't const, we need call constructor; could have used allocate here
+        self._ptr = self._owner.get()
+    def method_I_want(self, int arg): # <- here's the wrapper
+        return self._ptr.method_I_want(arg)
+```
+
+`MyClass` can now be imported by Python.  Since Cython requires a nullary constructor to create objects on the stack and we don't have one, we need to allocate on the heap, i.e., use a pointer.  In the owner/ptr model, we use a unique_ptr (or shared_ptr if we absolutely need to) which owns a pointer.  We use the pointer to access the underlying C++ methods.  Using smart pointers means we never have to worry about freeing memory -- it will happen automagically.  Using a unique_ptr, we also have a clear ownership model.  If we just use this pattern, it will take care of classes with nullary constructors as well (at the cost of heap allocations, of course).
+
 Building the Wrapper
 ====================
 
 Use a distutils-style `setup.py` file.  There are good examples of these in the Cython doc as well as out in the wild.  I always refer to `this one <https://github.com/mckib2/pygrappa/blob/master/setup_cython.py>`_ when I need a simple one.
 
-You may also need to add the library you are wrapping as extensions in order to use them as shared libraries.  An example of that can be found `here <https://github.com/mckib2/HiGHS/blob/master/cython/setup.py>`.
+You may also need to add the library you are wrapping as extensions in order to use them as shared libraries.  An example of that can be found `here <https://github.com/mckib2/HiGHS/blob/master/cython/setup.py>`_.
 
 The scipy build system will do something similar to this.  Use the conventions of the modules you are developing for.
