@@ -235,9 +235,11 @@ Consider the case where you want to make a Python wrapper around a C++ class, sa
 #ifndef MyClass_h
 #define MyClass_h
 namespace MyNamespace {
+
 class MyClass {
 public:
     MyClass(bool flag);
+    int method_I_want(int arg);
 }; // MyClass
 } // MyNamespace
 #endif
@@ -247,6 +249,7 @@ So you might try to do the following in a Cython definition file:
 
 ```
 # MyClass.pxd
+
 from libcpp cimport bool
 cdef extern from "MyClass.h" namespace "MyNamespace" nogil:
     cdef cppclass MyClass:
@@ -258,6 +261,7 @@ But how are you going to call it from Python?  You can't import a `cppclass` fro
 
 ```
 # MyClass.pxd using owner/ptr model
+
 from libcpp cimport bool
 from libcpp.memory cimport unique_ptr
 cdef extern from "MyClass.h" namespace "MyNamespace" nogil:
@@ -274,6 +278,7 @@ cdef class MyClass:
 # MyClass.pyx
 from libcpp.memory cimport unique_ptr
 from .MyClass cimport CppMyClass, MyClass
+
 cdef class MyClass:
     def __cinit__(self, bool flag):
         # Here's the owner/ptr memory model:
