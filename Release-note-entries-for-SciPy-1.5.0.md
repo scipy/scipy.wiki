@@ -84,7 +84,7 @@ The function `scipy.linalg.khatri_rao`, which computes the Khatri-Rao product, w
 ### scipy.spatial improvements
 
 * `scipy.spatial.geometric_slerp` has been added to enable geometric spherical linear interpolation on an n-sphere
-* `scipy.spatial.SphericalVoronoi` now gracefully handles circular input with a radius smaller than the n-sphere
+* `scipy.spatial.SphericalVoronoi` now supports calculation of cell areas, and gracefully handles circular input with a radius smaller than the n-sphere.
 
 ### scipy.special improvements
 * The inverse error function and complimentary inverse error function now provide a Cython interface and are now accessible as ``scipy.special.cython_special.erfinv`` and ``scipy.special.cython_special.erfcinv`` respectively.
