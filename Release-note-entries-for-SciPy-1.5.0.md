@@ -66,6 +66,7 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
    * `?pteqr`: computes the eigenvectors and eigenvalues of a positive definite tridiagonal matrix
    * `?tbtrs`: solves a linear system with a triangular banded matrix
    * `?csd`: computes the Cosine Sine decompositon of an orthogonal/unitary matrix 
+* Generalized QR factorization routines (`?geqrf`) now have full `_lwork` counterparts. 
 * `scipy.linalg.cossin` Cosine Sine decompositon of unitary matrices has been added.  
 * The function `scipy.linalg.khatri_rao`, which computes the Khatri-Rao product, was added.
 
