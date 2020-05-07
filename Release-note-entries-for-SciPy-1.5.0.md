@@ -80,6 +80,7 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
 
 ### scipy.sparse improvements
 * Outer indexing is now faster when using a 2d column vector to select column indices.
+* `scipy.sparse.lil.tocsr` performance is faster
 
 ### scipy.spatial improvements
 
