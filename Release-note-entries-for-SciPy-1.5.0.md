@@ -31,6 +31,7 @@ New features
 ------------
 
 ### scipy.cluster improvements
+* Initialization of `scipy.cluster.vq.kmeans2` using `minit="++"` is now much faster
 
 ### scipy.constants improvements
 
