@@ -72,6 +72,7 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
 * The performance of `linprog`'s dense pivot-based redundancy removal routine has been improved.
 * The performance of `linprog`'s sparse presolve is greatly improved, with benchmarks showing speedups between 1.5x and 30x.
 * The caching of values when optimizing a function returning both value and gradient together has been improved, avoiding repeated function evaluations when using a `HessianApproximation` such as `BFGS`.
+* `differential_evolution` can now use the modern `np.random.Generator` as well as the legacy `np.random.RandomState` as a seed.
 
 ### scipy.signal improvements
 
