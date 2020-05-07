@@ -85,7 +85,7 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
 ### scipy.signal improvements
 
 * A new optional argument `include_nyquist` is added to `freqz` functions in this module. It is used for including the last frequency (Nyquist frequency).
-* `scipy.signal.find_peaks_cwt` now accepts a `window_size` parameter for the size of window used to calculate noise floor.
+* `scipy.signal.find_peaks_cwt` now accepts a `window_size` parameter for the size of the window used to calculate the noise floor.
 
 ### scipy.sparse improvements
 * Outer indexing is now faster when using a 2d column vector to select column indices.
