@@ -103,7 +103,7 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
 
 ### scipy.special improvements
 * The inverse error function and complimentary inverse error function now provide a Cython interface and are now accessible as ``scipy.special.cython_special.erfinv`` and ``scipy.special.cython_special.erfcinv`` respectively.
-
+* ``scipy.special.log_softmax`` has been added to calculate the logarithm of softmax function. It provides better accuracy than ``log(scipy.special.softmax(x))`` for inputs that make softmax saturate.
 
 ### scipy.stats improvements
 * The function for generating random samples in `scipy.stats.dlaplace` has been improved. The new function generates random samples by calculating the difference between two independent and identically distributed geometric distributions. This new function is approximately twice as fast as the previous (default) function which generated samples by inverting the CDF. This new function also uses less memory than the previous function. For one sample, the new function uses ~25% less memory; for one million samples, it uses ~40% less memory; for ten million samples, it uses ~60% less memory.
