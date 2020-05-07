@@ -54,13 +54,14 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
 * Wrappers for the following LAPACK routines have been added to `scipy.linalg.lapack`:
    * `?getc2`: computes the LU factorization of a general matrix with complete pivoting
    * `?gesc2`: solves a linear system given an LU factorization from `?getc2`
-   * `?gtsvx`: solves a linear system with general tridiagonal matrix
-   * `?ptsvx`: solves a linear system with symmetric positive definite tridiagonal matrix
+   * `?gejsv`: computes the singular value decomposition of a general matrix with higher accuracy calculation of tiny singular values and their corresponding singular vectors
    * `?geqrfp`: computes the QR factorization of a general matrix with non-negative elements on the diagonal of R
+   * `?gtsvx`: solves a linear system with general tridiagonal matrix
    * `?gttrf`: computes the LU factorization of a tridiagonal matrix
-   * `?gttrs`: solves a linear system with a tridiagonal matrix factorized by `?gttrf`
+   * `?gttrs`: solves a linear system given an LU factorization from `?gttrf`
+   * `?ptsvx`: solves a linear system with symmetric positive definite tridiagonal matrix
    * `?pttrf`: computes the LU factorization of a symmetric positive definite tridiagonal matrix
-   * `?pttrs`: solves a linear system with a symmetric positive definite tridiagonal matrix factorized by `?pttrf`
+   * `?pttrs`: solves a linear system given an LU factorization from `?pttrf`
    * `?pteqr`: computes the eigenvectors and eigenvalues of a positive definite tridiagonal matrix
    * `?tbtrs`: solves a linear system with a triangular banded matrix
    * `?csd`: computes the Cosine Sine decompositon of an orthogonal/unitary matrix 
