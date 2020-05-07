@@ -31,7 +31,8 @@ New features
 ------------
 
 ### scipy.cluster improvements
-* Initialization of `scipy.cluster.vq.kmeans2` using `minit="++"` is now much faster
+* Initialization of `scipy.cluster.vq.kmeans2` using `minit="++"` had a quadratic complexity in the
+number of samples. It has been improved, resolving in a now much faster, with quasi-linear complexity, initialization.
 
 ### scipy.constants improvements
 
