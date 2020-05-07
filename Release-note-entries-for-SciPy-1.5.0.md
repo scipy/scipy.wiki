@@ -78,9 +78,10 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
    2. There is now the possibility to use a relative step size, previously only an absolute step size was available.
    3. If the `minimize` method uses bounds the numerical differentiation strictly obeys those limits.
    4. The numerical differentiation machinery now makes use of a simple cache, which in some cases can reduce the number of function evaluations.
-* The `linprog` benchmark suite has been expanded considerably.
-* The performance of `linprog`'s dense pivot-based redundancy removal routine has been improved.
-* The performance of `linprog`'s sparse presolve is greatly improved, with benchmarks showing speedups between 1.5x and 30x.
+* There have been several improvements to `scipy.optimize.linprog`:
+   * The `linprog` benchmark suite has been expanded considerably.
+   * `linprog`'s dense pivot-based redundancy removal routine and sparse presolve are faster
+   * When `scikit-sparse` is available, solving sparse problems with `method='interior-point'` is faster
 * The caching of values when optimizing a function returning both value and gradient together has been improved, avoiding repeated function evaluations when using a `HessianApproximation` such as `BFGS`.
 * `differential_evolution` can now use the modern `np.random.Generator` as well as the legacy `np.random.RandomState` as a seed.
 
