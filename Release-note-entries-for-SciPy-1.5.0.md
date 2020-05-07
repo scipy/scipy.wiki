@@ -104,6 +104,7 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
 * The `axis` parameter was added to `scipy.stats.rankdata`.  This allows slices of an array along the given axis to be ranked independently.
 * The PDF and CDF methods for `stats.geninvgauss` are now significant faster as the numerical integration to calculate the CDF uses a Cython based `LowLevelCallable`.
 * Moments of the normal distribution (`scipy.stats.norm`) are now calculated using analytical formulas instead of numerical integration for greater speed and accuracy
+* Moments and entropy trapezoidal distribution (`scipy.stats.trapz`) are now calculated using analytical formulas instead of numerical integration for greater speed and accuracy
 
 Deprecated features
 -------------------
