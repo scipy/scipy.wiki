@@ -58,7 +58,8 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
    * `?gttrf`: computes the LU factorization of a tridiagonal matrix
    * `?gttrs`: solves a linear system with a tridiagonal matrix factorized by `?gttrf`
    * `?pttrf`: computes the LU factorization of a symmetric positive definite tridiagonal matrix
-   * `?pttrs`: solves a linear system with a symmetric positive definite tridiagonal matrix factorized by `?gttrf`
+   * `?pttrs`: solves a linear system with a symmetric positive definite tridiagonal matrix factorized by `?pttrf`
+   * `?pteqr`: computes the eigenvectors and eigenvalues of a positive definite tridiagonal matrix
    * `?tbtrs`: solves a linear system with a triangular banded matrix
    * `?csd`: computes the Cosine Sine decompositon of an orthogonal/unitary matrix 
 * `scipy.linalg.cossin` Cosine Sine decompositon of unitary matrices has been added.  
