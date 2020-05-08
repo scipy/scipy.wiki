@@ -112,8 +112,10 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
 * The PDF and CDF methods for `stats.geninvgauss` are now significant faster as the numerical integration to calculate the CDF uses a Cython based `LowLevelCallable`.
 * Moments of the normal distribution (`scipy.stats.norm`) are now calculated using analytical formulas instead of numerical integration for greater speed and accuracy
 * Moments and entropy trapezoidal distribution (`scipy.stats.trapz`) are now calculated using analytical formulas instead of numerical integration for greater speed and accuracy
-* Methods of the truncated normal distribution (`scipy.stats.truncnorm`), especially `rvs`, are significantly faster after a complete rewrite.
-* Generation of random variates is now thread safe for all SciPy distributions.  3rd-party distributions may need to modify the signature of `_rvs()` to conform to `_rvs(self, ..., size=None, random_state=None)`.  A one-time VisibleDeprecationWarning is emitted when using non-conformant distributions.
+* Methods of the truncated normal distribution (`scipy.stats.truncnorm`), especially `_rvs`, are significantly faster after a complete rewrite.
+* Generation of random variates is now thread safe for all SciPy distributions.  3rd-party distributions may need to modify the signature of the `_rvs()` method to conform to `_rvs(self, ..., size=None, random_state=None)`.  (A one-time VisibleDeprecationWarning is emitted when using non-conformant distributions.)
+* The Kolmogorov-Smirnov two-sided test statistic distribution (`scipy.stats.kstwo`) was added.  Calculates the distribution of the K-S two-sided statistic `D_n` for a sample of size n, using a mixture of exact and asymptotic algorithms.
+
 
 Deprecated features
 -------------------
