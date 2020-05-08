@@ -112,6 +112,7 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
 * The PDF and CDF methods for `stats.geninvgauss` are now significant faster as the numerical integration to calculate the CDF uses a Cython based `LowLevelCallable`.
 * Moments of the normal distribution (`scipy.stats.norm`) are now calculated using analytical formulas instead of numerical integration for greater speed and accuracy
 * Moments and entropy trapezoidal distribution (`scipy.stats.trapz`) are now calculated using analytical formulas instead of numerical integration for greater speed and accuracy
+* Methods of the truncated normal distribution (`scipy.stats.truncnorm`), especially `rvs`, are significantly faster after a complete rewrite.
 
 Deprecated features
 -------------------
