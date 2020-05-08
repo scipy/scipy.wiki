@@ -140,4 +140,5 @@ Backwards incompatible changes
 
 Other changes
 -------------
-Shims designed to ensure the compatibility of scipy with Python 2.7 have now been removed.
+* Shims designed to ensure the compatibility of scipy with Python 2.7 have now been removed.
+* Many warnings due to unused imports and unused assignments have been addressed.
