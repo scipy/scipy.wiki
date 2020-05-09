@@ -24,7 +24,7 @@ It will add `python` to your `PATH` automagically.
 Python uses VS build tools which can be installed from Powershell/cmd (running as administrator) as follows:
 
     choco install -y visualstudio2019buildtools
-    choco install -y visualstudio2019-workload-vctools
+    choco install -y visualstudio2019-workload-vctools # this one may take a while
 
 If you want to use Build Tools 2017, simply change the 9s to 7s in the above commands.
 
@@ -90,7 +90,7 @@ Now we want to install the Python dependencies:
 
 Finally, let's build scipy:
 
-    python setup.py build
+    python setup.py build # this will take a while
 
 You can further install the build scipy by running:
 
