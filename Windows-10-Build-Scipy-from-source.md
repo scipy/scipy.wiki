@@ -1,0 +1,63 @@
+# Windows 10 Scipy Development Environment
+
+## Prerequisites
+
+### Chocolatey Package Manager
+Windows does not have a great built-in solution package management solution.  To simplify things, we will use [chocolatey](https://chocolatey.org).
+
+Open up Powershell as administrator and enter the following command to install chocolately:
+
+    Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))
+
+After running, the `choco` command will be available from any command prompt or Powershell.
+
+### Python
+If you don't have Python 3 already installed, it can be installed from Powershell/cmd (running as administrator) as follows:
+
+    choco install -y python
+
+It will add `python` to you `PATH` automagically.
+
+### Microsoft Visual Studio Build Tools
+Python  uses VS build tools 2017 which can be installed from Powershell/cmd (running as administrator) as follows:
+
+    choco install -y visualstudio2017buildtools
+    choco install -y visualstudio2017-workload-nativedesktop
+
+If you want to use Build Tools 2019, simply change the 7s to 9s in the above commands.
+
+### CMake
+CMake is required for building OpenBLAS.  It can be installed from Powershell/cmd (running as administrator) as follows:
+
+    choco install -y cmake --installargs '"ADD_CMAKE_TO_PATH=System"'
+
+The extra `installargs` are necessary as `cmake` is otherwise not automatically added to your `PATH`.
+
+### Ninja
+Ninja is the recommended CMake generator for OpenBLAS.  It can be installed from Powershell/cmd (running as administrator) as follows:
+
+    choco install -y ninja
+
+### MinGW
+The reason we use MinGW as opposed to Clang or MSVC to build OpenBLAS is because it's the easiest way to get a Fortran compiler.  MinGW packages `gcc` and `gfortran` which we will use build OpenBLAS.   It can be installed from Powershell/cmd (running as administrator) as follows:
+
+    choco install -y mingw
+
+We should now be ready to build OpenBLAS.
+
+## Install OpenBLAS
+Open up the command prompt.  Clone the OpenBLAS repo into a directory of your choice with the following command:
+
+    git clone --recursive https://github.com/xianyi/OpenBLAS.git
+
+Build by doing to following:
+
+    cd OpenBLAS
+    refreshenv # to make sure all choco PATH changes are loaded
+    cmake -E make_directory build
+    cd build
+    cmake .. -G "Ninja" -DCMAKE_C_COMPILER=gcc -DCMAKE_Fortran_COMPILER=gfortran -DBUILD_WITHOUT_LAPACK=no -DNOFORTRAN=0 -DDYNAMIC_ARCH=ON USE_OPENMP=0 -DCMAKE_BUILD_TYPE=Release
+    
+    # this next line will take a while,
+    # add -j[num_proc] if you want to build in parallel
+    cmake --build . --config Release
