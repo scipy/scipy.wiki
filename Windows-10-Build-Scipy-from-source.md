@@ -1,27 +1,27 @@
 # Windows 10 Scipy Development Environment
 
-This document is based on [this previous guide](http://scipy.github.io/devdocs/building/windows.html).
+This document is based on [this guide](http://scipy.github.io/devdocs/building/windows.html).  This variant is not meant to replace that guide but rather provide an easier alternative.  Using package managers as described in this guide will modify your `PATH` unless you look up how to prevent it from doing that.  This is fine for me and probably for most, but if you want more control over your tools, the other guide might be for you.
 
 ## Prerequisites
 
 ### Chocolatey Package Manager
-Windows does not have a great built-in solution package management solution.  To simplify things, we will use [chocolatey](https://chocolatey.org).
+Windows does not have a great built-in package management solution.  To simplify things, we will use [chocolatey](https://chocolatey.org).  It will also choose the correct architecture for you (32- or 64-bit).
 
-Open up Powershell as administrator and enter the following command to install chocolately:
+Open up Powershell as an administrator and enter the following command to install `chocolately`:
 
     Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))
 
-After running, the `choco` command will be available from any command prompt or Powershell.
+After running, the `choco` command will be available from any command prompt or Powershell.  You can continue to use this same Powershell window to install the remaining dependencies.
 
 ### Python
 If you don't have Python 3 already installed, it can be installed from Powershell/cmd (running as administrator) as follows:
 
     choco install -y python
 
-It will add `python` to you `PATH` automagically.
+It will add `python` to your `PATH` automagically.
 
 ### Microsoft Visual Studio Build Tools
-Python  uses VS build tools 2017 which can be installed from Powershell/cmd (running as administrator) as follows:
+Python uses VS build tools 2017 which can be installed from Powershell/cmd (running as administrator) as follows:
 
     choco install -y visualstudio2017buildtools
     choco install -y visualstudio2017-workload-nativedesktop
@@ -33,26 +33,26 @@ CMake is required for building OpenBLAS.  It can be installed from Powershell/cm
 
     choco install -y cmake --installargs '"ADD_CMAKE_TO_PATH=System"'
 
-The extra `installargs` are necessary as `cmake` is otherwise not automatically added to your `PATH`.
+The extra `installargs` is necessary as `cmake` is otherwise not automatically added to your `PATH`.
 
 ### Ninja
-Ninja is the recommended CMake generator for OpenBLAS.  It can be installed from Powershell/cmd (running as administrator) as follows:
+Ninja is the [recommended](https://github.com/xianyi/OpenBLAS/wiki/How-to-use-OpenBLAS-in-Microsoft-Visual-Studio) CMake generator for OpenBLAS.  It can be installed from Powershell/cmd (running as administrator) as follows:
 
     choco install -y ninja
 
 ### MinGW
-The reason we use MinGW as opposed to Clang or MSVC to build OpenBLAS is because it's the easiest way to get a Fortran compiler.  MinGW packages `gcc` and `gfortran` which we will use build OpenBLAS.   It can be installed from Powershell/cmd (running as administrator) as follows:
+The reason we use MinGW as opposed to Clang or MSVC to build OpenBLAS is because it's the easiest way to get a Fortran compiler.  MinGW packages `gcc` and `gfortran` which we will also use build OpenBLAS.   It can be installed from Powershell/cmd (running as administrator) as follows:
 
     choco install -y mingw
 
-We should now be ready to build OpenBLAS.
+`gcc` and `gfortran` should now be on your `PATH`.  We should now be ready to build OpenBLAS.
 
 ## Install OpenBLAS
-Open up the command prompt.  Clone the OpenBLAS repo into a directory of your choice with the following command:
+Open up the command prompt and clone the OpenBLAS repo into a directory of your choosing by running the following command:
 
     git clone --recursive https://github.com/xianyi/OpenBLAS.git
 
-Build by doing to following:
+Build by running the following:
 
     cd OpenBLAS
     refreshenv # to make sure all choco PATH changes are loaded
@@ -72,7 +72,7 @@ Clone the scipy repo into a directory of your choosing:
     git clone --recursive https://github.com/scipy/scipy
     cd scipy
 
-Good practice is to use virtual environments.  I use `venv` because it comes in the box, if you use `conda` or `virtualenv` check with them for how to create a virtual environment:
+Good practice is to use virtual environments.  I use `venv` because it comes in the box, if you use `conda`, `virtualenv`, etc. check with them for how to create a virtual environment:
 
     python -m venv \path\to\scipy\env
     \path\to\scipy\env\Scripts\activate.bat # this will be Activate.ps1 for Powershell
