@@ -49,7 +49,7 @@ The reason we use MinGW as opposed to Clang or MSVC to build OpenBLAS is because
 
 ## Install OpenBLAS
 
-`NOTES: Beware of [Quick Edit Hangs](https://stackoverflow.com/questions/33883530/why-is-my-command-prompt-freezing-on-windows-10) during long, unattended builds.`
+NOTE: Beware of [Quick Edit Hangs](https://stackoverflow.com/questions/33883530/why-is-my-command-prompt-freezing-on-windows-10) during long, unattended builds.
 
 Open up the command prompt and clone the OpenBLAS repo into a directory of your choosing by running the following command:
 
