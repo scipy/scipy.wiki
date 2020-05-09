@@ -23,10 +23,10 @@ It will add `python` to your `PATH` automagically.
 ### Microsoft Visual Studio Build Tools
 Python uses VS build tools 2017 which can be installed from Powershell/cmd (running as administrator) as follows:
 
-    choco install -y visualstudio2017buildtools
-    choco install -y visualstudio2017-workload-nativedesktop
+    choco install -y visualstudio2019buildtools
+    choco install -y visualstudio2019-workload-vctools
 
-If you want to use Build Tools 2019, simply change the 7s to 9s in the above commands.
+If you want to use Build Tools 2017, simply change the 9s to 7s in the above commands.
 
 ### CMake
 CMake is required for building OpenBLAS.  It can be installed from Powershell/cmd (running as administrator) as follows:
