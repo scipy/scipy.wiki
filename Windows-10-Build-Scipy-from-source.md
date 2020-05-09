@@ -1,5 +1,7 @@
 # Windows 10 Scipy Development Environment
 
+This document is based on [this previous guide](http://scipy.github.io/devdocs/building/windows.html).
+
 ## Prerequisites
 
 ### Chocolatey Package Manager
@@ -61,3 +63,28 @@ Build by doing to following:
     # this next line will take a while,
     # add -j[num_proc] if you want to build in parallel
     cmake --build . --config Release
+
+`TODO: add instructions on where to place resulting static lib`
+
+## Build scipy
+Clone the scipy repo into a directory of your choosing:
+
+    git clone --recursive https://github.com/scipy/scipy
+    cd scipy
+
+Good practice is to use virtual environments.  I use `venv` because it comes in the box, if you use `conda` or `virtualenv` check with them for how to create a virtual environment:
+
+    python -m venv \path\to\scipy\env
+    \path\to\scipy\env\Scripts\activate.bat # this will be Activate.ps1 for Powershell
+
+Now we want to install the Python dependencies:
+
+    python -m pip install wheel setuptools numpy Cython pybind11 pytest pytest-xdist
+
+Finally, let's build scipy:
+
+    python setup.py build
+
+You can further install the build scipy by running:
+
+    python setup.py install
