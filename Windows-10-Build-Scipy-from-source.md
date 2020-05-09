@@ -61,10 +61,14 @@ Build by running the following:
     cmake .. -G "Ninja" -DCMAKE_C_COMPILER=gcc -DCMAKE_Fortran_COMPILER=gfortran -DBUILD_WITHOUT_LAPACK=no -DNOFORTRAN=0 -DDYNAMIC_ARCH=0 -DUSE_OPENMP=0 -DCMAKE_BUILD_TYPE=Release
     
     # this next line will take a while,
-    # add -j[num_proc] if you want to build in parallel
-    cmake --build . --config Release
+    # add  `-j[num_proc]` if you want to build in parallel
+    cmake --build . --config Release #-j32
 
-`TODO: add instructions on where to place resulting static lib`
+This creates `libopenblas.a` in the `build` directory, however we want to rename it `openblas.a` and move it somewhere that Python will be able to get at it.  We can do that with the following commands:
+
+    cmake --install . --prefix C:\opt -v # install build files in C:\opt
+    rename C:\opt\lib\libopenblas.a openblas.a # rename to openblas.a
+    setx /M PATH "%PATH%;C:\opt\lib" # add C:\opt\lib to PATH
 
 ## Build scipy
 Clone the scipy repo into a directory of your choosing:
