@@ -21,7 +21,7 @@ If you don't have Python 3 already installed, it can be installed from Powershel
 It will add `python` to your `PATH` automagically.
 
 ### Microsoft Visual Studio Build Tools
-Python uses VS build tools 2017 which can be installed from Powershell/cmd (running as administrator) as follows:
+Python uses VS build tools which can be installed from Powershell/cmd (running as administrator) as follows:
 
     choco install -y visualstudio2019buildtools
     choco install -y visualstudio2019-workload-vctools
