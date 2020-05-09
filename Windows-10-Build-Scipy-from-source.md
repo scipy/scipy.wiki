@@ -58,7 +58,7 @@ Build by running the following:
     refreshenv # to make sure all choco PATH changes are loaded
     cmake -E make_directory build
     cd build
-    cmake .. -G "Ninja" -DCMAKE_C_COMPILER=gcc -DCMAKE_Fortran_COMPILER=gfortran -DBUILD_WITHOUT_LAPACK=no -DNOFORTRAN=0 -DDYNAMIC_ARCH=ON USE_OPENMP=0 -DCMAKE_BUILD_TYPE=Release
+    cmake .. -G "Ninja" -DCMAKE_C_COMPILER=gcc -DCMAKE_Fortran_COMPILER=gfortran -DBUILD_WITHOUT_LAPACK=no -DNOFORTRAN=0 -DDYNAMIC_ARCH=0 -DUSE_OPENMP=0 -DCMAKE_BUILD_TYPE=Release
     
     # this next line will take a while,
     # add -j[num_proc] if you want to build in parallel
