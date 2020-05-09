@@ -71,7 +71,9 @@ This creates `libopenblas.a` in the `build` directory, however we want to rename
 
     cmake --install . --prefix C:\opt -v # install build files in C:\opt
     rename C:\opt\lib\libopenblas.a openblas.a # rename to openblas.a
-    setx PATH "%PATH%;C:\opt\lib" # add C:\opt\lib to PATH; use /M option to add to PATH for all users
+    #setx PATH "%PATH%;C:\opt\lib" # add C:\opt\lib to PATH; use /M option to add to PATH for all users
+
+NOTE: adding the install folder to `PATH` does not seem to work the way I want it to.  The workaround right now is to copy manually into `C:\` -- not elegant, but works for now while I investigate.
 
 ## Build scipy
 Clone the scipy repo into a directory of your choosing:
