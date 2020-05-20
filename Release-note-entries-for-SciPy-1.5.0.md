@@ -141,7 +141,7 @@ Backwards incompatible changes
 
 ### scipy.signal changes
 
-* The length of `scipy.signal.upfirdn` has been corrected, resulting outputs may now be shorter for some combinations of up/down ratios and input signal and filter lengths.
+* The output length of `scipy.signal.upfirdn` has been corrected, resulting outputs may now be shorter for some combinations of up/down ratios and input signal and filter lengths.
 
 ### scipy.special changes
 
