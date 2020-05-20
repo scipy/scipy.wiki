@@ -48,6 +48,8 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
 
 ### scipy.io improvements
 
+* `scipy.io.wavfile` error messages are more explicit about what's wrong, and extraneous bytes at the ends of files are ignored instead of raising an error when the data has successfully been read
+
 ### scipy.linalg improvements
 
 * `scipy.linalg.eigh` has been renewed. Now various LAPACK drivers can be selected at will and also subset of eigenvalues can be requested via `subset_by_value` keyword. Another keyword `subset_by_index` is introduced. Keywords `turbo` and `eigvals` are deprecated.
