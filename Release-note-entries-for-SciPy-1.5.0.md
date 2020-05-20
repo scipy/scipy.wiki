@@ -139,6 +139,10 @@ Backwards incompatible changes
 * The output signatures of `?syevr`, `?heevr` have been changed from `w, v, info` to `w, v, m, isuppz, info`
 * The order of output arguments `w`, `v` of `<sy/he>{gv, gvd, gvx}` is swapped.
 
+### scipy.signal changes
+
+* The length of `scipy.signal.upfirdn` has been corrected, resulting outputs may now be shorter for some combinations of up/down ratios and input signal and filter lengths.
+
 ### scipy.special changes
 
 ### scipy.spatial changes
