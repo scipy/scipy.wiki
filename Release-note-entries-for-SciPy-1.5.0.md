@@ -69,7 +69,7 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
    * `?tbtrs`: solves a linear system with a triangular banded matrix
    * `?csd`: computes the Cosine Sine decomposition of an orthogonal/unitary matrix 
 * Generalized QR factorization routines (`?geqrf`) now have full `_lwork` counterparts. 
-* `scipy.linalg.cossin` Cosine Sine decompositon of unitary matrices has been added.  
+* `scipy.linalg.cossin` Cosine Sine decomposition of unitary matrices has been added.  
 * The function `scipy.linalg.khatri_rao`, which computes the Khatri-Rao product, was added.
 * The new function `scipy.linalg.convolution_matrix` constructs the Toeplitz matrix
   representing one-dimensional convolution.
