@@ -48,7 +48,8 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
 
 ### scipy.io improvements
 
-* `scipy.io.wavfile` error messages are more explicit about what's wrong, and extraneous bytes at the ends of files are ignored instead of raising an error when the data has successfully been read
+* `scipy.io.wavfile` error messages are more explicit about what's wrong, and extraneous bytes at the ends of files are ignored instead of raising an error when the data has successfully been read.
+* `scipy.io.loadmat` gained a `simplify_cells` parameter, which if set to `True` simplifies the structure of the return value if the .mat file contains cell arrays.
 
 ### scipy.linalg improvements
 
