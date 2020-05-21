@@ -103,7 +103,7 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
 ### scipy.spatial improvements
 
 * `scipy.spatial.geometric_slerp` has been added to enable geometric spherical linear interpolation on an n-sphere
-* `scipy.spatial.SphericalVoronoi` now supports calculation of cell areas
+* `scipy.spatial.SphericalVoronoi` now supports calculation of region areas in 2D and 3D cases
 
 ### scipy.special improvements
 * The inverse error function and complimentary inverse error function now provide a Cython interface and are now accessible as ``scipy.special.cython_special.erfinv`` and ``scipy.special.cython_special.erfcinv`` respectively.
