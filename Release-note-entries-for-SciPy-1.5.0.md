@@ -122,6 +122,10 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
 * Generation of random variates is now thread safe for all SciPy distributions.  3rd-party distributions may need to modify the signature of the `_rvs()` method to conform to `_rvs(self, ..., size=None, random_state=None)`.  (A one-time VisibleDeprecationWarning is emitted when using non-conformant distributions.)
 * The Kolmogorov-Smirnov two-sided test statistic distribution (`scipy.stats.kstwo`) was added.  Calculates the distribution of the K-S two-sided statistic `D_n` for a sample of size n, using a mixture of exact and asymptotic algorithms.
 * The new function `median_abs_deviation` replaces the deprecated `median_absolute_deviation`.
+* The `wilcoxon` function now computes the p-value for Wilcoxon's signed rank test using the exact
+  distribution for inputs up to length 25.  The function has a new `mode` parameter to specify how
+  the p-value is to be computed.  The default is "auto", which uses the exact distribution
+  for inputs up to length 25 and the normal approximation for larger inputs.
 
 
 Deprecated features
