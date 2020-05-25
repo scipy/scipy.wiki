@@ -121,6 +121,7 @@ A new keyword-only argument `plan` is added to all FFT functions in this module.
 * Methods of the truncated normal distribution (`scipy.stats.truncnorm`), especially `_rvs`, are significantly faster after a complete rewrite.
 * Generation of random variates is now thread safe for all SciPy distributions.  3rd-party distributions may need to modify the signature of the `_rvs()` method to conform to `_rvs(self, ..., size=None, random_state=None)`.  (A one-time VisibleDeprecationWarning is emitted when using non-conformant distributions.)
 * The Kolmogorov-Smirnov two-sided test statistic distribution (`scipy.stats.kstwo`) was added.  Calculates the distribution of the K-S two-sided statistic `D_n` for a sample of size n, using a mixture of exact and asymptotic algorithms.
+* The new function `median_abs_deviation` replaces the deprecated `median_absolute_deviation`.
 
 
 Deprecated features
@@ -130,8 +131,12 @@ Deprecated features
 
 The `bdtr`, `bdtrc`, and `bdtri` functions are deprecating non-negative non-integral `n` arguments. With this release `n>0` is still supported for arbitrary `n`. However, a deprecation warning is emitted notifying that non-integral `n` will not be supported with SciPy `1.7.0` release. 
 
-### scipy.spatial changes
+### scipy.stats changes
 
+* The function `median_absolute_deviation` is deprecated.  Use `median_abs_deviation`
+  instead.
+* The use of the string ``"raw"`` with the ``scale`` parameter of `iqr` is deprecated.
+  Use ``scale=1`` instead.
 
 Backwards incompatible changes
 ------------------------------
