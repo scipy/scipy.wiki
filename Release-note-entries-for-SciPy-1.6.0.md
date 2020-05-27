@@ -78,6 +78,8 @@ Backwards incompatible changes
 
 ### scipy.signal changes
 
+* The output of `decimate`, `lfilter_zi`, `lfiltic`, `sos2tf`, and `sosfilt_zi` have been changed to match `np.result_type` of their inputs.
+
 ### scipy.special changes
 
 ### scipy.spatial changes
