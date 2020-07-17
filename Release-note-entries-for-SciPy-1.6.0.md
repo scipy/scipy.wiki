@@ -73,6 +73,8 @@ Deprecated features
 
 Backwards incompatible changes
 ------------------------------
+### scipy changes
+Using `scipy.fft` as a function aliasing `numpy.fft.fft` was removed after being deprecated in SciPy 1.4.0. As a result, the `scipy.fft` submodule must be explicitly imported now, in line with other SciPy subpackages.
 
 ### scipy.linalg changes
 
