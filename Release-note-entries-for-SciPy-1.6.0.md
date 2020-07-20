@@ -80,12 +80,16 @@ Using `scipy.fft` as a function aliasing `numpy.fft.fft` was removed after being
 
 ### scipy.signal changes
 
-* The output of `decimate`, `lfilter_zi`, `lfiltic`, `sos2tf`, and `sosfilt_zi` have been changed to match `np.result_type` of their inputs.
-* The window function `slepian` was removed.  It had been deprecated since SciPy 1.1.
+* The output of ``decimate``, ``lfilter_zi``, ``lfiltic``, ``sos2tf``, and ``sosfilt_zi`` have been changed to match ``numpy.result_type`` of their inputs.
+* The window function ``slepian`` was removed.  It had been deprecated since SciPy 1.1.
 
 ### scipy.special changes
 
 ### scipy.spatial changes
+
+### scipy.stats changes
+
+The ``frechet_l`` and ``frechet_r`` distributions were removed. They were deprecated since SciPy 1.0.
 
 
 Other changes
