@@ -94,3 +94,5 @@ The ``frechet_l`` and ``frechet_r`` distributions were removed. They were deprec
 
 Other changes
 -------------
+
+* Fixed a bug in `scipy.optimize.dual annealing` `accept_reject` calculation that caused uphill jumps to accepted less frequently.
