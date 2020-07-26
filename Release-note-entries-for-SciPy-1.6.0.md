@@ -96,3 +96,4 @@ Other changes
 -------------
 
 * Fixed a bug in `scipy.optimize.dual annealing` `accept_reject` calculation that caused uphill jumps to accepted less frequently.
+* The time required for (un)pickling of `scipy.stats.rv_continuous`, `scipy.stats.rv_discrete`, and `scipy.stats.rv_frozen` has been significantly reduced.
