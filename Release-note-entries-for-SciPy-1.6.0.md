@@ -62,6 +62,9 @@ New features
 
 ### scipy.stats improvements
 
+An implementation of the negative hypergeometric distribution
+has been added to `scipy.stats`.  The new distribution is called
+`scipy.stats.nhypergeom`.
 
 Deprecated features
 -------------------
@@ -69,7 +72,6 @@ Deprecated features
 ### scipy.special changes
 
 ### scipy.stats changes
-
 
 Backwards incompatible changes
 ------------------------------
