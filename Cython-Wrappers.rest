@@ -11,10 +11,10 @@ So you found a C/C++ library that you think would be really nice to call from Py
 
 1. Rewrite the fool thing in Python
 2. Wrap the library using ctypes
-3. Wrap the library using Cython
-4. Wrap the library with SWIG
-5. Use the Boost Python library
-6. Use `pybind11`
+3. Wrap the library with SWIG
+4. Use the Boost Python library
+5. Use `pybind11`
+6. Wrap the library using Cython
 
 There are indeed more ways to do this, but these listed above are the most common ways to tackle this problem.
 
@@ -22,13 +22,13 @@ Now, you should always prefer `1`.  Compatibility issues almost disappear if you
 
 ctypes (see `docs <https://docs.python.org/3/library/ctypes.html>`_) comes packaged with Python and can be great for wrapping libraries written in C (for example, see `scikit-glpk <https://github.com/mckib2/scikit-glpk>`_).  I am of the opinion that it is almost always the wrong thing to do (TM) when dealing with C++, there's just not great support.  If it is really as simple as a quick ctypes wrapper, by all means, but it probably won't be.
 
-Enter `cython <https://cython.org/>`_.  It says about itself: "[Cython] makes writing C extensions for Python as easy as Python itself."  Of course you should never trust what anyone or anything says about itself.  It is a powerful tool and thus has some bloat and a learning curve.  In the context of scipy, the bloat is already there (it's used extensively in many modules) so the only thing left is learning how to use it.  ctypes will be an untenable solution in the context of scientific computing where working efficiently with numpy arrays and dynamically allocated arrays is important.  Fortunately, this is where Cython shines with lots of functionality right out of the box.
-
 I've never used SWIG, so if you want to go down that route please consult their documentation.
 
 The Boost Python library is full featured and lets you do some neat things.  Boost is not included in scipy, so currently it's a nonstarter.
 
 From `this issue <https://github.com/scipy/scipy/issues/8575#issuecomment-390457691>`_ it appears that `pybind11` has portability problems and is generally not the way to go in the context of scipy.
+
+Enter `cython <https://cython.org/>`_.  It says about itself: "[Cython] makes writing C extensions for Python as easy as Python itself."  Of course you should never trust what anyone or anything says about itself.  It is a powerful tool and thus has some bloat and a learning curve.  In the context of scipy, the bloat is already there (it's used extensively in many modules) so the only thing left is learning how to use it.  ctypes will be an untenable solution in the context of scientific computing where working efficiently with numpy arrays and dynamically allocated arrays is important.  Fortunately, this is where Cython shines with lots of functionality right out of the box.
 
 Working with Cython
 ===================
