@@ -95,6 +95,9 @@ Using `scipy.fft` as a function aliasing `numpy.fft.fft` was removed after being
 ``cKDTree.query`` now returns 64-bit rather than 32-bit integers on Windows, making behaviour
 consistent between platforms (PR gh-12673).
 
+``transform.Rotation`` has been updated with support for Modified Rodrigues Parameters alongside the
+existing rotation representations (PR gh-12667).
+
 ### scipy.stats changes
 
 The ``frechet_l`` and ``frechet_r`` distributions were removed. They were deprecated since SciPy 1.0.
