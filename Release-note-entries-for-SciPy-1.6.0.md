@@ -58,6 +58,8 @@ New features
 
 ### scipy.spatial improvements
 
+The python implementation of `KDTree` has been dropped and now is now implemented in terms of `cKDTree`. You can now expect `cKDTree`-like performance by default. This also means `sys.setrecursionlimit` no longer needs to be increased for querying large trees.
+
 ### scipy.special improvements
 
 ### scipy.stats improvements
@@ -73,6 +75,10 @@ Deprecated features
 -------------------
 
 ### scipy.special changes
+
+### scipy.spatial changes
+
+Calling `KDTree.query` with `k=None` to find all neighbours is deprecated. Use `KDTree.query_ball_point` instead.
 
 ### scipy.stats changes
 
