@@ -74,11 +74,11 @@ Kendall's tau-c (also known as Stuart's tau-c).
 Deprecated features
 -------------------
 
-### scipy.special changes
-
 ### scipy.spatial changes
 
 Calling `KDTree.query` with `k=None` to find all neighbours is deprecated. Use `KDTree.query_ball_point` instead.
+
+### scipy.special changes
 
 ### scipy.stats changes
 
