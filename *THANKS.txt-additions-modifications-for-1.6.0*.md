@@ -1,0 +1,5 @@
+The following entries will be added to the scipy THANKS record for SciPy 1.6.0. Plain text only, please. The first entry is an example. For our reference, please also include your GitHub username and PR number(s) within parentheses. (Text in parentheses will not appear in THANKS.)
+
+For more on why we are changing how we record THANKS please see the [thread](https://mail.python.org/pipermail/scipy-dev/2020-August/024331.html) 
+
+John Doe for the cross-cross linear programming method and improvements to scipy.optimize documentation. (@johndoe314, gh-159265)
