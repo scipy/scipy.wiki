@@ -78,9 +78,13 @@ Deprecated features
 
 Calling `KDTree.query` with `k=None` to find all neighbours is deprecated. Use `KDTree.query_ball_point` instead.
 
+``distance.wminkowski`` was deprecated; use ``distance.minkowski`` and supply weights with the ``w`` keyword instead.
+
+
 ### scipy.special changes
 
 ### scipy.stats changes
+
 
 Backwards incompatible changes
 ------------------------------
