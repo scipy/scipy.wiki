@@ -3,3 +3,5 @@ The following entries will be added to the scipy THANKS record for SciPy 1.6.0. 
 For more on why we are changing how we record THANKS please see the [thread](https://mail.python.org/pipermail/scipy-dev/2020-August/024331.html) 
 
 John Doe for the cross-cross linear programming method and improvements to scipy.optimize documentation. (@johndoe314, gh-159265)
+
+Will Tirone and Alexandr Boytsov for bugfixes to scipy.stats.combine_pvalues documentation. (@WillTirone @M1kss, gh-12724)
