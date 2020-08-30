@@ -5,3 +5,5 @@ For more on why we are changing how we record THANKS please see the [thread](htt
 John Doe for the cross-cross linear programming method and improvements to scipy.optimize documentation. (@johndoe314, gh-159265)
 
 Will Tirone and Alexandr Boytsov for bugfixes to scipy.stats.combine_pvalues documentation. (@WillTirone @M1kss, gh-12724)
+
+Gregory Gundersen for the multivariate t-distribution (@gwgundersen, gh-12582)
