@@ -52,6 +52,7 @@ New features
 ### scipy.ndimage improvements
 
 ### scipy.optimize improvements
+`scipy.optimize.quadratic_assignment` has been added for approximate solution of the quadratic assignment problem.
 
 ### scipy.signal improvements
 
