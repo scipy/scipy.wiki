@@ -31,6 +31,7 @@ New features
 ------------
 
 ### scipy.cluster improvements
+`scipy.cluster.hierarchy.DisjointSet` has been added for incremental connectivity queries.
 
 ### scipy.constants improvements
 
