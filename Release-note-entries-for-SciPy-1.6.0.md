@@ -70,6 +70,8 @@ An implementation of the negative hypergeometric distribution
 has been added to `scipy.stats`.  The new distribution is called
 `scipy.stats.nhypergeom`.
 
+The one-sample Cramér-von Mises test has been added as `scipy.stats.cramervonmises`.
+
 The function `scipy.stats.kendalltau` now has an option to compute
 Kendall's tau-c (also known as Stuart's tau-c).
 
