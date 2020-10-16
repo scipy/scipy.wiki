@@ -41,6 +41,14 @@ New features
 
 ### scipy.integrate improvements
 
+Some renames of functions with poor names were done, with the old names retained
+without being in the reference guide for backwards compatibility reasons:
+
+- ``integrate.simps`` was renamed to ``integrate.simpson``
+- ``integrate.trapz`` was renamed to ``integrate.trapezoid``
+- ``integrate.cumtrapz`` was renamed to ``integrate.cumulative_trapezoid``
+
+
 ### scipy.interpolate improvements
 
 ### scipy.io improvements
@@ -76,6 +84,9 @@ The function `scipy.stats.kendalltau` now has an option to compute
 Kendall's tau-c (also known as Stuart's tau-c).
 
 The multivariate t distribution has been added as `scipy.stats.multivariate_t`.
+
+``stats.trapz`` was renamed to ``stats.trapezoid``, with the former name retained as
+an alias for backwards compatibility reasons.
 
 Deprecated features
 -------------------
