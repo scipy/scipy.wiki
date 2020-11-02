@@ -133,5 +133,7 @@ The ``frechet_l`` and ``frechet_r`` distributions were removed. They were deprec
 Other changes
 -------------
 
+``setup_requires`` was removed from ``setup.py``. This means that users invoking ``python setup.py install`` without having numpy already installed will now get an error, rather than having numpy installed for them via ``easy_install``. This install method was always fragile and problematic, users are encouraged to use ``pip`` when installing from source.
+ 
 * Fixed a bug in `scipy.optimize.dual annealing` `accept_reject` calculation that caused uphill jumps to accepted less frequently.
 * The time required for (un)pickling of `scipy.stats.rv_continuous`, `scipy.stats.rv_discrete`, and `scipy.stats.rv_frozen` has been significantly reduced (gh12550). Inheriting subclasses should note that `__setstate__` no longer calls `__init__` upon unpickling.
