@@ -7,3 +7,6 @@ John Doe for the cross-cross linear programming method and improvements to scipy
 Will Tirone and Alexandr Boytsov for bugfixes to scipy.stats.combine_pvalues documentation. (@WillTirone @M1kss, gh-12724)
 
 Gregory Gundersen for the multivariate t-distribution (@gwgundersen, gh-12582)
+
+Aditya Ravuri for the addition of the function `scipy.linalg.matmul_toeplitz`. (@InfProbSciX, gh-11346)
+ 
