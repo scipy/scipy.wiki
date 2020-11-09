@@ -55,6 +55,9 @@ without being in the reference guide for backwards compatibility reasons:
 
 ### scipy.linalg improvements
 
+The new function `scipy.linalg.matmul_toeplitz` uses the FFT to compute the
+product of a Toeplitz matrix with another matrix.
+
 ### scipy.misc improvements
 
 ### scipy.ndimage improvements
