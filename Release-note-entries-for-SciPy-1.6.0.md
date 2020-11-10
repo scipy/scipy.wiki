@@ -91,6 +91,9 @@ The multivariate t distribution has been added as `scipy.stats.multivariate_t`.
 ``stats.trapz`` was renamed to ``stats.trapezoid``, with the former name retained as
 an alias for backwards compatibility reasons.
 
+The function `scipy.stats.linregress` now includes the standard error of the
+intercept in its return value.
+
 Deprecated features
 -------------------
 
