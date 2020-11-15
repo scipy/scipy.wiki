@@ -26,6 +26,13 @@ for Python >= 3.X).
 
 For running on PyPy, PyPy3 >= X.X and NumPy >=1.X.X are required.
 
+Highlights of this release
+--------------------------
+
+- ndimage improvements, consistent extension modes and interpolation
+- new ``optimize.linprog`` methods based on the HiGHS solver
+
+
 
 New features
 ------------
