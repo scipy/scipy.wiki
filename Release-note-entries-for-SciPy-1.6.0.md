@@ -29,7 +29,7 @@ For running on PyPy, PyPy3 >= X.X and NumPy >=1.X.X are required.
 Highlights of this release
 --------------------------
 
-- ndimage improvements, consistent extension modes and interpolation
+- ndimage improvements: Fixes and ehancements to boundary extension modes for interpolation functions. Support for complex-valued inputs in many filtering and interpolation functions.
 - new ``optimize.linprog`` methods based on the HiGHS solver
 
 
@@ -68,6 +68,23 @@ product of a Toeplitz matrix with another matrix.
 ### scipy.misc improvements
 
 ### scipy.ndimage improvements
+
+`scipy.ndimage.convolve`, `scipy.ndimage.correlate` and their 1d counterparts now accept both complex-valued images and/or complex-valued filter kernels. All convolution-based filters also now accept complex-valued inputs (e.g. `gaussian_filter`, `uniform_filter`, etc.).
+
+Multiple fixes and enhancements to boundary handling were introduced to `scipy.ndimage.interpolation` functions (i.e .`affine_transform`, `geometric_transform`, `map_coordinates`, `rotate`, `shift`, `zoom`).
+
+- A new boundary mode, 'grid-wrap' was added which wraps images periodically, using a period equal to the shape of the input image grid. This is in contrast to the existing 'wrap' mode which uses a period that is one sample smaller than the original signal extent along each dimension.
+
+- A long-standing bug in the 'reflect' boundary condition has been fixed and the mode 'grid-mirror' was introduced as a synonym for 'reflect'.
+
+- A new boundary mode, 'grid-constant' is now available. This is similar to the existing ndimage 'constant' mode, but interpolation will still performed at coordinate values outside of the original image extent. This 'grid-constant' mode is consistent with OpenCV's BORDER_CONSTANT mode and scikit-image's 'constant' mode.
+
+- Spline pre-filtering (used internally by ndimage interpolation functions when ``order >= 2``), now supports all boundary modes rather than always defaulting to mirror boundary conditions. The standalone functions `spline_filter` and `spline_filter1d` have analytical boundary conditions that match modes `mirror`, `grid-wrap` and `reflect`.
+
+- `scipy.ndimage.interpolation` functions now accept complex-valued inputs. In this case, the interpolation is applied independently to the real and imaginary components.
+
+- The ndimage tutorials (https://docs.scipy.org/doc/scipy/reference/tutorial/ndimage.html) have been updated with new figures to better clarify the exact behavior of all of the interpolation boundary modes.
+
 
 ### scipy.optimize improvements
 `scipy.optimize.quadratic_assignment` has been added for approximate solution of the quadratic assignment problem.
