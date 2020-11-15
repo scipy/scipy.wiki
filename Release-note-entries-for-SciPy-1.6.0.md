@@ -71,7 +71,7 @@ product of a Toeplitz matrix with another matrix.
 
 ### scipy.spatial improvements
 
-The python implementation of `KDTree` has been dropped and now is now implemented in terms of `cKDTree`. You can now expect `cKDTree`-like performance by default. This also means `sys.setrecursionlimit` no longer needs to be increased for querying large trees.
+The python implementation of `KDTree` has been dropped and `KDTree` now is now implemented in terms of `cKDTree`. You can now expect `cKDTree`-like performance by default. This also means `sys.setrecursionlimit` no longer needs to be increased for querying large trees.
 
 ### scipy.special improvements
 
