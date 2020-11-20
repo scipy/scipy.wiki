@@ -105,9 +105,7 @@ The python implementation of `KDTree` has been dropped and `KDTree` now is now i
 
 ### scipy.stats improvements
 
-An implementation of the negative hypergeometric distribution
-has been added to `scipy.stats`.  The new distribution is called
-`scipy.stats.nhypergeom`.
+The negative hypergeometric distribution has been added as `scipy.stats.nhypergeom`.
 
 The `fit` method has been overridden for several distributions (`laplace`, `pareto`, `rayleigh`, `invgauss`, `logistic`, `gumbel_l`, `gumbel_r`); they now use analytical, distribution-specific maximum likelihood estimation results for greater speed and accuracy than the generic (numerical optimization) implementation.
 
