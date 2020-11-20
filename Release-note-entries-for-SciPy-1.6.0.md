@@ -30,7 +30,7 @@ Highlights of this release
 --------------------------
 
 - `scipy.ndimage` improvements: Fixes and ehancements to boundary extension modes for interpolation functions. Support for complex-valued inputs in many filtering and interpolation functions.
-- new ``optimize.linprog`` methods based on the HiGHS solver
+- ``scipy.optimize.linprog`` has fast, new methods for large, sparse problems from the [HiGHS](https://www.maths.ed.ac.uk/hall/HiGHS/) library
 
 
 
@@ -69,9 +69,9 @@ product of a Toeplitz matrix with another matrix.
 
 ### scipy.ndimage improvements
 
-`scipy.ndimage.convolve`, `scipy.ndimage.correlate` and their 1d counterparts now accept both complex-valued images and/or complex-valued filter kernels. All convolution-based filters also now accept complex-valued inputs (e.g. `gaussian_filter`, `uniform_filter`, etc.).
+- `scipy.ndimage.convolve`, `scipy.ndimage.correlate` and their 1d counterparts now accept both complex-valued images and/or complex-valued filter kernels. All convolution-based filters also now accept complex-valued inputs (e.g. `gaussian_filter`, `uniform_filter`, etc.).
 
-Multiple fixes and enhancements to boundary handling were introduced to `scipy.ndimage.interpolation` functions (i.e .`affine_transform`, `geometric_transform`, `map_coordinates`, `rotate`, `shift`, `zoom`).
+- Multiple fixes and enhancements to boundary handling were introduced to `scipy.ndimage.interpolation` functions (i.e .`affine_transform`, `geometric_transform`, `map_coordinates`, `rotate`, `shift`, `zoom`).
 
 - A new boundary mode, 'grid-wrap' was added which wraps images periodically, using a period equal to the shape of the input image grid. This is in contrast to the existing 'wrap' mode which uses a period that is one sample smaller than the original signal extent along each dimension.
 
@@ -87,7 +87,11 @@ Multiple fixes and enhancements to boundary handling were introduced to `scipy.n
 
 
 ### scipy.optimize improvements
-`scipy.optimize.quadratic_assignment` has been added for approximate solution of the quadratic assignment problem.
+
+- `scipy.optimize.linprog` has fast, new methods for large, sparse problems from the [HiGHS](https://www.maths.ed.ac.uk/hall/HiGHS/) C++ library. `method='highs-ds'` uses a high performance dual revised simplex implementation (HSOL), `method='highs-ipm'` uses an interior-point method with  crossover, and `method='highs'` chooses between the two automatically. These methods are typically much faster and often exceed the accuracy of other `linprog` methods, so we recommend explicitly specifying one of these three method values.
+
+- `scipy.optimize.quadratic_assignment` has been added for approximate solution of the quadratic assignment problem.
+
 
 ### scipy.signal improvements
 
