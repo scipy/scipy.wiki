@@ -88,7 +88,7 @@ product of a Toeplitz matrix with another matrix.
 
 ### scipy.optimize improvements
 
-- `scipy.optimize.linprog` has fast, new methods for large, sparse problems from the [HiGHS](https://www.maths.ed.ac.uk/hall/HiGHS/) C++ library. `method='highs-ds'` uses a high performance dual revised simplex implementation (HSOL), `method='highs-ipm'` uses an interior-point method with  crossover, and `method='highs'` chooses between the two automatically. These methods are typically much faster and often exceed the accuracy of other `linprog` methods, so we recommend explicitly specifying one of these three method values.
+- `scipy.optimize.linprog` has fast, new methods for large, sparse problems from the [HiGHS](https://www.maths.ed.ac.uk/hall/HiGHS/) C++ library. `method='highs-ds'` uses a high performance dual revised simplex implementation (HSOL), `method='highs-ipm'` uses an interior-point method with  crossover, and `method='highs'` chooses between the two automatically. These methods are typically much faster and often exceed the accuracy of other `linprog` methods, so we recommend explicitly specifying one of these three method values when using `linprog`.
 
 - `scipy.optimize.quadratic_assignment` has been added for approximate solution of the quadratic assignment problem.
 
