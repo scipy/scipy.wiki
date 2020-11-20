@@ -30,7 +30,7 @@ Highlights of this release
 --------------------------
 
 - `scipy.ndimage` improvements: Fixes and ehancements to boundary extension modes for interpolation functions. Support for complex-valued inputs in many filtering and interpolation functions.
-- ``scipy.optimize.linprog`` has fast, new methods for large, sparse problems from the [HiGHS](https://www.maths.ed.ac.uk/hall/HiGHS/) library
+- ``scipy.optimize.linprog`` has fast, new methods for large, sparse problems from the [HiGHS](https://www.maths.ed.ac.uk/hall/HiGHS/) library.
 
 
 
