@@ -9,4 +9,6 @@ Will Tirone and Alexandr Boytsov for bugfixes to scipy.stats.combine_pvalues doc
 Gregory Gundersen for the multivariate t-distribution (@gwgundersen, gh-12582)
 
 Aditya Ravuri for the addition of the function `scipy.linalg.matmul_toeplitz`. (@InfProbSciX, gh-11346)
+
+Tirth Patel for the addition of the negative hypergeometric and multivariate hypergeometric distributions in the scipy.stats module. (@tirthasheshpatel, gh-12170, gh-12839).
  
