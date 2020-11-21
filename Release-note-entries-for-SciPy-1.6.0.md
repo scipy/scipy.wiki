@@ -114,7 +114,8 @@ The one-sample Cramér-von Mises test has been added as `scipy.stats.cramervonmi
 The function `scipy.stats.kendalltau` now has an option to compute
 Kendall's tau-c (also known as Stuart's tau-c).
 
-The multivariate t distribution has been added as `scipy.stats.multivariate_t`.
+The multivariate t distribution has been added as `scipy.stats.multivariate_t`,
+and the multivariate hypergeometric distribution has been added as `scipy.stats.multivariate_hypergeom`.
 
 ``stats.trapz`` was renamed to ``stats.trapezoid``, with the former name retained as
 an alias for backwards compatibility reasons.
