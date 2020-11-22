@@ -58,6 +58,8 @@ without being in the reference guide for backwards compatibility reasons:
 
 ### scipy.interpolate improvements
 
+`scipy.interpolate.interp1d` has a new method `nearest-up`, similar to the existing method `nearest` but rounds half-integers up instead of down.
+
 ### scipy.io improvements
 
 ### scipy.linalg improvements
@@ -94,6 +96,10 @@ product of a Toeplitz matrix with another matrix.
 
 
 ### scipy.signal improvements
+
+- `scipy.signal.gammatone` has been added to design FIR or IIR filters that model the human auditory system.
+
+- `scipy.signal.iircomb` has been added to design IIR peaking/notching comb filters that can boost/attenuate a frequency from a signal.
 
 ### scipy.sparse improvements
 
