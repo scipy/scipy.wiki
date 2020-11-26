@@ -111,7 +111,10 @@ The python implementation of `KDTree` has been dropped and `KDTree` now is now i
 
 ### scipy.stats improvements
 
-The negative hypergeometric distribution has been added as `scipy.stats.nhypergeom`.
+New distributions have been added to `scipy.stats`:
+* The negative hypergeometric distribution has been added as `scipy.stats.nhypergeom`.
+* The multivariate t distribution has been added as `scipy.stats.multivariate_t`.
+* The multivariate hypergeometric distribution has been added as `scipy.stats.multivariate_hypergeom`.
 
 The `fit` method has been overridden for several distributions (`laplace`, `pareto`, `rayleigh`, `invgauss`, `logistic`, `gumbel_l`, `gumbel_r`); they now use analytical, distribution-specific maximum likelihood estimation results for greater speed and accuracy than the generic (numerical optimization) implementation.
 
@@ -121,9 +124,6 @@ An option to compute one-sided p-values was added to `scipy.stats.ttest_1samp`, 
 
 The function `scipy.stats.kendalltau` now has an option to compute
 Kendall's tau-c (also known as Stuart's tau-c).
-
-The multivariate t distribution has been added as `scipy.stats.multivariate_t`,
-and the multivariate hypergeometric distribution has been added as `scipy.stats.multivariate_hypergeom`.
 
 ``stats.trapz`` was renamed to ``stats.trapezoid``, with the former name retained as
 an alias for backwards compatibility reasons.
