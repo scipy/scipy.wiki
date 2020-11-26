@@ -117,6 +117,8 @@ The `fit` method has been overridden for several distributions (`laplace`, `pare
 
 The one-sample Cramér-von Mises test has been added as `scipy.stats.cramervonmises`.
 
+An option to compute one-sided p-values was added to `scipy.stats.ttest_1samp`, `scipy.stats.ttest_ind_from_stats`, `scipy.stats.ttest_ind` and `scipy.stats.ttest_rel`.
+
 The function `scipy.stats.kendalltau` now has an option to compute
 Kendall's tau-c (also known as Stuart's tau-c).
 
