@@ -112,6 +112,7 @@ The python implementation of `KDTree` has been dropped and `KDTree` now is now i
 ### scipy.stats improvements
 
 New distributions have been added to `scipy.stats`:
+* The asymmetric Laplace continuous distribution has been added as `scipy.stats.laplace_asymmetric`.
 * The negative hypergeometric distribution has been added as `scipy.stats.nhypergeom`.
 * The multivariate t distribution has been added as `scipy.stats.multivariate_t`.
 * The multivariate hypergeometric distribution has been added as `scipy.stats.multivariate_hypergeom`.
