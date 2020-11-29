@@ -29,7 +29,7 @@ For running on PyPy, PyPy3 >= X.X and NumPy >=1.X.X are required.
 Highlights of this release
 --------------------------
 
-- `scipy.ndimage` improvements: Fixes and ehancements to boundary extension modes for interpolation functions. Support for complex-valued inputs in many filtering and interpolation functions.
+- `scipy.ndimage` improvements: Fixes and ehancements to boundary extension modes for interpolation functions. Support for complex-valued inputs in many filtering and interpolation functions. New `grid_mode` option for ``scipy.ndimage.zoom`` to enable results consistent with scikit-image's ``rescale``.
 - ``scipy.optimize.linprog`` has fast, new methods for large, sparse problems from the [HiGHS](https://www.maths.ed.ac.uk/hall/HiGHS/) library.
 
 
@@ -86,6 +86,8 @@ product of a Toeplitz matrix with another matrix.
 - `scipy.ndimage.interpolation` functions now accept complex-valued inputs. In this case, the interpolation is applied independently to the real and imaginary components.
 
 - The ndimage tutorials (https://docs.scipy.org/doc/scipy/reference/tutorial/ndimage.html) have been updated with new figures to better clarify the exact behavior of all of the interpolation boundary modes.
+
+- ``scipy.ndimage.zoom`` now has a `grid_mode` option that changes the coordinate of the center of the first pixel along an axis from 0 to 0.5. This allows resizing in a manner that is consistent with the behavior of scikit-image's ``resize`` and ``rescale`` functions (and OpenCV's ``cv2.resize``).
 
 
 ### scipy.optimize improvements
