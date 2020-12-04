@@ -105,6 +105,8 @@ product of a Toeplitz matrix with another matrix.
 
 ### scipy.sparse improvements
 
+A solver for the minimum weight full matching problem for bipartite graphs, also known as the linear assignment problem, has been added in `scipy.sparse.csgraph.min_weight_full_bipartite_matching`. In particular, this provides functionality analogous to that of `scipy.optimize.linear_sum_assignment`, but with improved performance for sparse inputs.
+
 ### scipy.spatial improvements
 
 The python implementation of `KDTree` has been dropped and `KDTree` now is now implemented in terms of `cKDTree`. You can now expect `cKDTree`-like performance by default. This also means `sys.setrecursionlimit` no longer needs to be increased for querying large trees.
