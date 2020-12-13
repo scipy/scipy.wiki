@@ -64,6 +64,8 @@ New features
 
 ### scipy.stats improvements
 
+The new function `scipy.stats.contingency.crosstab` computes a contingency table (i.e. a table of counts of unique entries) for the given data.
+
 We gratefully acknowledge the Chan-Zuckerberg Initiative Essential Open Source Software for Science program for supporting many of these improvements to `scipy.stats`.
 
 Deprecated features
