@@ -66,6 +66,9 @@ New features
 
 The new function `scipy.stats.contingency.crosstab` computes a contingency table (i.e. a table of counts of unique entries) for the given data.
 
+The parameter `nan_policy` was added to `scipy.stats.zmap` to provide options for
+handling the occurrence of `nan` in the input data.
+
 We gratefully acknowledge the Chan-Zuckerberg Initiative Essential Open Source Software for Science program for supporting many of these improvements to `scipy.stats`.
 
 Deprecated features
