@@ -70,7 +70,16 @@ There are differences between the 32 and 64 bit builds of OpenBLAS.  If you are 
 This creates `openblas.a` (and `openblas64_.a` for 64-bit builds) in the 
 
 ## Build SciPy
-Clone the SciPy repo into a directory of your choosing:
+
+Ensure that the correct number of bits used.  If you have 64-bit build, set the following environment variable:
+
+    set NPY_USE_BLAS_ILP64=1
+
+If you are using a 32-bit build, you don't need to do anything, or if you're paranoid, you can set:
+
+    set NPY_USE_BLAS_ILP64=0
+
+Now clone the SciPy repo into a directory of your choosing:
 
     git clone --recursive https://github.com/scipy/scipy
     cd scipy
