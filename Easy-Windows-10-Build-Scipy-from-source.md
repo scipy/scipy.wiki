@@ -32,12 +32,10 @@ It's considered good practice to work in virtual environments.  I use `venv` lik
 Whenever we install packages or use python, this guide assumes that you have activated your virtual environment first.
 
 ### Microsoft Visual Studio Build Tools
-Python uses VS build tools which can be installed from Powershell/cmd (running as administrator) as follows:
+Python uses VS build tools which can be installed from Powershell/cmd (running as administrator) as follows (if you want to use Build Tools 2017, simply change the 9s to 7s):
 
     choco install -y visualstudio2019buildtools
     choco install -y visualstudio2019-workload-vctools # this one may take a while
-
-If you want to use Build Tools 2017, simply change the 9s to 7s in the above commands.
 
 ### MinGW
 We need a Fortran compiler to build SciPy.  This is frustratingly difficult on Windows.  We can get `gfortran` through MinGW.  It can be installed from Powershell/cmd (running as administrator) as follows:
