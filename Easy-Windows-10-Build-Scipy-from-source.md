@@ -47,7 +47,7 @@ Python uses VS build tools which can be installed from Powershell or Command Pro
 
 If you already have a compatible Fortran compiler (`gfortran`, `flang`, etc.) on your PATH, you may skip this step.
 
-We need a Fortran compiler to build SciPy.  It is frustratingly difficult to get a working Fortran compiler on Windows.  The simplest solution appears to be `gfortran` through MinGW.  It can be installed from Powershell/cmd (running as administrator) as follows:
+We need a Fortran compiler to build SciPy.  It is frustratingly difficult to get a working Fortran compiler on Windows.  The simplest solution appears to be `gfortran` through MinGW.  It can be installed from Powershell or Command Prompt (running as administrator) as follows:
 
     choco install -y mingw
 
