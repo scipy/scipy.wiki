@@ -59,14 +59,15 @@ To get the scripts that are used to download the correct binaries, we'll need to
 
 To make sure we satisfy dependencies for everyone, we will get both the 32-bit and 64-bit versions.  Open up a command line, activate your virtual environment, and run the following:
 
+    mkdir openblas
     set NPY_USE_BLAS_ILP64=0
-    python tools/openblas_support.py
-    # move file to openblas.a
+    for /f "delims=" %A in ('python tools/openblas_support.py') do move %A openblas\openblas.a
     set NPY_USE_BLAS_ILP64=1
-    python tools/openblas_support.py
-    # move file to openblas64_.a
+    for /f "delims=" %A in ('python tools/openblas_support.py') do move %A openblas\openblas64_.a
 
-This creates `openblas.a` (and `openblas64_.a` for 64-bit builds) in the 
+This creates `openblas.a` (and `openblas64_.a` for 64-bit builds) in a directory named `openblas` in the root of the SciPy project.  To let SciPy know where these binaries are, we need to create a site configuration:
+
+   (echo [openblas] && echo libraries = openblas && echo library_dirs = openblas) > site.cfg
 
 ## Build SciPy
 
