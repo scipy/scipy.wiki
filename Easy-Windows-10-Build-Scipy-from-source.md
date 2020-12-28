@@ -15,10 +15,8 @@ Open up Powershell as an administrator and enter the following command to instal
 
 After running, the `choco` command will be available from any command prompt or Powershell.  You can continue to use this same Powershell window to install the remaining dependencies or open up a new command prompt.
 
-If you'd like to back out of this process at any time, simply change the `choco install [package]` commands to `choco uninstall [package]` commands to uninstall the packages.
-
 ### Python
-If you don't have Python 3 already installed, it can be installed from Powershell/cmd (running as administrator) as follows:
+If you don't have Python 3 already installed, it can be installed from Powershell or Command Prompt (running as administrator) as follows:
 
     choco install -y python
 
@@ -33,21 +31,25 @@ It's considered good practice to work in virtual environments.  I use `venv` lik
 
 If you don't use a virtual environment, you may run into dependency management issues or run into file permissions errors when trying to install packages.  Whenever we install packages or use Python, this guide assumes that you have activated your virtual environment first.
 
-For venv, there is no command to delete a virtual environment.  Simply deactivate and delete the `path\to\env` directory to remove it. 
-
 ### Microsoft Visual Studio Build Tools
-Python uses VS build tools which can be installed from Powershell/cmd (running as administrator) as follows (if you want to use Build Tools 2017, simply change the 9s to 7s):
+
+If you already have Visual Studio Build Tools installed, you may skip this step.
+
+Python uses VS build tools which can be installed from Powershell or Command Prompt (running as administrator) as follows (if you want to use Build Tools 2017, simply change the 9s to 7s):
 
     choco install -y visualstudio2019buildtools
     # (You might need to restart here)
     choco install -y visualstudio2019-workload-vctools # this one may take a while
 
 ### MinGW
+
+If you already have a compatible Fortran compiler (`gfortran`, `flang`, etc.) on your PATH, you may skip this step.
+
 We need a Fortran compiler to build SciPy.  It is frustratingly difficult to get a working Fortran compiler on Windows.  The simplest solution appears to be `gfortran` through MinGW.  It can be installed from Powershell/cmd (running as administrator) as follows:
 
     choco install -y mingw
 
-`gfortran` should now be on your `PATH`.  Either refresh the environment or open a new Powershell/cmd.
+`gfortran` should now be on your `PATH`.  Either refresh the environment or open a new Powershell or Command Prompt.
 
 ## Install OpenBLAS
 
@@ -58,7 +60,7 @@ To get the scripts that are used to download the correct binaries, we'll need to
     git clone --recursive https://github.com/scipy/scipy
     cd scipy
 
-To make sure we satisfy dependencies for everyone, we will get both the 32-bit and 64-bit versions.  Open up a command line, activate your virtual environment, and run the following:
+To make sure we satisfy dependencies for everyone, we will get both the 32-bit and 64-bit versions.  Open up a Command Prompt, activate your virtual environment, and run the following:
 
     set OPENBLAS_DEST=[path\to\venv]\Lib
     set NPY_USE_BLAS_ILP64=0
@@ -83,6 +85,13 @@ We should have already cloned the SciPy repo in the OpenBLAS step.  Now we want 
     python -m pip install setuptools numpy==1.19.3 Cython pybind11 pytest pytest-xdist
     # I find that numpy v1.19.4 (latest at time of writing) has some DLL issues
 
-Finally, let's build:
+Finally, let's build and test that everything worked:
 
     python setup.py build_ext --inplace
+    python -c "import scipy"
+
+# Uninstall
+
+If you'd like to back out of this process at any time, simply change the `choco install [package]` commands to `choco uninstall [package]` commands to uninstall the packages.
+
+For `venv`, there is no command to delete a virtual environment.  Simply deactivate and delete the `path\to\env` directory to remove it.  This will also delete the `openblas.a` (and `openblas64_.a`) libraries.
