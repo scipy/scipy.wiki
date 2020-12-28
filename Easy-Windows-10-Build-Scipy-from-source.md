@@ -39,6 +39,7 @@ For venv, there is no command to delete a virtual environment.  Simply deactivat
 Python uses VS build tools which can be installed from Powershell/cmd (running as administrator) as follows (if you want to use Build Tools 2017, simply change the 9s to 7s):
 
     choco install -y visualstudio2019buildtools
+    # (You might need to restart here)
     choco install -y visualstudio2019-workload-vctools # this one may take a while
 
 ### MinGW
@@ -59,15 +60,13 @@ To get the scripts that are used to download the correct binaries, we'll need to
 
 To make sure we satisfy dependencies for everyone, we will get both the 32-bit and 64-bit versions.  Open up a command line, activate your virtual environment, and run the following:
 
-    mkdir openblas
+    set OPENBLAS_DEST=[path\to\venv]\Lib
     set NPY_USE_BLAS_ILP64=0
-    for /f "delims=" %A in ('python tools/openblas_support.py') do move %A openblas\openblas.a
+    for /f "delims=" %A in ('python tools/openblas_support.py') do move %A %OPENBLAS_DEST%\openblas.a
     set NPY_USE_BLAS_ILP64=1
-    for /f "delims=" %A in ('python tools/openblas_support.py') do move %A openblas\openblas64_.a
+    for /f "delims=" %A in ('python tools/openblas_support.py') do move %A %OPENBLAS_DEST%\openblas64_.a
 
-This creates `openblas.a` (and `openblas64_.a` for 64-bit builds) in a directory named `openblas` in the root of the SciPy project.  To let SciPy know where these binaries are, we need to create a site configuration:
-
-   (echo [openblas] && echo libraries = openblas && echo library_dirs = openblas) > site.cfg
+This creates `openblas.a` (and `openblas64_.a` for 64-bit builds) in the virtual environment library directory.
 
 ## Build SciPy
 
