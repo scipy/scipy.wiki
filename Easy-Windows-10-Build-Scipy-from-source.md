@@ -26,8 +26,10 @@ It will add `python` to your `PATH` automagically.
 
 It's considered good practice to work in virtual environments.  I use `venv` like this to create and activate environments:
 
-    python -m venv path\to\env
-    path\to\env\Scripts\activate[.bat|.ps1]
+    python -m venv [path\to\env]
+    [path\to\env]\Scripts\activate[.bat|.ps1]
+
+Remember this `path\to\venv` directory as it will be used later when we install OpenBLAS.
 
 If you don't use a virtual environment, you may run into dependency management issues or run into file permissions errors when trying to install packages.  Whenever we install packages or use Python, this guide assumes that you have activated your virtual environment first.
 
