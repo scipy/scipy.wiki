@@ -64,7 +64,12 @@ New features
 
 ### scipy.stats improvements
 
-The new function `scipy.stats.contingency.crosstab` computes a contingency table (i.e. a table of counts of unique entries) for the given data.
+The new function `scipy.stats.binomtest` replaces `scipy.stats.binom_test`.  The new
+function returns an object that allows confidence intervals for the estimated
+proportion to be computed.
+
+The new function `scipy.stats.contingency.crosstab` computes a contingency table (i.e.
+a table of counts of unique entries) for the given data.
 
 The new function `scipy.stats.contingency.association` computes several measures
 of association for a contingency table: Pearsons contingency coefficient, Cramer's V,
