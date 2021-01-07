@@ -78,6 +78,8 @@ and Tschuprow's T.
 The parameter `nan_policy` was added to `scipy.stats.zmap` to provide options for
 handling the occurrence of `nan` in the input data.
 
+The parameter `ddof` was added to `scipy.stats.variation` and `scipy.stats.mstats.variation`.
+
 We gratefully acknowledge the Chan-Zuckerberg Initiative Essential Open Source Software for Science program for supporting many of these improvements to `scipy.stats`.
 
 Deprecated features
