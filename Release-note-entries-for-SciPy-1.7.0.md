@@ -64,6 +64,8 @@ New features
 
 ### scipy.stats improvements
 
+The skew Cauchy probability distribution has been implemented as `scipy.stats.skewcauchy`.
+
 The new function `scipy.stats.binomtest` replaces `scipy.stats.binom_test`.  The new
 function returns an object that allows confidence intervals for the estimated
 proportion to be computed.
