@@ -64,6 +64,8 @@ New features
 
 ### scipy.stats improvements
 
+An option `permutation`, has been added in `scipy.stats.ttest_ind` to perform permutation t-tests.
+
 The skew Cauchy probability distribution has been implemented as `scipy.stats.skewcauchy`.
 
 The new function `scipy.stats.binomtest` replaces `scipy.stats.binom_test`.  The new
