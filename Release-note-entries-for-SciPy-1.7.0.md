@@ -79,6 +79,9 @@ The new function `scipy.stats.contingency.association` computes several measures
 of association for a contingency table: Pearsons contingency coefficient, Cramer's V,
 and Tschuprow's T.
 
+The new function `scipy.stats.page_trend_test` performs Page's test for ordered
+alternatives.
+
 The parameter `nan_policy` was added to `scipy.stats.zmap` to provide options for
 handling the occurrence of `nan` in the input data.
 
