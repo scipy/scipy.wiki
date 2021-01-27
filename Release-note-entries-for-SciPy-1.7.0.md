@@ -84,7 +84,10 @@ handling the occurrence of `nan` in the input data.
 
 The parameter `ddof` was added to `scipy.stats.variation` and `scipy.stats.mstats.variation`.
 
-The parameter `weights` was added to `scipy.stats.gmean`. 
+The parameter `weights` was added to `scipy.stats.gmean`.
+
+An option to fit the distribution to data by the method of moments has been
+added to the `fit` method of the univariate continuous distributions.
 
 We gratefully acknowledge the Chan-Zuckerberg Initiative Essential Open Source Software for Science program for supporting many of these improvements to `scipy.stats`.
 
