@@ -29,6 +29,9 @@ For running on PyPy, PyPy3 >= X.X and NumPy >=1.X.X are required.
 Highlights of this release
 --------------------------
 
+- A new submodule for quasi-Monte Carlo, `scipy.stats.qmc`, was added
+
+
 New features
 ------------
 
@@ -96,6 +99,11 @@ An option to fit the distribution to data by the method of moments has been
 added to the `fit` method of the univariate continuous distributions.
 
 We gratefully acknowledge the Chan-Zuckerberg Initiative Essential Open Source Software for Science program for supporting many of these improvements to `scipy.stats`.
+
+#### A new scipy.stats.qmc module for quasi-Monte Carlo
+
+TODO
+
 
 Deprecated features
 -------------------
