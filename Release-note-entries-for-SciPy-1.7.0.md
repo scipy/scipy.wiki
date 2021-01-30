@@ -82,6 +82,9 @@ and Tschuprow's T.
 The new function `scipy.stats.page_trend_test` performs Page's test for ordered
 alternatives.
 
+The new function `scipy.stats.somersd` computes Somers' D, a measure of ordinal
+association between two variables.
+
 The parameter `nan_policy` was added to `scipy.stats.zmap` to provide options for
 handling the occurrence of `nan` in the input data.
 
