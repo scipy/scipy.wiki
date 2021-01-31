@@ -104,7 +104,7 @@ We gratefully acknowledge the Chan-Zuckerberg Initiative Essential Open Source S
 
 This new module provides Quasi-Monte Carlo (QMC) generators and associated helper functions.
 
-It provides a generic class `scipy.stats.qmc.QMCEngine` which define a QMC engine/sampler. An engine is state aware: it can be continued, advanced and reseted. 4 base samplers are available:
+It provides a generic class `scipy.stats.qmc.QMCEngine` which defines a QMC engine/sampler. An engine is state aware: it can be continued, advanced and reseted. 4 base samplers are available:
 
 * `scipy.stats.qmc.Sobol` the well known Sobol' low discrepancy sequence. Several warnings have been added to guide the user into properly
   using this sampler. The sequence is scrambled by default.
