@@ -102,8 +102,26 @@ We gratefully acknowledge the Chan-Zuckerberg Initiative Essential Open Source S
 
 #### A new scipy.stats.qmc module for quasi-Monte Carlo
 
-TODO
+This new module provides Quasi-Monte Carlo (QMC) generators and associated helper functions.
 
+It provides a generic class `scipy.stats.qmc.QMCEngine` which define a QMC engine/sampler. An engine is state aware: it can be continued, advanced and reseted. 4 base samplers are available:
+
+* `scipy.stats.qmc.Sobol` the well known Sobol' low discrepancy sequence. Several warnings have been added to guide the user into properly
+  using this sampler. The sequence is scrambled by default.
+* `scipy.stats.qmc.Halton`: Halton low discrepancy sequence. The sequence is scrambled by default.
+* `scipy.stats.qmc.LatinHypercube`: plain LHS design.
+* `scipy.stats.qmc.OrthogonalLatinHypercube`: Orthogonal version of LHS which is more uniform than plain LHS.
+
+And 2 special samplers are available:
+
+* `scipy.stats.qmc.MultinomialQMC`: sampling from a multinomial distribution using any of the base `scipy.stats.qmc.QMCEngine`.
+* `scipy.stats.qmc.MultivariateNormalQMC`: sampling from a multivariate Normal using any of the base `scipy.stats.qmc.QMCEngine`.
+
+The module also provide the following helpers:
+
+* `scipy.stats.qmc.discrepancy`: assess the quality of a set of points in terms of space coverage.
+* `scipy.stats.qmc.update_discrepancy`: can be used in an optimization loop to construct a good set of points.
+* `scipy.stats.qmc.scale`: easily scale a set of points from (to) the unit interval to (from) a given range.
 
 Deprecated features
 -------------------
