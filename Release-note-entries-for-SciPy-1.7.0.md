@@ -65,6 +65,9 @@ New features
 
 ### scipy.special improvements
 
+Wright's generalized Bessel function was added as `scipy.special.wright_bessel`.
+
+
 ### scipy.stats improvements
 
 An option `permutation`, has been added in `scipy.stats.ttest_ind` to perform permutation t-tests.
