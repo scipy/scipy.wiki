@@ -35,7 +35,7 @@ SciPy has long used [Cython](https://cython.org/) as a tool to improve performan
 Functionality in any SciPy submodule that is performance sensitive can be worked on. Modules like `scipy.stats` and `scipy.optimize` have a lot of algorithms that could be accelerated.
 
 - Required knowledge: Python is required, experience with C/C++/Pythran/Cython or benchmarking tools is helpful but not required
-- Difficulty level: medium
+- Difficulty level: easy-medium
 - Potential mentors: Ralf Gommers
 
 
@@ -50,6 +50,22 @@ NumPy 1.20 (Dec'20) was the first NumPy release with support for type annotation
 - Required knowledge: Python is required, experience with Mypy or knowledge of type systems is helpful but not required
 - Difficulty level: medium
 - Potential mentors: Ralf Gommers
+
+
+### Experiment with transitioning SciPy to a new build system
+
+SciPy is currently built with `numpy.disutils`, which relies on `distutils` and `setuptools`. `distutils` is deprecated, and will be removed in Python 3.12 in 2.5-3 years time. Transitioning from `disutils` to `setuptools` is a fair amount of work. And because that would still leave us with a very poor build system, now is a good time to explore switching to a better build system. Meson and CMake are the two obvious candidates. Benefits would include: faster/parallel builds, better support for cross-compiling, less maintenance both for SciPy's build tooling and for `numpy.distutils`. The goal of this project is to get SciPy to build with either Meson or CMake, so we can make an informed decision about switching. Activities may include:
+- Making a choice about build system together with SciPy maintainers and input from the wider community (this conversation could be started before the coding period)
+- Doing a small proof-of-concept with one or a couple of SciPy submodules
+- Extending to more submodules, ensuring we cover different languages and code generation patterns
+- Identifying and discussing solutions to issues for distributing SciPy (e.g. on PyPI and conda-forge), as well as developer workflows.
+
+This is a challenging project, which could have a major impact on SciPy if it's successful. 
+
+- Required knowledge: Python, as well as at least some experience building C, C++, Cython or Fortran code, are required
+- Difficulty level: hard
+- Potential mentors: Ralf Gommers
+
 
 
 ### Your own idea
