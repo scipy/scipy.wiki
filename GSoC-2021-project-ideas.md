@@ -39,6 +39,17 @@ Functionality in any SciPy submodule that is performance sensitive can be worked
 - Potential mentors: Ralf Gommers
 
 
+### Add type annotations to a submodule
+
+NumPy 1.20 (Dec'20) was the first NumPy release with support for type annotations. This makes it possible to add type annotations to SciPy as well. Early examples include [this PR for `spatial.distance`](https://github.com/scipy/scipy/pull/13448) and [these annotations for `stats.qmc`](https://github.com/scipy/scipy/blob/master/scipy/stats/_qmc.pyi). Because type annotations are so new and SciPy wasn't designed with them in mind, this project may be more challenging than expected. The project may include:
+
+- Writing type annotations for a submodule
+- Ensuring we can test type annotations in continuous integration with Mypy
+- If needed, report issues or contribute improvements to NumPy's type annotations
+
+- Required knowledge: Python is required, experience with Mypy or knowledge of type systems is helpful but not required
+- Difficulty level: medium
+- Potential mentors: Ralf Gommers
 
 
 ### Your own idea
@@ -47,4 +58,4 @@ The above projects are just suggestions --- it is also very good to suggest a pr
 
 ### And more...
 
-A set of additional new feature ideas can be found on the [Scipy Roadmap](http://scipy.github.io/devdocs/roadmap.html).
+A set of additional new feature ideas can be found on the [SciPy detailed Roadmap](http://scipy.github.io/devdocs/roadmap-detailed.html).
