@@ -87,6 +87,8 @@ The new function `scipy.stats.contingency.association` computes several measures
 of association for a contingency table: Pearsons contingency coefficient, Cramer's V,
 and Tschuprow's T.
 
+The Alexander-Govern test is implemented in the new function `scipy.stats.alexandergovern`.
+
 The new function `scipy.stats.page_trend_test` performs Page's test for ordered
 alternatives.
 
