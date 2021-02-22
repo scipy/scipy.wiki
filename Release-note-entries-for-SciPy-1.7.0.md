@@ -75,6 +75,9 @@ An option `permutation`, has been added in `scipy.stats.ttest_ind` to perform pe
 New distributions have been added to `scipy.stats`:
 * The skew Cauchy probability distribution has been implemented as `scipy.stats.skewcauchy`.
 * The Zipfian probability distribution has been implemented as `scipy.stats.zipfian`.
+* The new distributions `nchypergeom_fisher` and `nchypergeom_wallenius` implement
+  the Fisher and Wallenius versions of the noncentral hypergeometric distribution,
+  respectively.
 
 The new function `scipy.stats.binomtest` replaces `scipy.stats.binom_test`.  The new
 function returns an object that allows confidence intervals for the estimated
