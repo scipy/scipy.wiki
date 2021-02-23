@@ -36,7 +36,7 @@ Functionality in any SciPy submodule that is performance sensitive can be worked
 
 - Required knowledge: Python is required, experience with C/C++/Pythran/Cython or benchmarking tools is helpful but not required
 - Difficulty level: easy-medium
-- Potential mentors: Ralf Gommers
+- Potential mentors: Ralf Gommers, Serge Guelton
 
 
 ### Add type annotations to a submodule
@@ -59,6 +59,8 @@ SciPy is currently built with `numpy.disutils`, which relies on `distutils` and 
 - Doing a small proof-of-concept with one or a couple of SciPy submodules
 - Extending to more submodules, ensuring we cover different languages and code generation patterns
 - Identifying and discussing solutions to issues for distributing SciPy (e.g. on PyPI and conda-forge), as well as developer workflows.
+
+Relevant other packages are scikit-build (for CMake) and mesonpep519 (for Meson). Scikit-build is more complete than mesonpep517, which would make it less work probably. Meson on the other hand is written in Python rather than C++ and has better documentation.
 
 This is a challenging project, which could have a major impact on SciPy if it's successful. 
 
