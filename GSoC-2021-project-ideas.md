@@ -49,7 +49,7 @@ NumPy 1.20 (Dec'20) was the first NumPy release with support for type annotation
 
 - Required knowledge: Python is required, experience with Mypy or knowledge of type systems is helpful but not required
 - Difficulty level: medium
-- Potential mentors: Ralf Gommers
+- Potential mentors: Ralf Gommers, Melissa Weber Mendonça
 
 
 ### Experiment with transitioning SciPy to a new build system
