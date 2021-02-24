@@ -66,7 +66,7 @@ This is a challenging project, which could have a major impact on SciPy if it's 
 
 - Required knowledge: Python, as well as at least some experience building C, C++, Cython or Fortran code, are required
 - Difficulty level: hard
-- Potential mentors: Ralf Gommers
+- Potential mentors: Ralf Gommers, Matti Picus
 
 
 
