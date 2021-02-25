@@ -54,13 +54,13 @@ NumPy 1.20 (Dec'20) was the first NumPy release with support for type annotation
 
 ### Experiment with transitioning SciPy to a new build system
 
-SciPy is currently built with `numpy.disutils`, which relies on `distutils` and `setuptools`. `distutils` is deprecated, and will be removed in Python 3.12 in ~2.5 years time. Transitioning from `disutils` to `setuptools` is a fair amount of work. And because that would still leave us with a very poor build system, now is a good time to explore switching to a better build system. Meson and CMake are the two obvious candidates. Benefits would include: faster/parallel builds, better support for cross-compiling, less maintenance both for SciPy's build tooling and for `numpy.distutils`. The goal of this project is to get SciPy to build with either Meson or CMake, so we can make an informed decision about switching. Activities may include:
+SciPy is currently built with `numpy.disutils`, which relies on `distutils` and `setuptools`. `distutils` is deprecated, and will be removed in Python 3.12 in ~2.5 years time. Transitioning from `disutils` to `setuptools` is a fair amount of work. And because that would still leave us with a very poor build system, now is a good time to explore switching to a better build system. Meson and CMake are the two obvious candidates. Benefits would include: faster/parallel builds, better support for cross-compiling, less maintenance both for SciPy's build tooling and for `numpy.distutils`. Meson seems preferred because of its better docs and clean pure Python codebase, although CMake can be explored in the proposal phase too. The goal of this project is to get SciPy to build with Meson, so we can make an informed decision about switching to it. Activities may include:
 - Making a choice about build system together with SciPy maintainers and input from the wider community (this conversation could be started before the coding period)
 - Doing a small proof-of-concept with one or a couple of SciPy submodules
 - Extending to more submodules, ensuring we cover different languages and code generation patterns
 - Identifying and discussing solutions to issues for distributing SciPy (e.g. on PyPI and conda-forge), as well as developer workflows.
 
-Relevant other packages are scikit-build (for CMake) and mesonpep519 (for Meson). Scikit-build is more complete than mesonpep517, which would make it less work probably. Meson on the other hand is written in Python rather than C++ and has better documentation.
+See https://github.com/scipy/scipy/issues/13615 for more details.
 
 This is a challenging project, which could have a major impact on SciPy if it's successful. 
 
