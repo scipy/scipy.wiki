@@ -65,7 +65,7 @@ New features
 
 ### scipy.special improvements
 
-Wright's generalized Bessel function was added as `scipy.special.wright_bessel`.
+Wright's generalized Bessel function for positive arguments was added as `scipy.special.wright_bessel`.
 
 
 ### scipy.stats improvements
