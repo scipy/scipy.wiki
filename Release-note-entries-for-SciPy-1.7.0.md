@@ -79,6 +79,9 @@ New distributions have been added to `scipy.stats`:
   the Fisher and Wallenius versions of the noncentral hypergeometric distribution,
   respectively.
 
+The `cosine` distribution has added ufuncs for `ppf`, `cdf`, `sf`, and `isf` methods including 
+numerical precision improvements at the edges of the support of the distribution.
+
 The new function `scipy.stats.binomtest` replaces `scipy.stats.binom_test`.  The new
 function returns an object that allows confidence intervals for the estimated
 proportion to be computed.
