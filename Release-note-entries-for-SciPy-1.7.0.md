@@ -120,7 +120,6 @@ It provides a generic class `scipy.stats.qmc.QMCEngine` which defines a QMC engi
   using this sampler. The sequence is scrambled by default.
 * `scipy.stats.qmc.Halton`: Halton low discrepancy sequence. The sequence is scrambled by default.
 * `scipy.stats.qmc.LatinHypercube`: plain LHS design.
-* `scipy.stats.qmc.OrthogonalLatinHypercube`: Orthogonal version of LHS which is more uniform than plain LHS.
 
 And 2 special samplers are available:
 
