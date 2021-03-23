@@ -84,7 +84,8 @@ numerical precision improvements at the edges of the support of the distribution
 
 The new function `scipy.stats.binomtest` replaces `scipy.stats.binom_test`.  The new
 function returns an object that allows confidence intervals for the estimated
-proportion to be computed.
+proportion to be computed. Also, performance was improved from O(n) to O(log(n)) 
+by using binary search. 
 
 The new function `scipy.stats.contingency.crosstab` computes a contingency table (i.e.
 a table of counts of unique entries) for the given data.
