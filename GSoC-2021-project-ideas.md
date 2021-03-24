@@ -112,6 +112,14 @@ Project summary:
 - Difficulty level: medium-hard
 - Potential mentors: Nikolay Mayorov
 
+### Integrate library UNU.RAN into scipy.stats
+
+The goal is to integrate the functionality of the C library UNU.RAN (http://statmath.wu.ac.at/software/unuran/) into SciPy. UNU.RAN is a C library that contains a collection of algorithms for generating non-uniform pseudorandom variates. It is designed to provide a consistent tool to sample from distributions with various properties. Its emphasis is on the generation of non-standard distributions. Since there is no universal method that fits for all situations, various methods for sampling are implemented. Adding such methods to scipy.stats would help to improve the available functionality for random variate generation.
+
+- Required knowledge: Experience with Python, C / Cython and knowledge in probability theory / statistics is required. 
+- Difficulty level: medium-hard
+- Potential mentors: Christoph Baumgarten, Nicholas McKibben
+
 ### Your own idea
 
 The above projects are just suggestions --- it is also very good to suggest a project idea of your own if you have something in mind that you want to do. Ask people on the [mailing list](http://scipy.org/scipylib/mailing-lists.html) for suggestions in this case.
