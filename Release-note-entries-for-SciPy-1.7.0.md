@@ -30,6 +30,7 @@ Highlights of this release
 --------------------------
 
 - A new submodule for quasi-Monte Carlo, `scipy.stats.qmc`, was added
+- The documentation design was updated to uses PyData-Sphinx theme as other NumFOCUS packages like NumPy.
 
 
 New features
