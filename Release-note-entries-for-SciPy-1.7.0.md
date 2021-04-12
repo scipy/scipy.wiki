@@ -58,6 +58,8 @@ New features
 
 ### scipy.optimize improvements
 
+Add `bounds` to `scipy.optimize.optimize._minimize_neldermead`.
+
 ### scipy.signal improvements
 
 ### scipy.sparse improvements
