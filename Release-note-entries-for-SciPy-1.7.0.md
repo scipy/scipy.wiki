@@ -60,6 +60,8 @@ New features
 
 Add `bounds` to `scipy.optimize.optimize._minimize_neldermead`.
 
+`trustregion` methods `trust-krylov`, `dogleg` and `trust-ncg` can now estimate `hess` by finite difference using one of `["2-point", "3-point", "cs"]`.
+
 ### scipy.signal improvements
 
 ### scipy.sparse improvements
