@@ -62,6 +62,10 @@ Add `bounds` to `scipy.optimize.optimize._minimize_neldermead`.
 
 `trustregion` methods `trust-krylov`, `dogleg` and `trust-ncg` can now estimate `hess` by finite difference using one of `["2-point", "3-point", "cs"]`.
 
+`halton` was added as a `sampling_method` in `scipy.optimize.shgo`. `sobol` was fixed and is now using `scipy.stats.qmc.Sobol`.
+
+`halton` and `sobol` were added as `init` methods in `scipy.optimize.differential_evolution`.
+
 ### scipy.signal improvements
 
 ### scipy.sparse improvements
