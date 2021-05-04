@@ -68,6 +68,10 @@ Add `bounds` to `scipy.optimize.optimize._minimize_neldermead`.
 
 ### scipy.spatial improvements
 
+The parameter `seed` was added to `scipy.spatial.vq.kmeans` and `scipy.spatial.vq.kmeans2`.
+
+The parameters `axis` and `keepdims` where added to `scipy.spatial.distance.jensenshannon`.
+
 ### scipy.special improvements
 
 Wright's generalized Bessel function for positive arguments was added as `scipy.special.wright_bessel`.
@@ -100,6 +104,8 @@ of association for a contingency table: Pearsons contingency coefficient, Cramer
 and Tschuprow's T.
 
 The Alexander-Govern test is implemented in the new function `scipy.stats.alexandergovern`.
+
+The new function `scipy.stats.barnard_exact` performs Barnard exact test for 2x2 contingency tables.
 
 The new function `scipy.stats.page_trend_test` performs Page's test for ordered
 alternatives.
