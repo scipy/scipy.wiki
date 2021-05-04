@@ -144,6 +144,11 @@ The module also provide the following helpers:
 Deprecated features
 -------------------
 
+### scipy.linalg deprecations
+
+* `scipy.linalg.pinv2` is deprecated and its functionality is completely subsumed into `scipy.linalg.pinv`
+* Both `rcond`, `cond` keywords of `scipy.linalg.pinv` and `scipy.linalg.pinvh` were not working and now are deprecated. They are now replaced with functioning `atol` and `rtol` keywords with clear usage.
+
 
 Backwards incompatible changes
 ------------------------------
