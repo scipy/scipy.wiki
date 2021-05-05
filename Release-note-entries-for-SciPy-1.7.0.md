@@ -72,6 +72,8 @@ Add `bounds` to `scipy.optimize.optimize._minimize_neldermead`.
 
 ### scipy.spatial improvements
 
+`scipy.spatial.distance.cdist` performance was greatly improved, especially weighted Chebyshev.
+
 The parameter `seed` was added to `scipy.spatial.vq.kmeans` and `scipy.spatial.vq.kmeans2`.
 
 The parameters `axis` and `keepdims` where added to `scipy.spatial.distance.jensenshannon`.
