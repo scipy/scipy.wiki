@@ -111,6 +111,9 @@ The Alexander-Govern test is implemented in the new function `scipy.stats.alexan
 
 The new function `scipy.stats.barnard_exact` performs Barnard exact test for 2x2 contingency tables.
 
+The new function `scipy.stats.differential_entropy` calculate the differential entropy using
+five `method`: `{'vasicek', 'van es', 'ebrahimi', 'correa', 'auto'}`.
+
 The new function `scipy.stats.page_trend_test` performs Page's test for ordered
 alternatives.
 
