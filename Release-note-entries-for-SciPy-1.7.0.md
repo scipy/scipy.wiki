@@ -97,6 +97,20 @@ New distributions have been added to `scipy.stats`:
 The `cosine` distribution has added ufuncs for `ppf`, `cdf`, `sf`, and `isf` methods including 
 numerical precision improvements at the edges of the support of the distribution.
 
+The function `scipy.stats.mannwhitenyu` has been rewritten. There are two changes
+to default behavior:
+- For years, use of the default `alternative=None` was deprecated; explicit `alternative`
+  specification was required. Use of the new default value of `alternative`, "two-sided",
+  is now permitted.
+- Previously, all p-values were based on an asymptotic approximation. Now, for small samples
+  without ties, the p-values returned are exact by default.
+
+The new `axis` parameter of `scipy.stats.mannwhitenyu` allows vectorized computation of the 
+test statistic and p-values along a given axis of the provided samples. 
+The new parameter `method` enables control over the method used for p-value calculation 
+("auto", "exact", or "asymptotic"). Note that the exact calculation is based on the null 
+distribution of the statistic derived *without* ties. 
+
 The new function `scipy.stats.binomtest` replaces `scipy.stats.binom_test`.  The new
 function returns an object that allows confidence intervals for the estimated
 proportion to be computed. Also, performance was improved from O(n) to O(log(n)) 
@@ -113,7 +127,7 @@ The Alexander-Govern test is implemented in the new function `scipy.stats.alexan
 
 The new function `scipy.stats.barnard_exact` performs Barnard exact test for 2x2 contingency tables.
 
-The new function `scipy.stats.differential_entropy` calculate the differential entropy using
+The new function `scipy.stats.differential_entropy` calculates the differential entropy using
 five `method`: `{'vasicek', 'van es', 'ebrahimi', 'correa', 'auto'}`.
 
 The new function `scipy.stats.page_trend_test` performs Page's test for ordered
