@@ -187,3 +187,9 @@ Backwards incompatible changes
 
 Other changes
 -------------
+There are two changes to the default behavior of `scipy.stats.mannwhitenyu`:
+- For years, use of the default `alternative=None` was deprecated; explicit `alternative`
+  specification was required. Use of the new default value of `alternative`, "two-sided",
+  is now permitted.
+- Previously, all p-values were based on an asymptotic approximation. Now, for small samples
+  without ties, the p-values returned are exact by default.
