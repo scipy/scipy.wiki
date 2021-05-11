@@ -72,7 +72,7 @@ Add `bounds` to `scipy.optimize.optimize._minimize_neldermead`.
 
 ### scipy.spatial improvements
 
-`distance.cdist` and `distance.pdist` performance has greatly improved for certain weighted metrics. Namely: `minkowski`, `euclidean`, `chebyshev` and `cityblock.
+`distance.cdist` and `distance.pdist` performance has greatly improved for certain weighted metrics. Namely: `minkowski`, `euclidean`, `chebyshev` and `cityblock`.
 
 The parameter `seed` was added to `scipy.spatial.vq.kmeans` and `scipy.spatial.vq.kmeans2`.
 
