@@ -38,6 +38,8 @@ New features
 
 ### scipy.cluster improvements
 
+add an optional argument `seed` for `kmeans` and `kmeans2` to set random generator and random state.
+
 ### scipy.constants improvements
 
 ### scipy.fft improvements
