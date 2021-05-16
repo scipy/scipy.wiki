@@ -70,6 +70,8 @@ Add `bounds` to `scipy.optimize.optimize._minimize_neldermead`.
 
 ### scipy.signal improvements
 
+`get_window` supports `general_cosine` and `general_hamming` window functions.
+
 ### scipy.sparse improvements
 
 ### scipy.spatial improvements
