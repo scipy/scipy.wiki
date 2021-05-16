@@ -38,8 +38,6 @@ New features
 
 ### scipy.cluster improvements
 
-Add an optional argument `seed` for `kmeans` and `kmeans2` to set random generator and random state.
-
 ### scipy.constants improvements
 
 ### scipy.fft improvements
@@ -60,7 +58,7 @@ Add an optional argument `seed` for `kmeans` and `kmeans2` to set random generat
 
 ### scipy.optimize improvements
 
-Add `bounds` to `scipy.optimize.optimize._minimize_neldermead`.
+The optional parameter `bounds` was added to to `scipy.optimize.optimize._minimize_neldermead` to support bounds constraint for the Nelder-Mead solver.
 
 `trustregion` methods `trust-krylov`, `dogleg` and `trust-ncg` can now estimate `hess` by finite difference using one of `["2-point", "3-point", "cs"]`.
 
