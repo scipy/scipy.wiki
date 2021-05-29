@@ -75,3 +75,4 @@ Backwards incompatible changes
 
 Other changes
 -------------
+Some Fortran 77 code was modernized to be compatible with NAG's nagfor Fortran compiler (see, e.g., https://github.com/scipy/scipy/pull/13229).
