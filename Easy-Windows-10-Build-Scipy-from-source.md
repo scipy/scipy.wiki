@@ -82,10 +82,13 @@ If you are using a 32-bit build, you don't need to do anything, or if you're par
 
     set NPY_USE_BLAS_ILP64=0
 
+Pythran is now enabled by default, but the correct clang directories need to be added to the PATH.  I haven't delved into this, so we will simply disable Pythran in this guide for now:
+
+    set SCIPY_USE_PYTHRAN=0 
+
 We should have already cloned the SciPy repo in the OpenBLAS step.  Now we want to install the Python dependencies required to build SciPy:
 
-    python -m pip install setuptools numpy==1.19.3 Cython pybind11 pytest pytest-xdist
-    # I find that numpy v1.19.4 (latest at time of writing) has some DLL issues
+    python -m pip install setuptools numpy Cython pybind11 pytest pytest-xdist
 
 Finally, let's build and test that everything worked:
 
