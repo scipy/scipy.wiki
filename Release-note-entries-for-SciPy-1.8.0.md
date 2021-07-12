@@ -54,11 +54,11 @@ New features
 
 ### scipy.optimize improvements
 
-`scipy.optimize.check_grad` introduces to new optional keyword only arguments,
+`scipy.optimize.check_grad` introduces two new optional keyword only arguments,
 `direction` and `seed`. `direction` can take values, `'all'` (default), in which
 case all the one hot direction vectors will be used for verifying the
 input analytical gradient function and `'random'`, in which case a random
-direction vector will be used for the same purpose. `seed`(default is `None`) 
+direction vector will be used for the same purpose. `seed` (default is `None`) 
 can be used for  reproducing the return value of `check_grad` function. It will be 
 used only when `direction='random'`.
 
