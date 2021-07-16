@@ -66,6 +66,12 @@ used only when `direction='random'`.
 
 ### scipy.sparse improvements
 
+`maximum_flow` introduces optional keyword only argument, `method` which accepts either,
+`'edmonds-karp'`(Edmonds Karp algorithm) or `'dinic'`(Dinic's algorithm).
+Moreover, `'dinic'` is used as default value for `method` which means that Dinic's 
+algorithm is used for computing maximum flow unless specified. See, the comparison
+between the supported algorithms in [this comment](https://github.com/scipy/scipy/pull/14358#issue-684212523).
+
 ### scipy.spatial improvements
 
 ### scipy.special improvements
