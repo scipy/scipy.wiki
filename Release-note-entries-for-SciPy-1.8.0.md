@@ -72,6 +72,9 @@ Moreover, `'dinic'` is used as default value for `method` which means that Dinic
 algorithm is used for computing maximum flow unless specified. See, the comparison
 between the supported algorithms in [this comment](https://github.com/scipy/scipy/pull/14358#issue-684212523).
 
+Parameters ``atol, btol`` now default to 1e-6 in `scipy.sparse.linalg.isolve.lsmr` to match with
+default values in `scipy.sparse.linalg.isolve.lsqr`.
+
 ### scipy.spatial improvements
 
 ### scipy.special improvements
