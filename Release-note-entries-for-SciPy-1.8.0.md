@@ -86,6 +86,13 @@ default values in `scipy.sparse.linalg.isolve.lsqr`.
 Deprecated features
 -------------------
 
+Namespaces that were private but happened to miss underscores have been deprecated. These include:
+
+- ``scipy.signal.spline``
+
+All functions in these namespaces are accessible from their respective public namespace
+(e.g. ``scipy.signal``). See https://github.com/scipy/scipy/issues/14360 for more details.
+
 
 Backwards incompatible changes
 ------------------------------
