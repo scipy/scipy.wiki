@@ -75,7 +75,7 @@ between the supported algorithms in [this comment](https://github.com/scipy/scip
 Parameters ``atol, btol`` now default to 1e-6 in `scipy.sparse.linalg.isolve.lsmr` to match with
 default values in `scipy.sparse.linalg.isolve.lsqr`.
 
-Add the Transpose-Free Quasi-Minimal Residual algorithm (TFQMR) in `scipy.sparse.linalg.isolve.tfqmr`.
+Add the Transpose-Free Quasi-Minimal Residual algorithm (TFQMR) for general nonsingular non-Hermitian linear systems in `scipy.sparse.linalg.isolve.tfqmr`.
 
 ### scipy.spatial improvements
 
