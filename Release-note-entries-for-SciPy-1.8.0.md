@@ -42,6 +42,11 @@ New features
 
 ### scipy.integrate improvements
 
+`scipy.integrate.quad_vec` introduces a new optional keyword-only argument,
+`args`. `args` takes in a tuple of extra arguments if any (default is `args=()`), which
+is then internally used to pass into the callable function (needing these extra arguments)
+which we wish to integrate. Fixes [#14412](https://github.com/scipy/scipy/issues/14412)
+
 ### scipy.interpolate improvements
 
 ### scipy.io improvements
