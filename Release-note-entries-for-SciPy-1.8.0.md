@@ -88,6 +88,10 @@ Add the Transpose-Free Quasi-Minimal Residual algorithm (TFQMR) for general nons
 
 ### scipy.stats improvements
 
+`scipy.stats.qmc.LatinHypercube` introduces a new optional keyword-only argument,
+`optimization`. `optimization` is either None or ``random-cd``. In the latter,
+random permutations are performed to improve the centered discrepancy. The output
+is still a LHS.
 
 
 Deprecated features
