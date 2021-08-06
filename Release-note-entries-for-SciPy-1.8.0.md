@@ -83,6 +83,7 @@ default values in `scipy.sparse.linalg.isolve.lsqr`.
 Add the Transpose-Free Quasi-Minimal Residual algorithm (TFQMR) for general nonsingular non-Hermitian linear systems in `scipy.sparse.linalg.isolve.tfqmr`.
 
 ### scipy.spatial improvements
+`scipy.spatial.transform.Rotation` now supports item assignment and has a new `concatenate` method.
 
 ### scipy.special improvements
 
