@@ -94,6 +94,9 @@ Add the Transpose-Free Quasi-Minimal Residual algorithm (TFQMR) for general nons
 random permutations are performed to improve the centered discrepancy. The output
 is still a LHS.
 
+`scipy.stats.qmc.Halton` is faster as the underlying Van der Corput sequence was
+ported to Cython.
+
 
 Deprecated features
 -------------------
