@@ -97,6 +97,8 @@ is still a LHS.
 `scipy.stats.qmc.Halton` is faster as the underlying Van der Corput sequence was
 ported to Cython.
 
+The `alternative` parameter was added to the `kendalltau` function to allow one-sided hypothesis testing.
+
 
 Deprecated features
 -------------------
