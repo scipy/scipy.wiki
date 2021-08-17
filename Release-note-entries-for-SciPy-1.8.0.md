@@ -106,6 +106,11 @@ Deprecated features
 Namespaces that were private but happened to miss underscores have been deprecated. These include:
 
 - ``scipy.signal.spline``
+- ``scipy.ndimage.filters``
+- ``scipy.ndimage.fourier``
+- ``scipy.ndimage.measurements``
+- ``scipy.ndimage.morphology``
+- ``scipy.ndimage.interpolation``
 
 All functions in these namespaces are accessible from their respective public namespace
 (e.g. ``scipy.signal``). See https://github.com/scipy/scipy/issues/14360 for more details.
