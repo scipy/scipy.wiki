@@ -99,6 +99,14 @@ ported to Cython.
 
 The `alternative` parameter was added to the `kendalltau` and `somersd` function to allow one-sided hypothesis testing.
 
+New universal random number generators to sample from univariate non-uniform continuous
+and discrete distributions have been added. Implementations of a C library UNU.RAN
+(http://statmath.wu.ac.at/software/unuran/) are used for speed and performance. The
+generators added are:
+
+- `TransformedDensityRejection`
+- `DiscreteAliasUrn`
+
 
 Deprecated features
 -------------------
