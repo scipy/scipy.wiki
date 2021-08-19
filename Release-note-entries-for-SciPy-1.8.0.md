@@ -89,10 +89,12 @@ Add the Transpose-Free Quasi-Minimal Residual algorithm (TFQMR) for general nons
 
 ### scipy.stats improvements
 
-`scipy.stats.qmc.LatinHypercube` introduces a new optional keyword-only argument,
-`optimization`. `optimization` is either None or ``random-cd``. In the latter,
-random permutations are performed to improve the centered discrepancy. The output
-is still a LHS.
+`scipy.stats.qmc.LatinHypercube` introduces two new optional keyword-only arguments,
+`optimization` and `strength`. `optimization` is either None or ``random-cd``. In the latter,
+random permutations are performed to improve the centered discrepancy.
+`strength` is either 1 or 2. 1 corresponds to the classical LHS while 2 has better sub-projection
+properties. This construction is referred to as an orthogonal array based LHS of strength 2.
+In both cases, the output is still a LHS.
 
 `scipy.stats.qmc.Halton` is faster as the underlying Van der Corput sequence was
 ported to Cython.
