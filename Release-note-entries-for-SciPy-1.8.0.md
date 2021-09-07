@@ -108,6 +108,7 @@ generators added are:
 
 - `TransformedDensityRejection`
 - `DiscreteAliasUrn`
+- `NumericalInversePolynomial`
 
 
 Deprecated features
