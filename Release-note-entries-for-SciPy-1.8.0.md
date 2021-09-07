@@ -82,6 +82,8 @@ default values in `scipy.sparse.linalg.isolve.lsqr`.
 
 Add the Transpose-Free Quasi-Minimal Residual algorithm (TFQMR) for general nonsingular non-Hermitian linear systems in `scipy.sparse.linalg.isolve.tfqmr`.
 
+The sparse SVD library PROPACK is now vendored with SciPy, and an interface is exposed via `scipy.sparse.svds` with `solver='PROPACK'`. For some problems, this may be faster and/or more accurate than the default, ARPACK. 
+
 ### scipy.spatial improvements
 `scipy.spatial.transform.Rotation` now supports item assignment and has a new `concatenate` method.
 
