@@ -132,6 +132,10 @@ All functions in these namespaces are accessible from their respective public na
 Backwards incompatible changes
 ------------------------------
 
+The result for empty bins for `scipy.stats.binned_statistic` with the builtin ``'std'``
+metric is now ``nan``, for consistency with ``np.std``.
+
+
 Other changes
 -------------
 Some Fortran 77 code was modernized to be compatible with NAG's nagfor Fortran compiler (see, e.g., https://github.com/scipy/scipy/pull/13229).
