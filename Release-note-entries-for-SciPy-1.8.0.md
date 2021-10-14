@@ -111,6 +111,7 @@ generators added are:
 - `TransformedDensityRejection`
 - `DiscreteAliasUrn`
 - `NumericalInversePolynomial`
+- `NaiveRatioUniforms`
 
 
 Deprecated features
