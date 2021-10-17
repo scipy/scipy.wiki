@@ -53,6 +53,12 @@ which we wish to integrate. Fixes [#14412](https://github.com/scipy/scipy/issues
 
 ### scipy.linalg improvements
 
+`scipy.linalg` gained three new public array structure investigation functions. 
+`scipy.linalg.get_array_bandwidth` returns information about the bandedness of an array
+and can be used to test for triangular structure discovery, while 
+`scipy.linalg.issymmetric` and `scipy.linalg.ishermitian` tests the array for exact and 
+approximate symmetric/Hermitian structure.
+
 ### scipy.misc improvements
 
 ### scipy.ndimage improvements
