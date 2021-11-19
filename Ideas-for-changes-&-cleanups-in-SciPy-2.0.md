@@ -4,3 +4,4 @@ _Note: there are currently no plans for a SciPy 2.0 release, this is just a wish
 - Possibly making changes to the return types for non-numpy-array input (i.e., not coercing with `np.asarray` by default)
 - Removing `scipy.misc`
 - Removing other used-but-questionable functionality, such as `signal.cwt` and other wavelet and spline functionality in `signal`
+- Decide on the fate of control-related parts of `signal`, in particular `ltisys`, either retire them or commit to an overhaul with possible breakage.
