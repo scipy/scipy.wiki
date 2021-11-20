@@ -139,9 +139,10 @@ All functions in these namespaces are accessible from their respective public na
 Backwards incompatible changes
 ------------------------------
 
-The result for empty bins for `scipy.stats.binned_statistic` with the builtin ``'std'``
+- The result for empty bins for `scipy.stats.binned_statistic` with the builtin ``'std'``
 metric is now ``nan``, for consistency with ``np.std``.
-
+- The function ``scipy.spatial.distance.wminkowski`` has been removed. To achieve the same results as before,
+please use the ``minkowski`` distance function with the (optional) ``w=`` keyword-argument for the given weight.
 
 Other changes
 -------------
