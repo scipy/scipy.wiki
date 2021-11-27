@@ -109,15 +109,16 @@ ported to Cython.
 
 The `alternative` parameter was added to the `kendalltau` and `somersd` function to allow one-sided hypothesis testing.
 
-New universal random number generators to sample from univariate non-uniform continuous
-and discrete distributions have been added. Implementations of a C library UNU.RAN
-(http://statmath.wu.ac.at/software/unuran/) are used for speed and performance. The
-generators added are:
+Random variate generators to sample from arbitrary univariate non-uniform continuous
+and discrete distributions have been added to the new `scipy.stats.sampling` submodule.
+Implementations of a C library UNU.RAN (http://statmath.wu.ac.at/software/unuran/) are
+used for speed and performance. The generators added are:
 
 - `TransformedDensityRejection`
 - `DiscreteAliasUrn`
 - `NumericalInversePolynomial`
 - `NaiveRatioUniforms`
+- `DiscreteGuideTable`
 
 
 Deprecated features
@@ -134,6 +135,12 @@ Namespaces that were private but happened to miss underscores have been deprecat
 
 All functions in these namespaces are accessible from their respective public namespace
 (e.g. ``scipy.signal``). See https://github.com/scipy/scipy/issues/14360 for more details.
+
+`NumericalInverseHermite` has been deprecated from `scipy.stats` and moved to the
+`scipy.stats.sampling` submodule. It now uses the C implementation of the UNU.RAN library so
+the result of methods like `ppf` may wary slightly. Parameter `tol` has been deprecated
+and renamed to `u_resolution`. The parameter `max_intervals` has also been deprecated and
+will be removed in a future release of SciPy.
 
 
 Backwards incompatible changes
