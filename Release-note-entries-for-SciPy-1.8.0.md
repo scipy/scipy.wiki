@@ -117,7 +117,6 @@ used for speed and performance. The generators added are:
 - `TransformedDensityRejection`
 - `DiscreteAliasUrn`
 - `NumericalInversePolynomial`
-- `NaiveRatioUniforms`
 - `DiscreteGuideTable`
 
 
