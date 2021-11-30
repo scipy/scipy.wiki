@@ -49,6 +49,9 @@ which we wish to integrate. Fixes [#14412](https://github.com/scipy/scipy/issues
 
 ### scipy.interpolate improvements
 
+`scipy.interpolate.BSpline` has a new method, `design_matrix`, which constructs a design matrix
+of b-splines in the sparse CSR format.
+
 ### scipy.io improvements
 
 ### scipy.linalg improvements
