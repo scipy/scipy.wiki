@@ -113,6 +113,8 @@ ported to Cython.
 
 The `alternative` parameter was added to the `kendalltau` and `somersd` function to allow one-sided hypothesis testing.
 
+Add `scipy.stats.gzscore` to calculate the geometrical z score.
+
 Random variate generators to sample from arbitrary univariate non-uniform continuous
 and discrete distributions have been added to the new `scipy.stats.sampling` submodule.
 Implementations of a C library UNU.RAN (http://statmath.wu.ac.at/software/unuran/) are
