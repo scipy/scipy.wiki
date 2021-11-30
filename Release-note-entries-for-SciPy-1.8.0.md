@@ -95,6 +95,7 @@ The sparse SVD library PROPACK is now vendored with SciPy, and an interface is e
 
 ### scipy.spatial improvements
 `scipy.spatial.transform.Rotation` now supports item assignment and has a new `concatenate` method.
+`scipy.spatial.distance.minkowski` now supports ``p>0``.
 
 ### scipy.special improvements
 
