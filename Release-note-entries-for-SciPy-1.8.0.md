@@ -95,7 +95,7 @@ The sparse SVD library PROPACK is now vendored with SciPy, and an interface is e
 
 ### scipy.spatial improvements
 `scipy.spatial.transform.Rotation` now supports item assignment and has a new `concatenate` method.
-`scipy.spatial.distance.minkowski` now supports ``p>0``.
+`scipy.spatial.distance.minkowski` now also supports ``0<p<1``.
 Add `scipy.spatial.distance.kulczynski1` in favour of `scipy.spatial.distance.kulsinski` which will be deprecated in the next release.
 
 ### scipy.special improvements
@@ -152,6 +152,9 @@ will be removed in a future release of SciPy.
 Backwards incompatible changes
 ------------------------------
 
+- SciPy has raised the minimum compiler versions to GCC 6.3 on linux and VS2019 on windows.
+In particular, this means that SciPy may now use C99 and C++14 features. For more details
+see [here](https://docs.scipy.org/doc/scipy/reference/dev/toolchain.html).
 - The result for empty bins for `scipy.stats.binned_statistic` with the builtin ``'std'``
 metric is now ``nan``, for consistency with ``np.std``.
 - The function ``scipy.spatial.distance.wminkowski`` has been removed. To achieve the same results as before,
