@@ -80,6 +80,10 @@ used only when `direction='random'`.
 
 ### scipy.sparse improvements
 
+An array API has been added to facilitate the ecosystem-wide transition away from the matrix API.
+We recommend that new work uses these array objects: `bsr_array`, `coo_array`, etc.  Please refer
+to the `scipy.sparse` docstring for more information.
+
 `maximum_flow` introduces optional keyword only argument, `method` which accepts either,
 `'edmonds-karp'`(Edmonds Karp algorithm) or `'dinic'`(Dinic's algorithm).
 Moreover, `'dinic'` is used as default value for `method` which means that Dinic's 
