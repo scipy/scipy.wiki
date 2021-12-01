@@ -100,6 +100,11 @@ Add `scipy.spatial.distance.kulczynski1` in favour of `scipy.spatial.distance.ku
 
 ### scipy.special improvements
 
+The new function `scipy.special.log_expit` computes the logarithm of the logistic sigmoid
+function.  The function is formulated to provide accurate results for large positive and
+negative inputs, so it avoids the problems that would occur in the naive implementation
+``log(expit(x))``.
+
 ### scipy.stats improvements
 
 `scipy.stats.qmc.LatinHypercube` introduces two new optional keyword-only arguments,
