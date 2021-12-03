@@ -109,6 +109,15 @@ function.  The function is formulated to provide accurate results for large posi
 negative inputs, so it avoids the problems that would occur in the naive implementation
 ``log(expit(x))``.
 
+A suite of five new functions for elliptic integrals: `scipy.special.ellipr{c,d,f,g,j}`.
+These are the [Carlson symmetric elliptic integrals](https://dlmf.nist.gov/19.16), which
+have computational advantages over the classical Legendre integrals. Previous versions
+included some elliptic integrals from the Cephes library
+(`scipy.special.ellip{k,km1,kinc,e,einc}`)
+but was missing the integral of third kind (Legendre's Pi), which can be evaluated using
+the new Carlson functions. The new Carlson elliptic integral functions can be evaluated in
+the complex plane, whereas the Cephes library's functions are only defined for real inputs.
+
 ### scipy.stats improvements
 
 `scipy.stats.qmc.LatinHypercube` introduces two new optional keyword-only arguments,
