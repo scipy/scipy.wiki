@@ -118,6 +118,14 @@ but was missing the integral of third kind (Legendre's Pi), which can be evaluat
 the new Carlson functions. The new Carlson elliptic integral functions can be evaluated in
 the complex plane, whereas the Cephes library's functions are only defined for real inputs.
 
+Several defects in `scipy.special.hyp2f1` have been corrected. Approximately correct values
+are now returned for `z` near `exp(+-i*pi/3)`, fixing [#8054](https://github.com/scipy/scipy/issues/8054).
+Evaluation for such `z` is now calculated through a series derived by [López and Temme (2013)](https://arxiv.org/abs/1306.2046) that converges in these regions. In addition, degenerate cases with one or more of `a`, `b`, and/or
+`c` a non-positive integer are now handled in a manner consistent with 
+[mpmath's hyp2f1 implementation](https://mpmath.org/doc/current/functions/hypergeometric.html), fixing
+[#7340](https://github.com/scipy/scipy/issues/7340).
+
+
 ### scipy.stats improvements
 
 `scipy.stats.qmc.LatinHypercube` introduces two new optional keyword-only arguments,
