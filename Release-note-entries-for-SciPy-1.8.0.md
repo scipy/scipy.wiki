@@ -152,6 +152,7 @@ used for speed and performance. The generators added are:
 - `DiscreteAliasUrn`
 - `NumericalInversePolynomial`
 - `DiscreteGuideTable`
+- `SimpleRatioUniforms`
 
 
 Deprecated features
