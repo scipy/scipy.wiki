@@ -123,7 +123,8 @@ are now returned for `z` near `exp(+-i*pi/3)`, fixing [#8054](https://github.com
 Evaluation for such `z` is now calculated through a series derived by [López and Temme (2013)](https://arxiv.org/abs/1306.2046) that converges in these regions. In addition, degenerate cases with one or more of `a`, `b`, and/or
 `c` a non-positive integer are now handled in a manner consistent with 
 [mpmath's hyp2f1 implementation](https://mpmath.org/doc/current/functions/hypergeometric.html), fixing
-[#7340](https://github.com/scipy/scipy/issues/7340).
+[#7340](https://github.com/scipy/scipy/issues/7340). These fixes were made as part of an effort to rewrite the
+Fortran 77 implementation of hyp2f1 in Cython piece by piece. This rewriting is now roughly 50% complete.
 
 
 ### scipy.stats improvements
