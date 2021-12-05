@@ -75,6 +75,8 @@ input analytical gradient function and `'random'`, in which case a random
 direction vector will be used for the same purpose. `seed` (default is `None`) 
 can be used for  reproducing the return value of `check_grad` function. It will be 
 used only when `direction='random'`.
+The `scipy.optimize.minimize` `TNC` method has been rewritten to use Cython bindings. This also
+fixes an issue with the callback altering the state of the optimization.
 
 ### scipy.signal improvements
 
