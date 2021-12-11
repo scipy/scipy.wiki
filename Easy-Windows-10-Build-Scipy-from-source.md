@@ -55,6 +55,10 @@ We need a Fortran compiler to build SciPy.  It is frustratingly difficult to get
 
 ## Install OpenBLAS
 
+This step will require `git` to be installed on your system.  If you do not already have `git` installed, you can do so through chocolately:
+
+    choco install -y git
+
 We need BLAS/LAPACK, again a surprisingly difficult thing to do on Windows.  By far the easiest way to get BLAS/LAPACK is by copying what the Windows continuous integration pipeline does and download a pre-built OpenBLAS static library.
 
 To get the scripts that are used to download the correct binaries, we'll need to first clone the SciPy repo into a directory of your choosing:
