@@ -55,6 +55,7 @@ New features
 ### scipy.optimize improvements
 
 ### scipy.signal improvements
+- The new window function `scipy.signal.windows.kaiser_bessel_derived` was added to compute the Kaiser-Bessel derived window.
 
 ### scipy.sparse improvements
 
