@@ -67,6 +67,8 @@ New features
 
 - Several SciPy.stats functions support new ``axis`` (integer or tuple of integers) and ``nan_policy`` ('raise', 'omit', or 'propagate') arguments. These functions also support masked arrays as inputs, even if they do not have a ``scipy.stats.mstats`` counterpart. Edge cases for multidimensional arrays, such as when axis-slices have no unmasked elements or entire inputs are of size zero, are handled consistently. Documentation for all these standard features is available here (to be linked).
 
+- Add `weight` parameter to `scipy.stats.hmean`.
+
 Deprecated features
 -------------------
 
