@@ -21,8 +21,7 @@ run your code with ``python -Wd`` and check for ``DeprecationWarning`` s).
 Our development attention will now shift to bug-fix releases on the
 1.9.x branch, and on adding new features on the master branch.
 
-This release requires Python >=3.X and NumPy >=1.X.X (NumPy >= 1.X.X
-for Python >= 3.X).
+This release requires Python 3.8+ and NumPy 1.18.5 or greater.
 
 For running on PyPy, PyPy3 >= X.X and NumPy >=1.X.X are required.
 
