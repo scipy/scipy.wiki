@@ -52,6 +52,7 @@ New features
 ### scipy.ndimage improvements
 
 ### scipy.optimize improvements
+- Add a `full_output` parameter to `scipy.optimize.curve_fit` to output additional solution information. 
 
 ### scipy.signal improvements
 - The new window function `scipy.signal.windows.kaiser_bessel_derived` was added to compute the Kaiser-Bessel derived window.
