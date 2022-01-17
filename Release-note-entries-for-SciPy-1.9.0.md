@@ -61,6 +61,7 @@ New features
 - Add a `copy` parameter to `scipy.sparce.csgraph.laplacian`. Using inplace computation with `copy=False` reduces the memory footprint.
 
 ### scipy.spatial improvements
+- Add a `order` parameter to `scipy.spatial.transform.Rotation.from_quat` and `scipy.spatial.transform.Rotation.as_quat` to specify quaternion format.
 
 ### scipy.special improvements
 
