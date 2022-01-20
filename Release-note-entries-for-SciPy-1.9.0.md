@@ -33,11 +33,11 @@ New features
 
 ### Lazy access to subpackages
 
-Before, all subpackages of SciPy (`cluster`, `fft`, `ndimage`, etc.) had to be explicitly imported.
+Before this release, all subpackages of SciPy (`cluster`, `fft`, `ndimage`, etc.) had to be explicitly imported.
 Now, these subpackages are lazily loaded as soon as they are accessed, so that the following is possible:
 `import scipy as sp; sp.fft.dct([1, 2, 3])`. Advantages include: making it easier to navigate SciPy in interactive terminals,
 reducing subpackage import conflicts (which before required `import networkx.linalg as nla; import scipy.linalg as sla`),
-and avoiding repeatedly having to update imports during teaching & experimentation.
+and avoiding repeatedly having to update imports during teaching & experimentation. Also see [the related community specification document](https://scientific-python.org/specs/spec-0001/).
 
 ### scipy.cluster improvements
 
