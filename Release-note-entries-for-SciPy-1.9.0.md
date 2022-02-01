@@ -61,7 +61,8 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 
 ### scipy.optimize improvements
 - Add a `full_output` parameter to `scipy.optimize.curve_fit` to output additional solution information.
-- `scipy.optimize.differential_evolution` has a `integrality` keyword, enabling integer constraints on parameters.
+- Add a `integrality` parameter to `scipy.optimize.differential_evolution`, enabling integer constraints on parameters.
+  Also add `vectorized` parameter to call a vectorized objective function only once per iteration.
 
 ### scipy.signal improvements
 - The new window function `scipy.signal.windows.kaiser_bessel_derived` was added to compute the Kaiser-Bessel derived window.
