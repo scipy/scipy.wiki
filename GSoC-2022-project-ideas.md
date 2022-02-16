@@ -30,8 +30,8 @@ If you have a question *after checking all guideline pages above*, you can email
 #### Restructuring the F2PY frontend
 - The plan is to migrate the front-end to `argparse`
 - Subsequently, as part of the `np.distutils` deprecation, the goal is to replace the build system with generators for `meson` and `cmake`
-- Within scope is also improvements to the `meson` support and enabling extended compilers
-   - In particular, LLVM based Intel, LFortran and Flang
+
+Within scope will also be improvements to the `meson` support and enabling extended compilers. In particular, LLVM based Intel, LFortran and Flang should be usable with the new CLI interface.
 
 
 - Required knowledge: Understanding of build systems (`meson`, `cmake`), `argparse` CLI design, testing
@@ -41,18 +41,21 @@ If you have a question *after checking all guideline pages above*, you can email
 #### Harmonizing SciPy Fortran sources
 - Currently the Fortran sources are split between `pyf` (signature) files and annotated `f` sources
    - The plan is to migrate all files to `pyf`
-- Subsequently, we intend to work on improvements to the `f2py` `pyf` file format
+
+Subsequently, we intend to work on improvements to the `f2py` `pyf` file format
 
 
 - Required knowledge: SciPy build details, basic `f2py` usage
 - Difficulty level: Low-Medium
+- Potential mentors: Rohit Goswami
 
 
 #### Unifying F2PY C structures with NumPy-C
 - Currently certain types are replicated in NumPy and F2PY, e.g. `complex`, the goal is to reduce the maintainability burden of `f2py` by using more of the NumPy-C API
 - Extensions include cleaning up the `fortranobject` code
    + In particular, moving to the limited API for ABI compatibility across versions
-- Tests are also required for this portion of the codebase
+
+Tests are also required for this portion of the codebase
 
 - Required knowledge: Python-C API, NumPy-C API, some interest in understanding how Fortran maps to C structures
 - Difficulty level: Medium-Hard
@@ -63,11 +66,11 @@ If you have a question *after checking all guideline pages above*, you can email
 - Improving code-generation, by using f-strings instead of the global dictionary structure
 - Adding support for coarrays and teams via MPI [extension]
  
+This more open ended, there are a lot of features to support and there will be overlap with compiler projects.
 
 - Required knowledge: Understanding of new Fortran features, and extensive familiarity with the NumPy-C API
 - Difficulty level: Hard
 - Potential mentors: Rohit Goswami
-
 
 ### Object-oriented design of digital filtering in scipy.signal
 
