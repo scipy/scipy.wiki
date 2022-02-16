@@ -28,6 +28,8 @@ For running on PyPy, PyPy3 >= X.X and NumPy >=1.X.X are required.
 Highlights of this release
 --------------------------
 
+- Added `scipy.optimize.milp`, new function for mixed-integer linear programming
+
 New features
 ------------
 
