@@ -38,20 +38,15 @@ Within scope will also be improvements to the `meson` support and enabling exten
 - Difficulty level: Low-Medium
 - Potential mentors: Rohit Goswami
 
-#### Harmonizing SciPy Fortran sources
-- Currently some Fortran sources are still split between `pyf` (signature) files and annotated `f` sources
-   - The plan is to migrate all files to `pyf`
+#### Unifying F2PY C structures with NumPy-C
+
+
+- Since the `meson` conversion, only `pyf` files are used.
 - The code-generation should be cleaner to reduce the warnings under `gcc` and `clang`
 
-Subsequently, we intend to work on improvements to the `f2py` `pyf` file format. This project overlaps with the next. Ideally, the goal is to reduce or eliminate `usercode` blocks within the signature files.
+Subsequently, we intend to work on improvements to the `f2py` `pyf` file format. Ideally, the goal is to reduce or eliminate `usercode` blocks within the signature files.
 
 
-- Required knowledge: SciPy build details, basic `f2py` usage
-- Difficulty level: Low-Medium
-- Potential mentors: Rohit Goswami
-
-
-#### Unifying F2PY C structures with NumPy-C
 - Currently certain types are replicated in NumPy and F2PY, e.g. `complex`, the goal is to reduce the maintainability burden of `f2py` by using more of the NumPy-C API
 - From SciPy's perspective, consider `fitpack.pyf` which defines (in `C`) local `typedef`s
 - Extensions include cleaning up the `fortranobject` code
