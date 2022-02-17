@@ -49,6 +49,7 @@ Subsequently, we intend to work on improvements to the `f2py` `pyf` file format.
 
 - Currently certain types are replicated in NumPy and F2PY, e.g. `complex`, the goal is to reduce the maintainability burden of `f2py` by using more of the NumPy-C API
 - From SciPy's perspective, consider `fitpack.pyf` which defines (in `C`) local `typedef`s
+  + Some of these make more sense in the context of the relatively newer `.f2py_f2cmap` dictionary
 - Extensions include cleaning up the `fortranobject` code
    + In particular, moving to the limited API for ABI compatibility across versions
 
