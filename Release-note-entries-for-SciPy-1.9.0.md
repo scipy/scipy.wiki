@@ -29,6 +29,7 @@ Highlights of this release
 --------------------------
 
 - Added `scipy.optimize.milp`, new function for mixed-integer linear programming.
+- Added `scipy.stats.fit` for fitting discrete and continuous distributions to data.
 
 New features
 ------------
@@ -65,6 +66,7 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 - Add a `full_output` parameter to `scipy.optimize.curve_fit` to output additional solution information.
 - Add a `integrality` parameter to `scipy.optimize.differential_evolution`, enabling integer constraints on parameters.
 - Add a `vectorized` parameter to call a vectorized objective function only once per iteration. This can improve minimization speed by reducing interpreter overhead from the multiple objective function calls.
+- Added `scipy.optimize.milp`, new function for mixed-integer linear programming.
 
 ### scipy.signal improvements
 - The new window function `scipy.signal.windows.kaiser_bessel_derived` was added to compute the Kaiser-Bessel derived window.
@@ -85,7 +87,7 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 
 - Several improvements have been made to `scipy.stats.levy_stable`. Substantial improvement has been made for numerical evaluation of the pdf and cdf, resolving [#12658](https://github.com/scipy/scipy/issues/12658) and [#14944](https://github.com/scipy/scipy/issues/14994). The improvement is particularly dramatic for stability parameter ``alpha`` close to or equal to 1 and for ``alpha`` below but approaching its maximum value of 2. The alternative fast Fourier transform based method for pdf calculation has also been updated to use the approach of Wang and Zhang from their 2008 conference paper *Simpson’s rule based FFT method to compute densities of stable distribution*, making this method more competitive with the default method. In addition, users now have the option to change the parametrization of the Levy Stable distribution to Nolan's "S0" parametrization which is used internally by SciPy's pdf and cdf implementations. The "S0"  parametrization is described in Nolan's paper [*Numerical calculation of stable densities and distribution functions*](https://doi.org/10.1080/15326349708807450) upon which SciPy's implementation is based. "S0" has the advantage that ``delta`` and ``gamma`` are proper location and scale parameters. With ``delta`` and ``gamma`` fixed, the location and scale of the resulting distribution remain unchanged as ``alpha`` and ``beta`` change. This is not the case for the default "S1" parametrization. Finally, more options have been exposed to allow users to trade off between runtime and accuracy for both the default and FFT methods of pdf and cdf calculation. More information can be found in the documentation here (to be linked).
 
-- Added `scipy.optimize.milp`, new function for mixed-integer linear programming.
+- Added `scipy.stats.fit` for fitting discrete and continuous distributions to data.
 
 Deprecated features
 -------------------
