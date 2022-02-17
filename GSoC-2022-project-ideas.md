@@ -66,7 +66,7 @@ Tests are also required for this portion of the code-base.
  
 This more open ended, there are a lot of features to support and there will be overlap with compiler projects.
 
-- Required knowledge: Understanding of new Fortran features, and extensive familiarity with the NumPy-C API
+- Required knowledge: Understanding of new Fortran features, and extensive familiarity with the NumPy-C API, interest in parallel computing
 - Difficulty level: Hard
 - Potential mentors: Rohit Goswami
 
