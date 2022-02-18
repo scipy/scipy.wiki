@@ -82,6 +82,8 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 
 ### scipy.stats improvements
 
+- `scipy.stats.monte_carlo_test` performs one-sample Monte Carlo hypothesis tests to assess whether a sample was drawn from a given distribution. Besides reproducing the results of hypothesis tests like `scipy.stats.ks_1samp`, `scipy.stats.normaltest`, and `scipy.stats.cramervonmises` without small sample size limitations, it makes it possible to perform similar tests using arbitrary statistics and distributions.
+
 - Several SciPy.stats functions support new ``axis`` (integer or tuple of integers) and ``nan_policy`` ('raise', 'omit', or 'propagate') arguments. These functions also support masked arrays as inputs, even if they do not have a ``scipy.stats.mstats`` counterpart. Edge cases for multidimensional arrays, such as when axis-slices have no unmasked elements or entire inputs are of size zero, are handled consistently. Documentation for all these standard features is available here (to be linked).
 
 - Add a `weight` parameter to `scipy.stats.hmean`.
