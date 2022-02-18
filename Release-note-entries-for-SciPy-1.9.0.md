@@ -91,6 +91,8 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 
 Deprecated features
 -------------------
+- Due to collision with the shape parameter ``n`` of several distributions, use of the distribution ``moment`` method with keyword argument ``n`` is deprecated. Keyword ``n`` is replaced with keyword ``order``. 
+- Similarly, use of the distribution ``interval`` method with keyword argument ``alpha`` is deprecated. Keyword ``alpha`` is replaced with keyword ``confidence``.
 
 
 
