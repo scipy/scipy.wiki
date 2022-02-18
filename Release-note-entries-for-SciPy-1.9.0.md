@@ -66,6 +66,7 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 - Add a `full_output` parameter to `scipy.optimize.curve_fit` to output additional solution information.
 - Add a `integrality` parameter to `scipy.optimize.differential_evolution`, enabling integer constraints on parameters.
 - Add a `vectorized` parameter to call a vectorized objective function only once per iteration. This can improve minimization speed by reducing interpreter overhead from the multiple objective function calls.
+- The default method of ``scipy.optimize.linprog`` is now ``'highs'``.
 - Added `scipy.optimize.milp`, new function for mixed-integer linear programming.
 
 ### scipy.signal improvements
@@ -93,13 +94,14 @@ Deprecated features
 -------------------
 - Due to collision with the shape parameter ``n`` of several distributions, use of the distribution ``moment`` method with keyword argument ``n`` is deprecated. Keyword ``n`` is replaced with keyword ``order``. 
 - Similarly, use of the distribution ``interval`` method with keyword argument ``alpha`` is deprecated. Keyword ``alpha`` is replaced with keyword ``confidence``.
-
+- The ``'simplex'``, ``'revised simplex'``, and ``'interior-point'`` methods of `scipy.optimize.linprog` are deprecated. Methods ``highs``, ``highs-ds``, or ``highs-ipm`` should be used in new code.
 
 
 Backwards incompatible changes
 ------------------------------
 
 - Several SciPy.stats functions now convert ``np.matrix`` to ``np.ndarray``s before the calculation is performed. In this case, the output will be a scalar or ``np.ndarray`` of appropriate shape rather than a 2D ``np.matrix``. Similarly, while masked elements of masked arrays are still ignored, the output will be a scalar or ``np.ndarray`` rather than a masked array with ``mask=False``.
+- The default method of ``scipy.optimize.linprog`` is now ``'highs'``, not ``'interior-point'`` (which is now deprecated), so callback functions and some options are no longer supported with the default method.
 
 Other changes
 -------------
