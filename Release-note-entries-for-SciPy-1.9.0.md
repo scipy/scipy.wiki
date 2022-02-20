@@ -92,6 +92,8 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 
 - Added `scipy.stats.fit` for fitting discrete and continuous distributions to data.
 
+- The methods ``"pearson"`` and ``"tippets"`` from `scipy.stats.combine_pvalues` have been fixed to return the correct p-values, resolving [#15373](https://github.com/scipy/scipy/issues/15373). The sign of the test statistic returned for the method ``"pearson"`` has been flipped so that higher values of the statistic now correspond to lower p-values, making the statistic more consistent with those of other methods and with the literature.
+
 Deprecated features
 -------------------
 - Due to collision with the shape parameter ``n`` of several distributions, use of the distribution ``moment`` method with keyword argument ``n`` is deprecated. Keyword ``n`` is replaced with keyword ``order``. 
