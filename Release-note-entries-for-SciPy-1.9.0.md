@@ -92,7 +92,7 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 
 - Added `scipy.stats.fit` for fitting discrete and continuous distributions to data.
 
-- The methods ``"pearson"`` and ``"tippet"`` from `scipy.stats.combine_pvalues` have been fixed to return the correct p-values, resolving [#15373](https://github.com/scipy/scipy/issues/15373). The sign of the test statistic returned for the method ``"pearson"`` has been flipped so that higher values of the statistic now correspond to lower p-values, making the statistic more consistent with those of the other methods and with the literature. In addition, the documentation for `scipy.stats.combine_pvalues` has been expanded and improved.
+- The methods ``"pearson"`` and ``"tippet"`` from `scipy.stats.combine_pvalues` have been fixed to return the correct p-values, resolving [#15373](https://github.com/scipy/scipy/issues/15373). The sign of the test statistic returned for the method ``"pearson"`` has been flipped so that higher values of the statistic now correspond to lower p-values, making the statistic more consistent with those of the other methods and with the majority of the literature. In addition, the documentation for `scipy.stats.combine_pvalues` has been expanded and improved.
 
 Deprecated features
 -------------------
