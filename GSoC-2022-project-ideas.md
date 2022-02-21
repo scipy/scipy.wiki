@@ -35,6 +35,7 @@ Within scope will also be improvements to the `meson` support and enabling exten
 
 
 - Required knowledge: Understanding of build systems (`meson`, `cmake`), `argparse` CLI design, testing
+- Project length: 175 hours
 - Difficulty level: Low-Medium
 - Potential mentors: Rohit Goswami
 
@@ -56,6 +57,7 @@ Subsequently, we intend to work on improvements to the `f2py` `pyf` file format.
 Tests are also required for this portion of the code-base.
 
 - Required knowledge: Python-C API, NumPy-C API, some interest in understanding how Fortran maps to C structures
+- Project length: 350 hours
 - Difficulty level: Medium-Hard
 - Potential mentors: Rohit Goswami
 
@@ -67,6 +69,7 @@ Tests are also required for this portion of the code-base.
 This more open ended, there are a lot of features to support and there will be overlap with compiler projects.
 
 - Required knowledge: Understanding of new Fortran features, and extensive familiarity with the NumPy-C API, interest in parallel computing
+- Project length: 350 hours
 - Difficulty level: Hard
 - Potential mentors: Rohit Goswami
 
@@ -113,6 +116,7 @@ New filter design functionality could be implemented as class (factory) methods 
 Project summary:
 
 - Required knowledge: Python, API design, experience and interest in Digital Signal Processing
+- Project length: 175 hours
 - Difficulty level: medium-hard
 - Potential mentors: Nikolay Mayorov
 
