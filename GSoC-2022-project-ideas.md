@@ -120,7 +120,25 @@ Project summary:
 - Difficulty level: medium-hard
 - Potential mentors: Nikolay Mayorov
 
+### PyData/Sparse C++ Rewrite
+[PyData/Sparse](https://github.com/pydata/sparse/) is a sparse array library that provides N-dimensional sparse arrays in the `COO`, `DOK` and a generalized version of the `CSR` format for N dimensions. We plan to re-write the library with a solid theoretical foundation for optimized run-time performance. There is an attempt underway at [this repository](https://github.com/hameerabbasi/xsparse/).
 
+The ideas implemented are mainly taken from the [TACO papers by Fred Kjølstäd](https://arxiv.org/search/?query=Kjolstad%2C+F&searchtype=author&abstracts=show&order=-announced_date_first&size=50), but these will often be extended and modified as needed.
+
+The general plan of attack will be as follows:
+
+* Read/understand the TACO papers, particularly [this one](https://arxiv.org/abs/1804.10112).
+* Discuss with your mentor how you would convert the code generation approaches into compile-time templated C++.
+* Learn to explore and extend these approaches to cover other methods not explained in these papers, such as reshaping, transposing and partial evaluation.
+* Implement these approaches as you learn.
+* (Stretch goal) Write a cppyy wrapper and expose the NumPy API with this wrapper.
+
+Project summary:
+
+- Required knowledge: C++ templates, API design, interest in researching sparse arrays
+- Project length: 350 hours
+- Difficulty level: hard
+- Potential mentors: Hameer Abbasi
 
 ### Your own idea
 
