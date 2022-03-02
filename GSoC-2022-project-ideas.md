@@ -138,7 +138,7 @@ Project summary:
 - Required knowledge: C++ templates, API design, interest in researching sparse arrays
 - Project length: 350 hours
 - Difficulty level: hard
-- Potential mentors: Hameer Abbasi
+- Potential mentors: Hameer Abbasi, [Gagandeep Singh](https://github.com/czgdp1807) (co-mentor)
 
 ### Your own idea
 
