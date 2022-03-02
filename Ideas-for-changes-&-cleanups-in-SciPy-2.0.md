@@ -1,7 +1,13 @@
 _Note: there are currently no plans for a SciPy 2.0 release, this is just a wish list for things that seem not justified to do in a 1.x release. Please feel free to add items._
 
+Larger items:
+
 - Removing all the compatibility shims for private APIs (see https://github.com/scipy/scipy/issues/14360)
 - Possibly making changes to the return types for non-numpy-array input (i.e., not coercing with `np.asarray` by default)
 - Removing `scipy.misc`
 - Removing other used-but-questionable functionality, such as `signal.cwt` and other wavelet and spline functionality in `signal`
 - Decide on the fate of control-related parts of `signal`, in particular `ltisys`, either retire them or commit to an overhaul with possible breakage.
+
+
+Individual APIs that are clumsy, bad practice, or would need backwards incompatible changes for some reason and we'd prefer not to have in a minor release:
+- The `output` dtype for `ndimage` functions is a union of `ndarray`, a `np.dtype` instance, or a string specifier for a dtype (e.g., `'f'`). Such unions are poor practice, and a problem for using type annotations, dispatching, etc. Consider standardizing to a single type of input for the `output` keyword here.
