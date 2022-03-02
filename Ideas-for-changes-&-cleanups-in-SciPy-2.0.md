@@ -8,6 +8,9 @@ Larger items:
 - Removing other used-but-questionable functionality, such as `signal.cwt` and other wavelet and spline functionality in `signal`
 - Decide on the fate of control-related parts of `signal`, in particular `ltisys`, either retire them or commit to an overhaul with possible breakage.
 - Consider removing `spmatrix` now that we have `sparray`?
+- API redesign of the statistical distribution.
+- Orthography choice for parameters named lambda.
+- Orthography choice for seeding. `rng, seed, random_state`, etc.
 
 
 Individual APIs that are clumsy, bad practice, or would need backwards incompatible changes for some reason and we'd prefer not to have in a minor release:
