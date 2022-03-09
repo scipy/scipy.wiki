@@ -142,8 +142,8 @@ Project summary:
 
 ### Your own idea
 
-The above projects are just suggestions --- it is also very good to suggest a project idea of your own if you have something in mind that you want to do. Ask people on the [mailing list](http://scipy.org/scipylib/mailing-lists.html) for suggestions in this case.
+The above projects are just suggestions --- it is also very good to suggest a project idea of your own if you have something in mind that you want to do. Ask people on the [mailing list](https://mail.python.org/mailman3/lists/scipy-dev.python.org/) for suggestions in this case.
 
 ### And more...
 
-A set of additional new feature ideas can be found on the [SciPy detailed Roadmap](http://scipy.github.io/devdocs/roadmap-detailed.html).
+A set of additional new feature ideas can be found on the [SciPy detailed Roadmap](https://scipy.github.io/devdocs/dev/roadmap-detailed.html).
