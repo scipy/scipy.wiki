@@ -2,7 +2,7 @@ _Note: there are currently no plans for a SciPy 2.0 release, this is just a wish
 
 Larger items:
 
-- Removing all the compatibility shims for private APIs (see https://github.com/scipy/scipy/issues/14360)
+- Removing all the compatibility shims for private APIs (see [#14360](https://github.com/scipy/scipy/issues/14360) and others, e.g. [#14919](https://github.com/scipy/scipy/pull/14919))
 - Possibly making changes to the return types for non-numpy-array input (i.e., not coercing with `np.asarray` by default)
 - Removing `scipy.misc`
 - Removing other used-but-questionable functionality, such as `signal.cwt` and other wavelet and spline functionality in `signal`
