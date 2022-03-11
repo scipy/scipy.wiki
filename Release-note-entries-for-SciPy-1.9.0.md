@@ -96,6 +96,8 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 
 - Unlike other reduction functions, ``stats.mode`` didn't consume the axis being operated on and failed for negative axis inputs. Both the bugs have been fixed. Note that ``stats.mode`` will now consume the input axis and return an ndarray with the ``axis`` dimension removed.
 
+- Replaced implementation of `scipy.stats.ncf` with the implementation from Boost.
+
 Deprecated features
 -------------------
 - Due to collision with the shape parameter ``n`` of several distributions, use of the distribution ``moment`` method with keyword argument ``n`` is deprecated. Keyword ``n`` is replaced with keyword ``order``. 
