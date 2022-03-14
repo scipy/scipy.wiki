@@ -98,6 +98,8 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 
 - Replaced implementation of `scipy.stats.ncf` with the implementation from Boost.
 
+- Add a `bits` parameter to `scipy.stats.qmc.Sobol`. It allows to use from 0 to 64 bits to compute the sequence. Default is None which corresponds to 30 for backward compatibility. Using a higher value allow to sample more points. Note: it does not corresponds to the output type.
+
 Deprecated features
 -------------------
 - Due to collision with the shape parameter ``n`` of several distributions, use of the distribution ``moment`` method with keyword argument ``n`` is deprecated. Keyword ``n`` is replaced with keyword ``order``. 
