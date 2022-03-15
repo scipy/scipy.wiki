@@ -107,6 +107,11 @@ Deprecated features
 - The ``'simplex'``, ``'revised simplex'``, and ``'interior-point'`` methods of `scipy.optimize.linprog` are deprecated. Methods ``highs``, ``highs-ds``, or ``highs-ipm`` should be used in new code.
 - Support for non-numeric arrays has been deprecated from ``stats.mode``. ``pandas.DataFrame.mode`` can be used instead.
 
+Expired deprecations
+--------------------
+The following previously deprecated features have been removed:
+- Removed ``stats.itemfreq``
+- Removed ``stats.median_absolute_deviation``
 
 Backwards incompatible changes
 ------------------------------
