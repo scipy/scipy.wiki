@@ -57,6 +57,7 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 ### scipy.io improvements
 
 ### scipy.linalg improvements
+- `scipy.linalg.expm` now accepts nD arrays. It's speed is also improved. 
 
 ### scipy.misc improvements
 
@@ -120,6 +121,7 @@ Backwards incompatible changes
 - Several SciPy.stats functions now convert ``np.matrix`` to ``np.ndarray``s before the calculation is performed. In this case, the output will be a scalar or ``np.ndarray`` of appropriate shape rather than a 2D ``np.matrix``. Similarly, while masked elements of masked arrays are still ignored, the output will be a scalar or ``np.ndarray`` rather than a masked array with ``mask=False``.
 - The default method of ``scipy.optimize.linprog`` is now ``'highs'``, not ``'interior-point'`` (which is now deprecated), so callback functions and some options are no longer supported with the default method.
 - For `scipy.stats.combine_pvalues`, the sign of the test statistic returned for the method ``"pearson"`` has been flipped so that higher values of the statistic now correspond to lower p-values, making the statistic more consistent with those of the other methods and with the majority of the literature.
+- `scipy.linalg.expm` due to historical reasons was using the sparse implementation and thus was accepting sparse arrays. Now it only works with nDarrays. For sparse usage, `scipy.sparse.linalg.expm` needs to be used explicitly.
 
 Other changes
 -------------
