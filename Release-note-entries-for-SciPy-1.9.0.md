@@ -112,6 +112,7 @@ Expired deprecations
 The following previously deprecated features have been removed:
 - Removed ``stats.itemfreq``
 - Removed ``stats.median_absolute_deviation``
+- Removed ``n_jobs`` keyword argument from kdtree
 
 Backwards incompatible changes
 ------------------------------
