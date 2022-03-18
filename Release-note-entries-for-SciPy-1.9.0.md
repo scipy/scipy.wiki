@@ -107,6 +107,7 @@ Deprecated features
 - Similarly, use of the distribution ``interval`` method with keyword argument ``alpha`` is deprecated. Keyword ``alpha`` is replaced with keyword ``confidence``.
 - The ``'simplex'``, ``'revised simplex'``, and ``'interior-point'`` methods of `scipy.optimize.linprog` are deprecated. Methods ``highs``, ``highs-ds``, or ``highs-ipm`` should be used in new code.
 - Support for non-numeric arrays has been deprecated from ``stats.mode``. ``pandas.DataFrame.mode`` can be used instead.
+- The ``extradoc`` keyword of ``rv_continuous``, ``rv_discrete`` and ``rv_sample`` now raises a DeprecationWarning, after having been deprecated in documentation only for a long time already.
 
 Expired deprecations
 --------------------
