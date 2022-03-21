@@ -111,10 +111,12 @@ Deprecated features
 
 Expired deprecations
 --------------------
-The following previously deprecated features have been removed:
+There is an ongoing effort to follow through on long-standing deprecations. The following previously deprecated features are affected:
+- Object arrays in sparse matrices now raise an error
 - Removed ``stats.itemfreq``
 - Removed ``stats.median_absolute_deviation``
 - Removed ``n_jobs`` keyword argument and use of ``k=None`` from kdtree.query
+- Removed ``right`` keyword from ``interpolate.PPoly.extend``
 
 Backwards incompatible changes
 ------------------------------
