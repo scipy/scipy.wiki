@@ -75,6 +75,12 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 
 ### scipy.sparse improvements
 - Add a `copy` parameter to `scipy.sparce.csgraph.laplacian`. Using inplace computation with `copy=False` reduces the memory footprint.
+- Add a `dtype` parameter to `scipy.sparce.csgraph.laplacian` for type casting.
+- Add a `symmetrized` parameter to `scipy.sparce.csgraph.laplacian` to produce symmetric Laplacian for directed graphs.
+- Add a `form` parameter to `scipy.sparce.csgraph.laplacian` taking one of the three values: 'array', or 'function', or 'lo' determining the format of the output Laplacian:
+  * 'array' is a numpy array (backward compatible default);
+  * 'function' is a pointer to a lambda-function evaluating the Laplacian-vector or Laplacian-matrix product;
+  * 'lo' results in the format of the `LinearOperator`.
 
 ### scipy.spatial improvements
 - Add a `order` parameter to `scipy.spatial.transform.Rotation.from_quat` and `scipy.spatial.transform.Rotation.as_quat` to specify quaternion format.
