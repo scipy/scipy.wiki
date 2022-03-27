@@ -128,6 +128,7 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 - Removed BSR methods ``matvec`` and ``matmat``
 - Removed ``mlab`` truncation mode from ``cluster.dendrogram``
 - Removed ``cluster.vq.py_vq2``
+- Removed keyword arguments ``ftol`` and ``xtol`` from ``optimize.minimize(method='Nelder-Mead')``
 
 Backwards incompatible changes
 ------------------------------
