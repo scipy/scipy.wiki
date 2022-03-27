@@ -126,6 +126,7 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 - Removed ``debug`` keyword from ``scipy.linalg.solve_*``
 - Removed class ``_ppform`` ``scipy.interpolate``
 - Removed BSR methods ``matvec`` and ``matmat``
+- Removed ``mlab`` truncation mode from ``cluster.dendrogram``
 
 Backwards incompatible changes
 ------------------------------
