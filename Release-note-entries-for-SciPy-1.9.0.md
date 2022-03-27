@@ -124,6 +124,8 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 - Removed ``n_jobs`` keyword argument and use of ``k=None`` from kdtree.query
 - Removed ``right`` keyword from ``interpolate.PPoly.extend``
 - Removed ``debug`` keyword from ``scipy.linalg.solve_*``
+- Removed class ``_ppform`` ``scipy.interpolate``
+- Removed BSR methods ``matvec`` and ``matmat``
 
 Backwards incompatible changes
 ------------------------------
