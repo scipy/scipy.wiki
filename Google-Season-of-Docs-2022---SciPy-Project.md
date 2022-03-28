@@ -89,3 +89,6 @@ Current documentation:
 - Historical archive of released documentation: https://docs.scipy.org/doc/
 - SciPy website: http://www.scipy.org/
 - GitHub repository (all sources for code and docs): https://github.com/scipy/scipy
+
+
+Please visit https://scipy.org/contribute for contact information. You can also write directly to numpy-scipy-gsod@googlegroups.com with specific questions.
