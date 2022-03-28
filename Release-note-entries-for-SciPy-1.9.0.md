@@ -129,6 +129,7 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 - Removed ``mlab`` truncation mode from ``cluster.dendrogram``
 - Removed ``cluster.vq.py_vq2``
 - Removed keyword arguments ``ftol`` and ``xtol`` from ``optimize.minimize(method='Nelder-Mead')``
+- Removed ``signal.windows.hanning``
 
 Backwards incompatible changes
 ------------------------------
