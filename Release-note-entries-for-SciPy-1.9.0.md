@@ -119,6 +119,7 @@ Expired deprecations
 --------------------
 There is an ongoing effort to follow through on long-standing deprecations. The following previously deprecated features are affected:
 - Object arrays in sparse matrices now raise an error
+- Passing ``radius=None`` to ``spatial.SphericalVoronoi`` now raises an error (not adding ``radius`` defaults to 1, as before)
 - Removed ``stats.itemfreq``
 - Removed ``stats.median_absolute_deviation``
 - Removed ``n_jobs`` keyword argument and use of ``k=None`` from kdtree.query
