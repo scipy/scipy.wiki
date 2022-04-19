@@ -148,3 +148,4 @@ Backwards incompatible changes
 Other changes
 -------------
 
+- The SciPy contributor guide has been reorganized and updated (see [#15947](https://github.com/scipy/scipy/pull/15947) for details). 
