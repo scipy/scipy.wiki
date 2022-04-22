@@ -57,7 +57,8 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 ### scipy.io improvements
 
 ### scipy.linalg improvements
-- `scipy.linalg.expm` now accepts nD arrays. It's speed is also improved. 
+- `scipy.linalg.expm` now accepts nD arrays. It's speed is also improved.
+- Lapack version bumped to 3.7.1
 
 ### scipy.misc improvements
 
@@ -135,6 +136,7 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 - Removed ``cluster.vq.py_vq2``
 - Removed keyword arguments ``ftol`` and ``xtol`` from ``optimize.minimize(method='Nelder-Mead')``
 - Removed ``signal.windows.hanning``
+- Removed LAPACK *gegv functions from ``linalg``
 
 Backwards incompatible changes
 ------------------------------
