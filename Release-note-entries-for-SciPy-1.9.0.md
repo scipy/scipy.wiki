@@ -136,7 +136,7 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 - Removed ``cluster.vq.py_vq2``
 - Removed keyword arguments ``ftol`` and ``xtol`` from ``optimize.minimize(method='Nelder-Mead')``
 - Removed ``signal.windows.hanning``
-- Removed LAPACK *gegv functions from ``linalg``
+- Removed LAPACK *gegv functions from ``linalg``; this raises the minimally required LAPACK version to 3.7.1
 
 Backwards incompatible changes
 ------------------------------
