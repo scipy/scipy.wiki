@@ -58,7 +58,7 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 
 ### scipy.linalg improvements
 - `scipy.linalg.expm` now accepts nD arrays. It's speed is also improved.
-- Lapack version bumped to 3.7.1
+- Minimum required LAPACK version is bumped to 3.7.1
 
 ### scipy.misc improvements
 
