@@ -137,6 +137,8 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 - Removed keyword arguments ``ftol`` and ``xtol`` from ``optimize.minimize(method='Nelder-Mead')``
 - Removed ``signal.windows.hanning``
 - Removed LAPACK *gegv functions from ``linalg``; this raises the minimally required LAPACK version to 3.7.1
+- Removed ``spatial.distance.matching``
+- Removed the alias ``scipy.random`` for ``numpy.random``
 
 Backwards incompatible changes
 ------------------------------
