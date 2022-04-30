@@ -53,6 +53,7 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 ### scipy.integrate improvements
 
 ### scipy.interpolate improvements
+- Speed up the RBFInterpolator evaluation with high dimensional interpolants
 
 ### scipy.io improvements
 
