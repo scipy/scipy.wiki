@@ -125,6 +125,7 @@ Expired deprecations
 --------------------
 There is an ongoing effort to follow through on long-standing deprecations. The following previously deprecated features are affected:
 - Object arrays in sparse matrices now raise an error
+- Inexact indices into sparse matrices now raise an error
 - Passing ``radius=None`` to ``spatial.SphericalVoronoi`` now raises an error (not adding ``radius`` defaults to 1, as before)
 - Several BSpline methods now raise an error if inputs have ``ndim > 1``.
 - The ``_rvs`` method of statistical distributions now requires a ``size`` parameter
