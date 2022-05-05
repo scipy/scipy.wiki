@@ -56,6 +56,7 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 ### scipy.interpolate improvements
 - Speed up the RBFInterpolator evaluation with high dimensional interpolants.
 - Added new spline based interpolation methods for `scipy.interpolate.RegularGridInterpolator` and its tutorial.
+- `scipy.interpolate.RegularGridInterpolator` and `scipy.interpolate.intern` now accept descending ordered points.
 
 ### scipy.io improvements
 
