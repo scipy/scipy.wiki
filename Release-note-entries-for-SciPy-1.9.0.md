@@ -160,3 +160,5 @@ Other changes
 -------------
 
 - The SciPy contributor guide has been reorganized and updated (see [#15947](https://github.com/scipy/scipy/pull/15947) for details). 
+
+- QUADPACK Fortran routines in `scipy.integrate`, which power `scipy.integrate.quad`, have been marked as `recursive`. This should fix rare issues in multivariate integration (`nquad` and friends) and obviate the need for compiler-specific compile flags (`/recursive` for ifort etc). Please file an issue if this change turns out problematic for you.
