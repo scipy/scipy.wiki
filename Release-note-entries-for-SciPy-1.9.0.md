@@ -130,6 +130,8 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 - Passing ``radius=None`` to ``spatial.SphericalVoronoi`` now raises an error (not adding ``radius`` defaults to 1, as before)
 - Several BSpline methods now raise an error if inputs have ``ndim > 1``.
 - The ``_rvs`` method of statistical distributions now requires a ``size`` parameter
+- Passing a ``fillvalue`` that cannot be cast to the output type in ``signal.convolve2d`` now raises an error
+- The ``spatial.distance`` now enforce that the input vectors are one-dimensional.
 - Removed ``stats.itemfreq``
 - Removed ``stats.median_absolute_deviation``
 - Removed ``n_jobs`` keyword argument and use of ``k=None`` from kdtree.query
