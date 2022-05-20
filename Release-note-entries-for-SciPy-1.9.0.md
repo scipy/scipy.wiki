@@ -31,6 +31,7 @@ Highlights of this release
 - Added `scipy.optimize.milp`, new function for mixed-integer linear programming.
 - Added `scipy.stats.fit` for fitting discrete and continuous distributions to data.
 - Added new spline based interpolation methods for `scipy.interpolate.RegularGridInterpolator`.
+- A new global optimizer (DIviding RECTangles algorithm) under `scipy.optimize.direct`
 
 New features
 ------------
