@@ -134,7 +134,7 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 - The ``spatial.distance`` now enforce that the input vectors are one-dimensional.
 - Removed ``stats.itemfreq``
 - Removed ``stats.median_absolute_deviation``
-- Removed ``n_jobs`` keyword argument and use of ``k=None`` from kdtree.query
+- Removed ``n_jobs`` keyword argument and use of ``k=None`` from ``kdtree.query``
 - Removed ``right`` keyword from ``interpolate.PPoly.extend``
 - Removed ``debug`` keyword from ``scipy.linalg.solve_*``
 - Removed class ``_ppform`` ``scipy.interpolate``
@@ -146,6 +146,7 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 - Removed LAPACK *gegv functions from ``linalg``; this raises the minimally required LAPACK version to 3.7.1
 - Removed ``spatial.distance.matching``
 - Removed the alias ``scipy.random`` for ``numpy.random``
+- Removed docstring related functions from ``scipy.misc`` (``docformat``, ``inherit_docstring_from``, ``extend_notes_in_docstring``, ``replace_notes_in_docstring``, ``indentcount_lines``, ``filldoc``, ``unindent_dict``, ``unindent_string``).
 
 Backwards incompatible changes
 ------------------------------
