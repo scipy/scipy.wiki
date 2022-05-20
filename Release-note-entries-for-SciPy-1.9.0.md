@@ -31,7 +31,7 @@ Highlights of this release
 - Added `scipy.optimize.milp`, new function for mixed-integer linear programming.
 - Added `scipy.stats.fit` for fitting discrete and continuous distributions to data.
 - Added new spline based interpolation methods for `scipy.interpolate.RegularGridInterpolator`.
-- A new global optimizer (DIviding RECTangles algorithm) under `scipy.optimize.direct`
+- A new global optimizer (DIviding RECTangles algorithm) `scipy.optimize.direct`
 
 New features
 ------------
@@ -70,6 +70,12 @@ and avoiding repeatedly having to update imports during teaching & experimentati
 ### scipy.ndimage improvements
 
 ### scipy.optimize improvements
+A new global optimizer, `scipy.optimize.direct` (DIviding RECTangles algorithm) was added.
+For problems with inexpensive function evaluations, like the ones in the SciPy benchmark suite,
+``direct`` is competitive with the best other solvers in SciPy (``dual_annealing`` and
+``differential_evolution``) in terms of execution time. See
+`gh-14300 <https://github.com/scipy/scipy/pull/14300>`__ for more details.
+
 - Add a `full_output` parameter to `scipy.optimize.curve_fit` to output additional solution information.
 - Add a `integrality` parameter to `scipy.optimize.differential_evolution`, enabling integer constraints on parameters.
 - Add a `vectorized` parameter to call a vectorized objective function only once per iteration. This can improve minimization speed by reducing interpreter overhead from the multiple objective function calls.
