@@ -154,6 +154,7 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 - Removed ``spatial.distance.matching``
 - Removed the alias ``scipy.random`` for ``numpy.random``
 - Removed docstring related functions from ``scipy.misc`` (``docformat``, ``inherit_docstring_from``, ``extend_notes_in_docstring``, ``replace_notes_in_docstring``, ``indentcount_lines``, ``filldoc``, ``unindent_dict``, ``unindent_string``).
+- Removed ``linalg.pinv2``
 
 Backwards incompatible changes
 ------------------------------
