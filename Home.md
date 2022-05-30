@@ -1,1 +1,1 @@
-Welcome to the scipy wiki!
+Welcome to the SciPy wiki!
