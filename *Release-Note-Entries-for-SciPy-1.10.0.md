@@ -62,7 +62,7 @@ New features
 ### scipy.special improvements
 
 ### scipy.stats improvements
-
+- Improved the `fit` method of `scipy.stats.gumbel_r` and `scipy.stats.gumbel_l`: analytical maximum likelihood estimates have been extended to the cases in which `loc` or `scale` are fixed by the user.
 
 Deprecated features
 -------------------
