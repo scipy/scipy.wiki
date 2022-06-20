@@ -72,6 +72,7 @@ Expired deprecations
 There is an ongoing effort to follow through on long-standing deprecations. The following previously deprecated features are affected:
 
 - Removed ``cond`` & ``rcond`` kwargs in ``linalg.pinv``
+- Removed wrappers ``scipy.linalg.blas.{clapack, flapack}``
 
 Backwards incompatible changes
 ------------------------------
