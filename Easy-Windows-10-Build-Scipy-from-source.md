@@ -4,103 +4,302 @@ This document is based on [this guide](http://scipy.github.io/devdocs/building/w
 
 NOTE: Beware of [Quick Edit Hangs](https://stackoverflow.com/questions/33883530/why-is-my-command-prompt-freezing-on-windows-10) during long, unattended builds.  This is a frustrating issue that I keep running into.
 
+## Two ways to build Scipy
+
+There are two ways to build Scipy on Windows:
+
+* Using the [Meson](https://mesonbuild.com) build tool.   This uses the
+  MinGW-w64 GNU compiler collection for C, C++ and Fortran.
+* Using `numpy.distutils`.  This uses Microsoft Visual C++ to compile C and
+  C++, and a MinGW-w64 or other Fortran compiler.
+
+Scipy is moving to Meson as the main build method, so prefer the Meson method
+by default.  This page covers both.
+
 ## Prerequisites
 
+### Windows terminal, Powershell
+
+Consider installing "Windows Terminal" from the Microsoft App Store.  It's
+a pleasant and usable terminal, from which you can use Powershell or the old
+Cmd shell.
+
+We strongly recommend Powershell over Cmd, and all the commands here are using
+Powershell.
+
 ### Chocolatey Package Manager
+
 Windows does not have a great built-in package management solution.  To simplify things, we will use [chocolatey](https://chocolatey.org).  It will also choose the correct architecture for you (32- or 64-bit).  This guide is tested using the 64-bit variant.
 
-Open up Powershell as an administrator and enter the following command to install `chocolately`:
+Follow the [instructions to install choco](https://chocolatey.org/install#individual).
 
-    Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))
+After running, the `choco` command will be available from any command prompt or
+Powershell.  You can continue to use this same Powershell window to install
+remaining dependencies.  When done, close this terminal.
 
-After running, the `choco` command will be available from any command prompt or Powershell.  You can continue to use this same Powershell window to install the remaining dependencies or open up a new command prompt.
+### Install Python
 
-### Python
-If you don't have Python 3 already installed, it can be installed from Powershell or Command Prompt (running as administrator) as follows:
+If you don't have another Python installation that you prefer, install Python
+with Choco.  In a terminal (such as Powershell), with Administrator privileges:
 
-    choco install -y python
+```powershell
+choco install -y python
+```
 
-It will add `python` to your `PATH` automagically.
+This will add `python` to your `PATH` automagically.
+
+### Our setup (yours may differ)
+
+In this page, we are going to assume that you are:
+
+* Storing your Virtual Environment directories in `c:\envs`
+* Storing your Git repository clones in  `c:\repos`
+* Storing your OpenBLAS downloads in  `c:\opt`
+
+We have tested these instructions, using those paths.
+
+Please adjust the commands below if your virtual environments, repositories or
+OpenBLAS downloads are in a different location.
+
+We chose these locations because Windows users often end up with spaces in
+their `$HOME` directory path names, and that can be inconvenient to work around
+— hence `c:\repos` instead of `$HOME\repos`.  `c:\opt` is the default location for the OpenBLAS binary downloads.
 
 ### Virtual Environment
 
-It's considered good practice to work in virtual environments.  I use `venv` like this to create and activate environments:
+It's is good practice to work in virtual environments, either using Virtualenv
+or Conda.  The instructions below are for Virtualenv.
 
-    python -m venv [path\to\env]
-    [path\to\env]\Scripts\activate[.bat|.ps1]
+Set up Virtualenv with:
 
-Remember this `path\to\venv` directory as it will be used later when we install OpenBLAS.
+```powershell
+# Install virtualenv
+python -m pip install --user virtualenv
+# Make directory to contain environments.
+# See above.  You may prefer a different directory.
+mkdir c:\envs
+```
+
+Then do this to make a Virtualenv with the name `venv`.  Change the name `venv` to a different name for another virtualenv:
+
+```powershell
+# Make, activate environment.
+python -m virtualenv c:\envs\venv
+. c:\envs\venv\Scripts\activate.ps1
+```
+
+Remember this (e.g.) `c:\envs\venv` directory as it will be used later when we
+install OpenBLAS.
 
 If you don't use a virtual environment, you may run into dependency management issues or run into file permissions errors when trying to install packages.  Whenever we install packages or use Python, this guide assumes that you have activated your virtual environment first.
 
+### MinGW-w64 compiler toolchains
+
+If you are using the Meson build method (see above), you will need a MinGW-w64 C and C++ compiler.   You will need a Fortran compiler for either the Meson or the Numpy Disutils build method.
+
+If you are using Numpy Disutils, and you already have a Fortran compiler set up, you can skip the rest of this section.
+
+Otherwise, we recommend you use
+[Rtools](https://cran.r-project.org/bin/windows/Rtools) 4.0 to install the
+MinGW-w64 GCC toolchain.
+
+Install with Choco in an Administrator terminal:
+
+```
+choco install -y rtools
+```
+
+This will give you `gcc`, `g++` and `gforran`, in various configurations.
+These configurations are called [MSYS2
+environments](https://www.msys2.org/docs/environments).
+[MSYS2](https://www.msys2.org/docs/what-is-msys2) is an assembly of Windows
+implementations of the Bash shell, `make` and many other Unix-flavor build
+tools, with a range of *environments*, each containing an implementation of the
+Gnu Compiler Collection.  Each environment therefore has its own build of
+`gcc`, `g++` and `gfortran`.
+
+Rtools 4.0 is one particular way to install a set of MSYS2 environments; there
+are several others.
+
+There are two particular environments of interest to us in Rtools (and other
+kinds of MSYS2 installs):
+
+* MINGW32 - 32-bit versions of the compilers, that use the very old MSVCRT DLL
+  runtime library.  You will find these at `c:\rtools40\mingw32\bin`, if you installed with Rtools 4.0.
+* UCRT64 - 64-bit versions of the compilers, that use the modern Universal C
+  RunTime (UCRT) DLL libraries.  You will find these at
+  `c:\rtools40\ucrt64\bin`, if you installed with Rtools 4.0.
+
+
+## Install git
+
+This next step will require `git` to be installed on your system.  If you do
+not already have `git` installed, you can do so through Chocolately, in an
+Admin terminal:
+
+```powershell
+choco install -y git
+```
+
+## Get and prepare Scipy build
+
+We first need to clone the SciPy repo into a directory of your choosing — such as `c:\repos`:
+
+```powershell
+mkdir c:\repos
+cd c:\repos
+git clone --recursive https://github.com/scipy/scipy.git
+cd scipy
+```
+
+Make sure you are in your chosen Virtual Environment --- e..g. `venv` above, and then run:
+
+```powershell
+# Install Pip dependencies for build and test.
+pip install numpy==1.22.2 cython pybind11 pythran pytest pytest-xdist
+```
+
+You will also want to have the Rtools compilers on your PATH.  In your Powershell terminal:
+
+```powershell
+$ucrt_tools = "C:\rtools40"
+$env:PATH = "$env:PATH;$ucrt_tools\ucrt64\bin;$ucrt_tools\usr\bin"
+```
+
+Now choose if you will do a Meson build, or a Numpy Distutils build.
+
+## A Meson build
+
+### Extra Pip requirements
+
+Install Meson and Ninja for the Meson build.  With your Virtualenv activated, in a terminal, run:
+
+```powershell
+pip install meson ninja
+```
+
+### Get OpenBLAS binaries
+
+Make sure you have run the commands above to put Rtools binaries like `curl`
+and `unzip` on the PATH.
+
+```powershell
+# curl.exe to use Rtools wget binary instead of possible wget Powershell
+# shortcut.
+curl.exe -LO https://github.com/scipy/scipy-ci-artifacts/raw/main/openblas_32_if.zip
+unzip -d c:\ openblas_32_if.zip
+$env:PKG_CONFIG_PATH="c:\opt\openblas\if_32\64\lib\pkgconfig"
+```
+
+## Build Scipy with Meson
+
+Make sure you've activated your Virtualenv, if you are using one. In the
+Powershell terminal:
+
+```powershell
+cd c:\repos\scipy  # If you aren't there already
+meson build --prefix=$PWD\build
+ninja -C build
+```
+
+### Install Scipy to local install directory
+
+```powershell
+meson install -C build
+```
+
+Copy OpenBLAS binaries into install directory, and point Scipy to this binary:
+
+```powershell
+$installed_path="$PWD\build\Lib\site-packages"
+$scipy_path = "${installed_path}\scipy"
+$libs_path = "${scipy_path}\.libs"
+mkdir ${libs_path}
+$ob_path = (cygpath --windows (pkg-config --variable libdir openblas)) -replace "lib", "bin"
+cp $ob_path/*.dll $libs_path
+# Write _distributor_init.py to scipy dir to load .libs DLLs.
+& python tools\openblas_support.py --write-init $scipy_path
+```
+
+### Run tests
+
+```powershell
+$env:PYTHONPATH="${installed_path}"
+$env:SCIPY_USE_PROPACK=1
+mkdir tmp
+cd tmp
+python -c 'import scipy; scipy.test()'
+```
+
+## Numpy Distutils build
+
 ### Microsoft Visual Studio Build Tools
 
-If you already have Visual Studio Build Tools installed, you may skip this step.
+The Numpy Distutils builds uses the Visual Studio compiler for C and C++.
+
+If you already have Visual Studio Build Tools installed, you may skip this
+step.
 
 Python uses VS build tools which can be installed from Powershell or Command Prompt (running as administrator) as follows (if you want to use Build Tools 2017, simply change the 9s to 7s):
 
-    choco install -y visualstudio2019buildtools
-    # (You might need to restart here)
-    choco install -y visualstudio2019-workload-vctools # this one may take a while
+```powershell
+choco install -y visualstudio2019buildtools
+# (You might need to restart here)
+choco install -y visualstudio2019-workload-vctools # this one may take a while
+```
 
-### MinGW
-
-If you already have a compatible Fortran compiler (`gfortran`, `flang`, etc.) on your PATH, you may skip this step.
-
-We need a Fortran compiler to build SciPy.  It is frustratingly difficult to get a working Fortran compiler on Windows.  The simplest solution appears to be `gfortran` through MinGW.  It can be installed from Powershell or Command Prompt (running as administrator) as follows:
-
-    choco install -y mingw
-
-`gfortran` should now be on your `PATH`.  Either refresh the environment or open a new Powershell or Command Prompt.
-
-## Install OpenBLAS
-
-This step will require `git` to be installed on your system.  If you do not already have `git` installed, you can do so through chocolately:
-
-    choco install -y git
+### Install OpenBLAS for Numpy Distutils
 
 We need BLAS/LAPACK, again a surprisingly difficult thing to do on Windows.  By far the easiest way to get BLAS/LAPACK is by copying what the Windows continuous integration pipeline does and download a pre-built OpenBLAS static library.
 
-To get the scripts that are used to download the correct binaries, we'll need to first clone the SciPy repo into a directory of your choosing:
+To make sure we satisfy dependencies for everyone, we will get both the 32-bit and 64-bit versions.  Open up a Command Prompt, activate your virtual environment, and run the following *in a Cmd Windows shell*:
 
-    git clone --recursive https://github.com/scipy/scipy
-    cd scipy
-
-To make sure we satisfy dependencies for everyone, we will get both the 32-bit and 64-bit versions.  Open up a Command Prompt, activate your virtual environment, and run the following:
-
-    set OPENBLAS_DEST=[path\to\venv]\Lib
-    set NPY_USE_BLAS_ILP64=0
-    for /f "delims=" %A in ('python tools/openblas_support.py') do move %A %OPENBLAS_DEST%\openblas.a
-    set NPY_USE_BLAS_ILP64=1
-    for /f "delims=" %A in ('python tools/openblas_support.py') do move %A %OPENBLAS_DEST%\openblas64_.a
+```cmd
+# Run this in a Windows Cmd shell.
+# You can type `cmd` in a Powershell shell to start a Cmd shell.
+set OPENBLAS_DEST=[path\to\venv]\Lib
+set NPY_USE_BLAS_ILP64=0
+for /f "delims=" %A in ('python tools/openblas_support.py') do move %A %OPENBLAS_DEST%\openblas.a
+set NPY_USE_BLAS_ILP64=1
+for /f "delims=" %A in ('python tools/openblas_support.py') do move %A %OPENBLAS_DEST%\openblas64_.a
+```
 
 This creates `openblas.a` (and `openblas64_.a` for 64-bit builds) in the virtual environment library directory.
 
-## Build SciPy
+### Build SciPy with Numpy Distutils
 
 Ensure that the correct number of bits used.  If you have 64-bit build, set the following environment variable:
 
-    set NPY_USE_BLAS_ILP64=1
+```powershell
+$env:NPY_USE_BLAS_ILP64=1
+```
 
 If you are using a 32-bit build, you don't need to do anything, or if you're paranoid, you can set:
 
-    set NPY_USE_BLAS_ILP64=0
+```powershll
+$env:NPY_USE_BLAS_ILP64=0
+```
 
 Pythran is now enabled by default, but the correct clang directories need to be added to the PATH.  I haven't delved into this, so we will simply disable Pythran in this guide for now:
 
-    set SCIPY_USE_PYTHRAN=0 
-
-We should have already cloned the SciPy repo in the OpenBLAS step.  Now we want to install the Python dependencies required to build SciPy:
-
-    python -m pip install setuptools numpy Cython pybind11 pytest pytest-xdist
+```powershell
+$env:SCIPY_USE_PYTHRAN=0
+```
 
 Finally, let's build and test that everything worked:
 
-    python setup.py build_ext --inplace
-    python -c "import scipy"
+```powershell
+python setup.py build_ext --inplace
+python -c "import scipy"
+```
 
-# Uninstall
+## Uninstall
 
-If you'd like to back out of this process at any time, simply change the `choco install [package]` commands to `choco uninstall [package]` commands to uninstall the packages.
+If you'd like to back out of this process at any time, simply change the `choco
+install [package]` commands to `choco uninstall [package]` commands to
+uninstall the packages.
 
-For `venv`, there is no command to delete a virtual environment.  Simply deactivate and delete the `path\to\env` directory to remove it.  This will also delete the `openblas.a` (and `openblas64_.a`) libraries.
+For `venv`, there is no command to delete a virtual environment.  Simply
+deactivate and delete the `path\to\env` directory to remove it (e.g.
+`c:\envs\venv`).  This will also delete the `openblas.a` (and `openblas64_.a`)
+libraries.
