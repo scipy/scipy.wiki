@@ -24,8 +24,8 @@ Consider installing "Windows Terminal" from the Microsoft App Store.  It's
 a pleasant and usable terminal, from which you can use Powershell or the old
 Cmd shell.
 
-We strongly recommend Powershell over Cmd, and all the commands here are using
-Powershell.
+We recommend Powershell over Cmd, and unless we specify otherwise, all the
+commands in this page assume you are using Powershell.
 
 ### Chocolatey Package Manager
 
