@@ -254,10 +254,14 @@ We need BLAS/LAPACK, again a surprisingly difficult thing to do on Windows.  By 
 
 To make sure we satisfy dependencies for everyone, we will get both the 32-bit and 64-bit versions.  Open up a Command Prompt, activate your virtual environment, and run the following *in a Cmd Windows shell*:
 
+You can type `cmd` in a Powershell shell to start a Cmd shell, or you can start
+a Cmd shell directly from the Windows Start menu, or Windows Terminal.
+
 ```cmd
-# Run this in a Windows Cmd shell.
-# You can type `cmd` in a Powershell shell to start a Cmd shell.
-set OPENBLAS_DEST=[path\to\venv]\Lib
+REM Change to Scipy repository directory.
+cd c:\repos\scipy
+REM Point to virtualenv environment.
+set OPENBLAS_DEST=c:\envs\venv\Lib
 set NPY_USE_BLAS_ILP64=0
 for /f "delims=" %A in ('python tools/openblas_support.py') do move %A %OPENBLAS_DEST%\openblas.a
 set NPY_USE_BLAS_ILP64=1
