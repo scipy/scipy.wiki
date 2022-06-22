@@ -163,10 +163,10 @@ kinds of MSYS2 installs):
   `c:\rtools40\ucrt64\bin`, if you installed with Rtools 4.0.
 
 
-## Install git
+### Install git
 
-This next step will require `git` to be installed on your system.  If you do
-not already have `git` installed, you can do so through Chocolately, in an
+To get the latest Scipy, you will need `git` installed on your system.  If you
+do not already have `git` installed, you can do so through Chocolately, in an
 Admin terminal:
 
 ```powershell
@@ -224,7 +224,7 @@ unzip -d c:\ openblas_32_if.zip
 $env:PKG_CONFIG_PATH="c:\opt\openblas\if_32\64\lib\pkgconfig"
 ```
 
-## Build Scipy with Meson
+### Build Scipy with Meson
 
 Make sure you've activated your Virtualenv, if you are using one. In the
 Powershell terminal:
