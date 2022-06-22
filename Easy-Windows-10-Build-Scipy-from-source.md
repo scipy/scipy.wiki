@@ -117,6 +117,9 @@ python -m virtualenv c:\envs\venv
 . c:\envs\venv\Scripts\activate.ps1
 ```
 
+**Note**: The instructions above are for Powershell.  If you are using Cmd, the
+last command would be (e.g.) `c:\envs\venv\Scripts\activate.bat`.
+
 Remember this (e.g.) `c:\envs\venv` directory as it will be used later when we
 install OpenBLAS.
 
