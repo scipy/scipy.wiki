@@ -16,6 +16,35 @@ There are two ways to build Scipy on Windows:
 Scipy is moving to Meson as the main build method, so prefer the Meson method
 by default.  This page covers both.
 
+## Three versions of OpenBLAS
+
+The instructions here link Scipy against the OpenBLAS library.  OpenBLAS is a
+library with very fast implementations of the [Basic Linear Algebra
+Subprograms](https://www.netlib.org/blas/) (BLAS) standard set of routines,
+along with the [Linear Algebra PACKage](https://www.netlib.org/lapack) routines
+(LAPACK).  Scipy needs a library implementing these routines, and OpenBLAS is a
+standard choice for that — there are others, not covered here.
+
+OpenBLAS can be built in different ways, and we (the Numpy / Scipy community)
+build three variants for Windows.  These are:
+
+* 32-bit binary OpenBLAS (for 32-bit binaries of Scipy)
+* 64-bit binary OpenBLAS (for 64-bit binaries of Scipy)
+* 64-bit binary OpenBLAS with 64-bit integer array indices.
+
+You want the 32-bit binary if you are compiling Scipy to run on a 32-bit
+platform, such as 32-bit Windows.  You want one of the 64-bit binaries for
+64-bit Windows.  We assume you are building for 64-bit in this page.
+
+The difference between the two 64-bit binary OpenBLAS builds is the size of the
+integers that the BLAS and LAPACK routines use for indexing into arrays. The
+64-bit integer variant differs from the default BLAS standard in using 64-bit
+integers to index into arrays, rather than 32-bit integers.  This allows us to
+use BLAS and LAPACK routines on arrays that are more than 2GB in size.   The
+Meson instructions below assume you are building with the 64-bit binary, 32-bit
+index variant, which is more standard.  The Numpy Distutils instructions also
+cover building with the 64-bit binary, 64-bit index variant.
+
 ## Prerequisites
 
 ### Windows terminal, Powershell
@@ -29,7 +58,7 @@ commands in this page assume you are using Powershell.
 
 ### Chocolatey Package Manager
 
-Windows does not have a great built-in package management solution.  To simplify things, we will use [chocolatey](https://chocolatey.org).  It will also choose the correct architecture for you (32- or 64-bit).  This guide is tested using the 64-bit variant.
+Windows does not have a great built-in package management solution.  To simplify things, we will use [Chocolatey](https://chocolatey.org).  It will also choose the correct architecture for you (32- or 64-bit).  This guide is tested using the 64-bit variant.
 
 Follow the [instructions to install choco](https://chocolatey.org/install#individual).
 
@@ -95,9 +124,12 @@ If you don't use a virtual environment, you may run into dependency management i
 
 ### MinGW-w64 compiler toolchains
 
-If you are using the Meson build method (see above), you will need a MinGW-w64 C and C++ compiler.   You will need a Fortran compiler for either the Meson or the Numpy Disutils build method.
+If you are using the Meson build method (see above), you will need a MinGW-w64
+C and C++ compiler.   You will need a Fortran compiler for either the Meson or
+the Numpy Distutils build method.
 
-If you are using Numpy Disutils, and you already have a Fortran compiler set up, you can skip the rest of this section.
+If you are using Numpy Distutils, and you already have a Fortran compiler set
+up, you can skip the rest of this section.
 
 Otherwise, we recommend you use
 [Rtools](https://cran.r-project.org/bin/windows/Rtools) 4.0 to install the
@@ -152,7 +184,8 @@ git clone --recursive https://github.com/scipy/scipy.git
 cd scipy
 ```
 
-Make sure you are in your chosen Virtual Environment --- e..g. `venv` above, and then run:
+Make sure you are in your chosen Virtual Environment — e..g. `venv` above, and
+then run:
 
 ```powershell
 # Install Pip dependencies for build and test.
@@ -240,7 +273,9 @@ The Numpy Distutils builds uses the Visual Studio compiler for C and C++.
 If you already have Visual Studio Build Tools installed, you may skip this
 step.
 
-Python uses VS build tools which can be installed from Powershell or Command Prompt (running as administrator) as follows (if you want to use Build Tools 2017, simply change the 9s to 7s):
+The VS build tools can be installed from Powershell or Cmd (running as
+administrator) as follows (if you want to use Build Tools 2017, simply change
+the 9s to 7s):
 
 ```powershell
 choco install -y visualstudio2019buildtools
@@ -250,9 +285,18 @@ choco install -y visualstudio2019-workload-vctools # this one may take a while
 
 ### Install OpenBLAS for Numpy Distutils
 
-We need BLAS/LAPACK, again a surprisingly difficult thing to do on Windows.  By far the easiest way to get BLAS/LAPACK is by copying what the Windows continuous integration pipeline does and download a pre-built OpenBLAS static library.
+We need BLAS/LAPACK, again a surprisingly difficult thing to do on Windows.  By
+far the easiest way to get BLAS/LAPACK is by copying what the Windows
+continuous integration pipeline does and download a pre-built OpenBLAS static
+library.
 
-To make sure we satisfy dependencies for everyone, we will get both the 32-bit and 64-bit versions.  Open up a Command Prompt, activate your virtual environment, and run the following *in a Cmd Windows shell*:
+To make sure we satisfy dependencies for everyone, we will get OpenBLAS
+binaries for 32-bit integer indices and 64-bit integer indices (see above).  In
+what follows, read the `ILP64` in `NPY_BLAS_ILP64` as referring to the 64-bit
+integer interface.
+
+Open up a Command Prompt, activate your virtual environment, and run the
+following *in a Cmd Windows shell*:
 
 You can type `cmd` in a Powershell shell to start a Cmd shell, or you can start
 a Cmd shell directly from the Windows Start menu, or Windows Terminal.
@@ -268,17 +312,20 @@ set NPY_USE_BLAS_ILP64=1
 for /f "delims=" %A in ('python tools/openblas_support.py') do move %A %OPENBLAS_DEST%\openblas64_.a
 ```
 
-This creates `openblas.a` (and `openblas64_.a` for 64-bit builds) in the virtual environment library directory.
+This creates `openblas.a` (and `openblas64_.a` for 64-bit integer builds) in
+the virtual environment library directory.
 
 ### Build SciPy with Numpy Distutils
 
-Ensure that the correct number of bits used.  If you have 64-bit build, set the following environment variable:
+Ensure that the correct number of bits used.  If you have 64-bit integer build,
+set the following environment variable:
 
 ```powershell
 $env:NPY_USE_BLAS_ILP64=1
 ```
 
-If you are using a 32-bit build, you don't need to do anything, or if you're paranoid, you can set:
+If you are using a 32-bit integer build, you don't need to do anything, or if
+you're paranoid, you can set:
 
 ```powershll
 $env:NPY_USE_BLAS_ILP64=0
@@ -306,4 +353,4 @@ uninstall the packages.
 For `venv`, there is no command to delete a virtual environment.  Simply
 deactivate and delete the `path\to\env` directory to remove it (e.g.
 `c:\envs\venv`).  This will also delete the `openblas.a` (and `openblas64_.a`)
-libraries.
+libraries you copied in the Numpy Distutils OpenBLAS step.
