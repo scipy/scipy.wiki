@@ -38,7 +38,7 @@ platform, such as 32-bit Windows.  You want one of the 64-bit binaries for
 
 The difference between the two 64-bit binary OpenBLAS builds is the size of the
 integers that the BLAS and LAPACK routines use for indexing into arrays. The
-64-bit integer variant differs from the default BLAS standard in using 64-bit
+64-bit index variant differs from the default BLAS standard in using 64-bit
 integers to index into arrays, rather than 32-bit integers.  This allows us to
 use BLAS and LAPACK routines on arrays that are more than 2GB in size.   The
 Meson instructions below assume you are building with the 64-bit binary, 32-bit
