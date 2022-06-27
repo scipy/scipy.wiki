@@ -52,6 +52,7 @@ New features
 ### scipy.ndimage improvements
 
 ### scipy.optimize improvements
+- `scipy.optimize.brute` now coerces non-iterable/single-value `args` into a tuple.
 
 ### scipy.signal improvements
 
