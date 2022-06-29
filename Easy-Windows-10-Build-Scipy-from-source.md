@@ -56,6 +56,10 @@ Cmd shell.
 We recommend Powershell over Cmd, and unless we specify otherwise, all the
 commands in this page assume you are using Powershell.
 
+In all the commands that follow, we state specifically if that command needs
+a terminal with Administrator (Admin) permissions.  Otherwise, assume you
+should run the command as your normal user, not as an Administrator.
+
 ### Chocolatey Package Manager
 
 Windows does not have a great built-in package management solution.  To simplify things, we will use [Chocolatey](https://chocolatey.org).  It will also choose the correct architecture for you (32- or 64-bit).  This guide is tested using the 64-bit variant.
@@ -72,6 +76,7 @@ If you don't have another Python installation that you prefer, install Python
 with Choco.  In a terminal (such as Powershell), with Administrator privileges:
 
 ```powershell
+# As Admin
 choco install -y python
 ```
 
@@ -99,19 +104,23 @@ their `$HOME` directory path names, and that can be inconvenient to work around
 It's is good practice to work in virtual environments, either using Virtualenv
 or Conda.  The instructions below are for Virtualenv.
 
-Set up Virtualenv with:
+Set up Virtualenv with the following commands, as your normal user (not as
+Administrator):
 
 ```powershell
-# Install virtualenv
+# As user (not Admin).
+# Install virtualenv.
 python -m pip install --user virtualenv
 # Make directory to contain environments.
 # See above.  You may prefer a different directory.
 mkdir c:\envs
 ```
 
-Then do this to make a Virtualenv with the name `venv`.  Change the name `venv` to a different name for another virtualenv:
+Then do this to make a Virtualenv with the name `venv`.  Change the name `venv`
+to a different name for another virtualenv:
 
 ```powershell
+# As user.
 # Make, activate environment.
 python -m virtualenv c:\envs\venv
 . c:\envs\venv\Scripts\activate.ps1
@@ -141,6 +150,7 @@ MinGW-w64 GCC toolchain.
 Install with Choco in an Administrator terminal:
 
 ```
+# As Admin
 choco install -y rtools
 ```
 
@@ -173,22 +183,32 @@ do not already have `git` installed, you can do so through Chocolately, in an
 Admin terminal:
 
 ```powershell
+# As Admin
 choco install -y git
 ```
 
 ## Get and prepare Scipy build
 
-We first need to clone the SciPy repo into a directory of your choosing — such as `c:\repos`:
+We first need to clone the SciPy repo into a directory of your choosing — such
+as `c:\repos`.  Run the command as your usual user (not Admin):
 
 ```powershell
+# As user.
 mkdir c:\repos
 cd c:\repos
 git clone --recursive https://github.com/scipy/scipy.git
 cd scipy
 ```
 
-Make sure you are in your chosen Virtual Environment — e..g. `venv` above, and
-then run:
+Make sure you are in your chosen Virtual Environment — e..g. `venv` above.  For
+example, if you haven't already activated the virtualenv for this terminal session, run:
+
+```powershell
+# To activate "venv' virtualenv.
+. c:\envs\venv\Scripts\activate.ps1
+```
+
+Then run:
 
 ```powershell
 # Install Pip dependencies for build and test.
@@ -202,9 +222,29 @@ $ucrt_tools = "C:\rtools40"
 $env:PATH = "$env:PATH;$ucrt_tools\ucrt64\bin;$ucrt_tools\usr\bin"
 ```
 
+Notice that the commands above set the PATH *for this terminal session only*.
+If you want to set the PATH for all *subsequent* Powershell terminal sessions,
+see this [Powershell environment variables
+page](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables).
+For example, to set the PATH for your user, you could use the Powershell
+commands `[Environment]::GetEnvironmentVariable` and
+`[Environment]::SetEnvironmentVariable`.  You could also [set your environment
+variables via the
+GUI](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables#saving-environment-variables-with-the-system-control-panel).
+
 Now choose if you will do a Meson build, or a Numpy Distutils build.
 
 ## A Meson build
+
+There are two ways of doing a Meson build:
+
+* The automated way, using the `dev.py` command.
+* Step by step.
+
+We only cover the step-by-step commands here, because we are still working on
+getting the `dev.py` command working with correct dependencies on Windows.
+The step-by-step instructions can be useful to allow you to intervene at each
+stage, and to see what the stages are.
 
 ### Extra Pip requirements
 
