@@ -212,7 +212,7 @@ Then run:
 
 ```powershell
 # Install Pip dependencies for build and test.
-pip install numpy==1.22.2 cython pybind11 pythran pytest pytest-xdist
+python -m pip install numpy==1.22.2 cython pybind11 pythran pytest pytest-xdist
 ```
 
 You will also want to have the Rtools compilers on your PATH.  In your Powershell terminal:
@@ -251,7 +251,7 @@ stage, and to see what the stages are.
 Install Meson and Ninja for the Meson build.  With your Virtualenv activated, in a terminal, run:
 
 ```powershell
-pip install meson ninja
+python -m pip install meson ninja
 ```
 
 ### Get OpenBLAS binaries
