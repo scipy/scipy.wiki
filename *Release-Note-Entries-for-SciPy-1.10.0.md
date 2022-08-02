@@ -65,8 +65,25 @@ New features
 ### scipy.stats improvements
 - Improved the ``fit`` method of `scipy.stats.gumbel_r` and `scipy.stats.gumbel_l`: analytical maximum likelihood estimates have been extended to the cases in which location or scale are fixed by the user.
 - Statistical test functions that previously returned plain tuples now return bunches, allowing attributes to be accessed by name. The `scipy.stats` functions `combine_pvalues`, `fisher_exact`, `chi2_contingency`, `median_test` and `mood` have been updated.
-- Improved the performance of `scipy.stats.cramervonmises_2samp` with ``method='exact'``.
+- Improved the performance of `scipy.stats.cramervonmises_2samp` and `scipy.stats.ks_2samp` with ``method='exact'``.
 - Added the Poisson means test ("E-test") as `scipy.stats.poisson_means_test`.
+- Drawing multiple samples from `stats.ortho_group`, `stats.special_ortho_group`, and `stats.unitary_group` is faster.
+- Improved the accuracy of the ``logpdf`` method of `scipy.stats.vonmises` and the ``isf`` method of `scipy.stats.levy`
+- The ``rvs`` method of `scipy.stats.vonmises` now wraps to the interval ``[-np.pi, np.pi]``
+- Improved the performance of `stats.hdquantile_sd`
+- Added ``axis``, ``nan_policy``, and masked array support to `stats.jarque_bera`
+- Improved `scipy.stats.bootstrap`: now the bootstrap distribution is returned in the result object, and the result object can be passed into the function to add additional resamples or change the confidence interval level and type.
+- Added `scipy.stats.directionalmean` to compute the mean of a directional sample.
+- Added the truncated Pareto distribution as `scipy.stats.truncpareto`.
+- Added a tie correction to `scipy.stats.mood`.
+- Added a parameter ``optimization`` to all `scipy.stats.qmc.QMCEngine` subclasses to improve characteristics of the quasi-random variates
+- Improved the robustness of `scipy.stats.studentized_range` for large ``df`` by adding an infinite degree-of-freedom approximation
+- `scipy.stats.bootstrap`, `scipy.stats.permutation_test`, and `scipy.stats.monte_carlo_test` now automatically detect whether the provided ``statistic`` is vectorized, so passing the ``vectorized`` argument explicitly is no longer required to take advantage of vectorized statistics.
+
+
+
+
+
 
 Deprecated features
 -------------------
@@ -83,3 +100,4 @@ Backwards incompatible changes
 
 Other changes
 -------------
+- `scipy.stats.bootstrap`, `scipy.stats.permutation_test`, and `scipy.stats.monte_carlo_test` now automatically detect whether the provided ``statistic`` is vectorized by looking for an ``axis`` parameter in the signature of ``statistic``. If an ``axis`` parameter is present in ``statistic`` but should not be relied on for vectorized calls, users must pass option ``vectorized==False`` explicitly.
