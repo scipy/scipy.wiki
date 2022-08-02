@@ -65,6 +65,8 @@ New features
 ### scipy.stats improvements
 - Improved the ``fit`` method of `scipy.stats.gumbel_r` and `scipy.stats.gumbel_l`: analytical maximum likelihood estimates have been extended to the cases in which location or scale are fixed by the user.
 - Statistical test functions that previously returned plain tuples now return bunches, allowing attributes to be accessed by name. The `scipy.stats` functions `combine_pvalues`, `fisher_exact`, `chi2_contingency`, `median_test` and `mood` have been updated.
+- Improved the performance of `scipy.stats.cramervonmises_2samp` with ``method='exact'``.
+- Added the Poisson means test ("E-test") as `scipy.stats.poisson_means_test`.
 
 Deprecated features
 -------------------
