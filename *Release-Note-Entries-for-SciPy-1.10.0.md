@@ -55,6 +55,7 @@ New features
 - `scipy.optimize.brute` now coerces non-iterable/single-value `args` into a tuple.
 
 ### scipy.signal improvements
+- The new window function `scipy.signal.windows.lanczos` was added to compute a Lanczos window also known as a sinc window.
 
 ### scipy.sparse improvements
 
