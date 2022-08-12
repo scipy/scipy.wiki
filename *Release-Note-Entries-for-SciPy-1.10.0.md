@@ -35,6 +35,19 @@ New features
 
 ### scipy.constants improvements
 
+### scipy.datasets introduction
+
+- A new dedicated datasets submodule moving all the dataset methods from `scipy.misc` has been added.
+- Added `scipy.datasets.face`
+- Added `scipy.datasets.ascent`
+- Added `scipy.datasets.electrocardiogram`
+- The submodule is based on [Pooch](https://www.fatiando.org/pooch/latest/) (an optional dependency for SciPy),
+a Python package to simplify fetching data files. This move will facilitate SciPy to cut the sdist/wheel
+in size by decoupling the data files and moving them out of the SciPy repository, hosting them externally and
+downloading them when requested. After downloading the datasets once, the files are cached to avoid
+network dependence and repeated usage.
+
+
 ### scipy.fft improvements
 
 ### scipy.fftpack improvements
