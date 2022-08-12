@@ -42,6 +42,9 @@ New features
 ### scipy.integrate improvements
 
 ### scipy.interpolate improvements
+- `scipy.interpolate.interpn` now supports tensor-product interpolation methods (`slinear`, `cubic`, `quintic` and `pchip`)
+- Tensor-product interpolation methods (`slinear`, `cubic`, `quintic` and `pchip`) in `scipy.interpolate.interpn` and
+`scipy.interpolate.RegularGridInterpolator` now allow `values` with trailing dimensions.
 
 ### scipy.io improvements
 
