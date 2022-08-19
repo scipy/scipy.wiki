@@ -97,7 +97,7 @@ network dependence and repeated usage.
 - Improved the robustness of `scipy.stats.studentized_range` for large ``df`` by adding an infinite degree-of-freedom approximation
 - `scipy.stats.bootstrap`, `scipy.stats.permutation_test`, and `scipy.stats.monte_carlo_test` now automatically detect whether the provided ``statistic`` is vectorized, so passing the ``vectorized`` argument explicitly is no longer required to take advantage of vectorized statistics.
 - Added the ``nan_policy`` optional argument to `stats.rankdata`. 
-
+- Added a parameter ``lower_limit`` to `stats.multivariate_normal`. It allows to change the default integration limit from -inf to the desired value.
 
 
 
