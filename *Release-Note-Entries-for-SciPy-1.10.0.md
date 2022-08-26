@@ -81,6 +81,7 @@ network dependence and repeated usage.
 
 ### scipy.stats improvements
 - Improved `scipy.stats.bootstrap`: Default method ``'BCa'`` now supports multi-sample statistics. Also, the bootstrap distribution is returned in the result object, and the result object can be passed into the function to add additional resamples or change the confidence interval level and type.
+- Added a ``confidence_interval`` method to the result object returned by `scipy.stats.ttest_1samp`.
 - Improved the ``fit`` method of several distributions.
   - `scipy.stats.skewnorm` now uses an analytical solution when ``method='mm'``, which also serves a starting guess to improve the performance of ``method='mle'``
   - `scipy.stats.gumbel_r` and `scipy.stats.gumbel_l`: analytical maximum likelihood estimates have been extended to the cases in which location or scale are fixed by the user.
