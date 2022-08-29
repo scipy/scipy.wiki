@@ -58,6 +58,7 @@ network dependence and repeated usage.
 - `scipy.interpolate.interpn` now supports tensor-product interpolation methods (`slinear`, `cubic`, `quintic` and `pchip`)
 - Tensor-product interpolation methods (`slinear`, `cubic`, `quintic` and `pchip`) in `scipy.interpolate.interpn` and
 `scipy.interpolate.RegularGridInterpolator` now allow `values` with trailing dimensions.
+- `scipy.interpolate.interp1d` now can take a single value for non-spline methods.
 
 ### scipy.io improvements
 
