@@ -118,6 +118,7 @@ network dependence and repeated usage.
 
 Deprecated features
 -------------------
+- ``scipy.misc`` module and all the methods in ``misc`` are deprecated in v1.10 and will be completely removed in SciPy v2.0.0. Users are suggested to utilize the ``scipy.datasets`` module instead for the dataset methods.
 
 Expired deprecations
 --------------------
