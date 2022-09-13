@@ -103,6 +103,7 @@ network dependence and repeated usage.
   - Added `scipy.stats.gaussian_kde.marginal`, which returns the desired marginal distribution of the original kernel density estimate distribution. 
   - Moved calculations for `scipy.stats.gaussian_kde.logpdf` to Cython, improving speed.
 - Statistical test functions that previously returned plain tuples now return bunches, allowing attributes to be accessed by name. The `scipy.stats` functions `combine_pvalues`, `fisher_exact`, `chi2_contingency`, `median_test` and `mood` have been updated.
+- The result objects returned by statistical test functions now consistently use the attribute names `statistic` and `pvalue`. Old attribute names are allowed for backward compatibility. The `scipy.stats` functions `multiscale_graphcorr`, `anderson_ksamp`, `binomtest`, `crosstab`, `pointbiserialr`, `spearmanr`, `kendalltau` and `weightedtau` have been updated.
 - `scipy.stats.anderson` now returns the parameters of the fitted distribution.
 - Improved the performance of `scipy.stats.cramervonmises_2samp` and `scipy.stats.ks_2samp` with ``method='exact'``.
 - Added the Poisson means test ("E-test") as `scipy.stats.poisson_means_test`.
