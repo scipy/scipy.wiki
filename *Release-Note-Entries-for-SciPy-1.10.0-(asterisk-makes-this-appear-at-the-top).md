@@ -87,6 +87,7 @@ network dependence and repeated usage.
 - Improved the ``fit`` method of several distributions.
   - `scipy.stats.skewnorm` now uses an analytical solution when ``method='mm'``, which also serves a starting guess to improve the performance of ``method='mle'``
   - `scipy.stats.gumbel_r` and `scipy.stats.gumbel_l`: analytical maximum likelihood estimates have been extended to the cases in which location or scale are fixed by the user.
+  - `scipy.stats.powerlaw` now uses analytical maximum likelihood estimates in all cases.
 - Improved random variate sampling of several distributions.
   - Drawing multiple samples from `scipy.stats.matrix_normal`, `scipy.stats.ortho_group`, `scipy.stats.special_ortho_group`, and `scipy.stats.unitary_group` is faster.
   - The ``rvs`` method of `scipy.stats.vonmises` now wraps to the interval ``[-np.pi, np.pi]``
