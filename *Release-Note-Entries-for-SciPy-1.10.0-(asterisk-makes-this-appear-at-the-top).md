@@ -116,7 +116,8 @@ network dependence and repeated usage.
 - Added a tie correction to `scipy.stats.mood`.
 - Added a parameter ``optimization`` to all `scipy.stats.qmc.QMCEngine` subclasses to improve characteristics of the quasi-random variates
 - `scipy.stats.bootstrap`, `scipy.stats.permutation_test`, and `scipy.stats.monte_carlo_test` now automatically detect whether the provided ``statistic`` is vectorized, so passing the ``vectorized`` argument explicitly is no longer required to take advantage of vectorized statistics.
-- Added the ``nan_policy`` optional argument to `stats.rankdata`. 
+- Added the ``nan_policy`` optional argument to `stats.rankdata`.
+- Performance of `scipy.stats.binned_statistics_dd` has been improved.
 
 Deprecated features
 -------------------
