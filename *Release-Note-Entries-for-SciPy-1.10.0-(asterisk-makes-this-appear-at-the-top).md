@@ -80,6 +80,9 @@ network dependence and repeated usage.
 ### scipy.spatial improvements
 
 ### scipy.special improvements
+- The new function `scipy.special.powm1`, a [ufunc](https://numpy.org/doc/stable/reference/ufuncs.html)
+  with signature ``powm1(x, y)``, computes ``x**y - 1``. The functions avoids the loss of precision
+  that can result  when ``y`` is close to 0 or when ``x`` is close to 1.
 
 ### scipy.stats improvements
 - Improved `scipy.stats.bootstrap`: Default method ``'BCa'`` now supports multi-sample statistics. Also, the bootstrap distribution is returned in the result object, and the result object can be passed into the function to add additional resamples or change the confidence interval level and type.
