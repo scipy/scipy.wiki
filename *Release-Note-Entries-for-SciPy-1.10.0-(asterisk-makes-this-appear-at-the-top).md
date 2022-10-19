@@ -121,6 +121,7 @@ network dependence and repeated usage.
 - `scipy.stats.bootstrap`, `scipy.stats.permutation_test`, and `scipy.stats.monte_carlo_test` now automatically detect whether the provided ``statistic`` is vectorized, so passing the ``vectorized`` argument explicitly is no longer required to take advantage of vectorized statistics.
 - Added the ``nan_policy`` optional argument to `stats.rankdata`.
 - Performance of `scipy.stats.binned_statistics_dd` has been improved.
+- Added the ``scramble`` optional argument to `stats.qmc.LatinHypercube`. It replaces ``centered`` which is now deprecated.
 
 Deprecated features
 -------------------
