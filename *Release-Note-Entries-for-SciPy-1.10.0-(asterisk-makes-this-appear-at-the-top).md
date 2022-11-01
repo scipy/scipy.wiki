@@ -122,6 +122,7 @@ network dependence and repeated usage.
 - Added the ``nan_policy`` optional argument to `stats.rankdata`.
 - Performance of `scipy.stats.binned_statistics_dd` has been improved.
 - Added the ``scramble`` optional argument to `stats.qmc.LatinHypercube`. It replaces ``centered`` which is now deprecated.
+- Added the ``scipy.stats.expectile`` function, which generalizes the expected value in the same way as quantiles are a generalization of the median.
 
 Deprecated features
 -------------------
