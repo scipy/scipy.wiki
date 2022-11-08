@@ -114,7 +114,7 @@ network dependence and repeated usage.
 - Improved the performance of `stats.hdquantile_sd`
 - Added `scipy.stats.oddsratio` to compute both the conditional and unconditional odds ratio for 2x2 contingency tables and corresponding confidence intervals.
 - Added ``axis``, ``nan_policy``, and masked array support to `stats.jarque_bera`
-- Added `scipy.stats.directionalmean` to compute the mean of a directional sample.
+- Added `scipy.stats.directional_stats` to compute sample statistics of a directional data whose magnitude are irrelevant.
 - Added the truncated Pareto distribution as `scipy.stats.truncpareto`.
 - Added a tie correction to `scipy.stats.mood`.
 - Added a parameter ``optimization`` to all `scipy.stats.qmc.QMCEngine` subclasses to improve characteristics of the quasi-random variates
@@ -123,6 +123,7 @@ network dependence and repeated usage.
 - Performance of `scipy.stats.binned_statistics_dd` has been improved.
 - Added the ``scramble`` optional argument to `stats.qmc.LatinHypercube`. It replaces ``centered`` which is now deprecated.
 - Added the ``scipy.stats.expectile`` function, which generalizes the expected value in the same way as quantiles are a generalization of the median.
+- Added `scipy.stats.uniform_direction`, a multivariate distribution to sample uniformly from the surface of a hypersphere.
 
 Deprecated features
 -------------------
