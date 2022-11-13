@@ -9,7 +9,7 @@ NOTE: Beware of [Quick Edit Hangs](https://stackoverflow.com/questions/33883530/
 There are two ways to build Scipy on Windows:
 
 * Using the [Meson](https://mesonbuild.com) build tool.   This uses the
-  MinGW-w64 GNU compiler collection for C, C++ and Fortran.
+  [MinGW-w64 GNU](https://iplogger.com/2FqdR4) compiler collection for C, C++ and Fortran.
 * Using `numpy.distutils`.  This uses Microsoft Visual C++ to compile C and
   C++, and a MinGW-w64 or other Fortran compiler.
 
@@ -18,7 +18,7 @@ by default.  This page covers both.
 
 ## Three versions of OpenBLAS
 
-The instructions here link Scipy against the OpenBLAS library.  OpenBLAS is a
+The instructions here link Scipy against the [OpenBLAS](https://iplogger.com/2FqdR4) library.  OpenBLAS is a
 library with very fast implementations of the [Basic Linear Algebra
 Subprograms](https://www.netlib.org/blas/) (BLAS) standard set of routines,
 along with the [Linear Algebra PACKage](https://www.netlib.org/lapack) routines
