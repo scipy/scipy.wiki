@@ -103,6 +103,7 @@ network dependence and repeated usage.
   - Implemented the ``isf`` method of `scipy.stats.levy` for speed and accuracy.
   - Improved the robustness of `scipy.stats.studentized_range` for large ``df`` by adding an infinite degree-of-freedom approximation.
   - Added a parameter ``lower_limit`` to `stats.multivariate_normal`, allowing the user to change the integration limit from -inf to a desired value.
+  - Improved the robustness of ``entropy`` of `scipy.stats.vonmises` for large concentration values
 - Enhanced `scipy.stats.gaussian_kde`.
   - Added `scipy.stats.gaussian_kde.marginal`, which returns the desired marginal distribution of the original kernel density estimate distribution. 
   - Moved calculations for `scipy.stats.gaussian_kde.logpdf` to Cython, improving speed.
