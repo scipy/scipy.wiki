@@ -53,6 +53,8 @@ network dependence and repeated usage.
 ### scipy.fftpack improvements
 
 ### scipy.integrate improvements
+- Added `scipy.integrate.qmc_quad`, which uses performs quadrature using Quasi-Monte Carlo points.
+- Added parameter ``complex_func`` to ``scipy.integrate.quad``, which can be set True to integrate a complex integrand.
 
 ### scipy.interpolate improvements
 - `scipy.interpolate.interpn` now supports tensor-product interpolation methods (`slinear`, `cubic`, `quintic` and `pchip`)
@@ -71,6 +73,7 @@ network dependence and repeated usage.
 ### scipy.optimize improvements
 - `scipy.optimize.brute` now coerces non-iterable/single-value `args` into a tuple.
 - `scipy.optimize.least_squares` and `scipy.optimize.curve_fit` now accept `scipy.optimize.Bounds` for bounds constraints.
+- Added a tutorial for `scipy.optimize.milp`.
 
 ### scipy.signal improvements
 - The new window function `scipy.signal.windows.lanczos` was added to compute a Lanczos window also known as a sinc window.
@@ -85,11 +88,19 @@ network dependence and repeated usage.
   that can result  when ``y`` is close to 0 or when ``x`` is close to 1.
 
 ### scipy.stats improvements
+- Added `scipy.stats.goodness_of_fit`, a generalized goodness-of-fit test for use with any univariate distribution, any combination of known and unknown parameters, and several choices of test statistic (Kolmogorov-Smirnov, Cramer-von Mises, and Anderson-Darling).
 - Improved `scipy.stats.bootstrap`: Default method ``'BCa'`` now supports multi-sample statistics. Also, the bootstrap distribution is returned in the result object, and the result object can be passed into the function to add additional resamples or change the confidence interval level and type.
 - Added a ``confidence_interval`` method to the result object returned by `scipy.stats.ttest_1samp` and `scipy.stats.ttest_rel`.
 - Added maximum spacing estimation to `scipy.stats.fit`.
+- Added `scipy.stats.oddsratio` to compute both the conditional and unconditional odds ratio for 2x2 contingency tables and corresponding confidence intervals.
+- Added the Poisson means test ("E-test") as `scipy.stats.poisson_means_test`.
+- Added ``scipy.stats.expectile``, which generalizes the expected value in the same way as quantiles are a generalization of the median.
+- Added new statistical distributions.
+  - Added `scipy.stats.uniform_direction`, a multivariate distribution to sample uniformly from the surface of a hypersphere.
+  - Added `scipy.stats.random_table`, a multivariate distribution to sample uniformly from m x n contingency tables with provided marginals.
+  - Added `scipy.stats.truncpareto`, the truncated Pareto distribution.
 - Improved the ``fit`` method of several distributions.
-  - `scipy.stats.skewnorm` now uses an analytical solution when ``method='mm'``, which also serves a starting guess to improve the performance of ``method='mle'``
+  - `scipy.stats.skewnorm` and `scipy.stats.weibull_min` now use an analytical solution when ``method='mm'``, which also serves a starting guess to improve the performance of ``method='mle'``.
   - `scipy.stats.gumbel_r` and `scipy.stats.gumbel_l`: analytical maximum likelihood estimates have been extended to the cases in which location or scale are fixed by the user.
   - Analytical maximum likelihood estimates have been added for `scipy.stats.powerlaw`.
 - Improved random variate sampling of several distributions.
@@ -97,40 +108,40 @@ network dependence and repeated usage.
   - The ``rvs`` method of `scipy.stats.vonmises` now wraps to the interval ``[-np.pi, np.pi]``
   - Improved the reliability of `scipy.stats.loggamma` `rvs` method for small values of the shape parameter.
 - Improved the speed and/or accuracy of functions of several statistical distributions.
-  - `scipy.stats.skewnorm` methods ``cdf``, ``sf``, ``ppf``, and ``isf`` methods now use the implementations from Boost, improving speed while maintaining accuracy. The calculation of higher order moments is also faster and more accurate.
+  - - Added `scipy.stats.Covariance` for better speed, accuracy, and user control in multivariate normal calculations.
+  - `scipy.stats.skewnorm` methods ``cdf``, ``sf``, ``ppf``, and ``isf`` methods now use the implementations from Boost, improving speed while maintaining accuracy. The calculation of higher-order moments is also faster and more accurate.
   - `scipy.stats.invgauss` methods ``ppf`` and ``isf`` methods now use the implementations from Boost, improving speed and accuracy.
   - `scipy.stats.invweibull` methods ``sf`` and ``isf`` are more accurate for small probability masses.
-  - `scipy.stats.nct` now relies on the implementation from Boost, improving speed and accuracy.
+  - `scipy.stats.nct` and `scipy.stats.ncx2` now rely on the implementations from Boost, improving speed and accuracy.
   - Implemented the ``logpdf`` method of `scipy.stats.vonmises` for reliability in extreme tails.
   - Implemented the ``isf`` method of `scipy.stats.levy` for speed and accuracy.
   - Improved the robustness of `scipy.stats.studentized_range` for large ``df`` by adding an infinite degree-of-freedom approximation.
   - Added a parameter ``lower_limit`` to `stats.multivariate_normal`, allowing the user to change the integration limit from -inf to a desired value.
   - Improved the robustness of ``entropy`` of `scipy.stats.vonmises` for large concentration values
 - Enhanced `scipy.stats.gaussian_kde`.
-  - Added `scipy.stats.gaussian_kde.marginal`, which returns the desired marginal distribution of the original kernel density estimate distribution. 
+  - Added `scipy.stats.gaussian_kde.marginal`, which returns the desired marginal distribution of the original kernel density estimate distribution.
+  - The ``cdf`` method of `scipy.stats.gaussian_kde` now accepts a ``lower_limit`` parameter for integrating the PDF over a rectangular region.
   - Moved calculations for `scipy.stats.gaussian_kde.logpdf` to Cython, improving speed.
+  - The global interpreter lock is released by the ``pdf`` method of `scipy.stats.gaussian_kde` for improved multithreading performance. 
+  - Replaced explicit matrix inversion with Cholesky decomposition for speed and accuracy.
 - Statistical test functions that previously returned plain tuples now return bunches, allowing attributes to be accessed by name. The `scipy.stats` functions `combine_pvalues`, `fisher_exact`, `chi2_contingency`, `median_test` and `mood` have been updated.
 - The result objects returned by statistical test functions now consistently use the attribute names `statistic` and `pvalue`. Old attribute names are allowed for backward compatibility. The `scipy.stats` functions `multiscale_graphcorr`, `anderson_ksamp`, `binomtest`, `crosstab`, `pointbiserialr`, `spearmanr`, `kendalltau` and `weightedtau` have been updated.
-- `scipy.stats.anderson` now returns the parameters of the fitted distribution.
+- `scipy.stats.anderson` now returns the parameters of the fitted distribution in a `scipy.stats._result_classes.FitResult` object.
+- Kolmogorov-Smirnov tests (e.g. `scipy.stats.kstest`) return more information: the location (argmax) at which the statistic is calculated, and the variant of the statistic used.
 - Improved the performance of `scipy.stats.cramervonmises_2samp` and `scipy.stats.ks_2samp` with ``method='exact'``.
-- Added the Poisson means test ("E-test") as `scipy.stats.poisson_means_test`.
+- Improved the performance of `scipy.stats.siegelslopes`.
 - Improved the performance of `stats.hdquantile_sd`
-- Added `scipy.stats.oddsratio` to compute both the conditional and unconditional odds ratio for 2x2 contingency tables and corresponding confidence intervals.
-- Added ``axis``, ``nan_policy``, and masked array support to `stats.jarque_bera`
-- Added `scipy.stats.directional_stats` to compute sample statistics of a directional data whose magnitude are irrelevant.
-- Added the truncated Pareto distribution as `scipy.stats.truncpareto`.
-- Added a tie correction to `scipy.stats.mood`.
-- Added a parameter ``optimization`` to all `scipy.stats.qmc.QMCEngine` subclasses to improve characteristics of the quasi-random variates
-- `scipy.stats.bootstrap`, `scipy.stats.permutation_test`, and `scipy.stats.monte_carlo_test` now automatically detect whether the provided ``statistic`` is vectorized, so passing the ``vectorized`` argument explicitly is no longer required to take advantage of vectorized statistics.
-- Added the ``nan_policy`` optional argument to `stats.rankdata`.
-- Performance of `scipy.stats.binned_statistics_dd` has been improved.
 - Added the ``scramble`` optional argument to `stats.qmc.LatinHypercube`. It replaces ``centered`` which is now deprecated.
-- Added the ``scipy.stats.expectile`` function, which generalizes the expected value in the same way as quantiles are a generalization of the median.
-- Added `scipy.stats.uniform_direction`, a multivariate distribution to sample uniformly from the surface of a hypersphere.
-- Added `scipy.stats.random_table`, a multivariate distribution to sample uniformly from m x n contingency tables with provided marginals.
-- Added `scipy.stats.Covariance` for better speed, accuracy, and user control in multivariate normal calculations.
-
-
+- Added a parameter ``optimization`` to all `scipy.stats.qmc.QMCEngine` subclasses to improve characteristics of the quasi-random variates
+- Added `scipy.stats.directional_stats` to compute sample statistics of n-dimensional directional data.
+- The ``plot`` method of ``scipy.stats._result_classes.FitResult` ` now accepts a ``plot_type`` parameter; the options are ``'hist'`` (histogram, default), ``'qq'`` (Q-Q plot), ``'pp'`` (P-P plot), and ``'cdf'`` (empirical CDF plot).
+- Added tie correction to `scipy.stats.mood`.
+- Added tutorials for resampling methods in `scipy.stats`.
+- `scipy.stats.bootstrap`, `scipy.stats.permutation_test`, and `scipy.stats.monte_carlo_test` now automatically detect whether the provided ``statistic`` is vectorized, so passing the ``vectorized`` argument explicitly is no longer required to take advantage of vectorized statistics.
+- Improved speed of `scipy.stats.permutation_test` for permutation types ``'samples'`` and ``'pairings'``.
+- Improved the performance of `scipy.stats.binned_statistics_dd` for several NumPy statistics, and binned statistics methods now support complex data.
+- Added ``axis``, ``nan_policy``, and masked array support to `stats.jarque_bera`
+- Added the ``nan_policy`` optional argument to `stats.rankdata`.
 
 Deprecated features
 -------------------
