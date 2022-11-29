@@ -74,6 +74,7 @@ network dependence and repeated usage.
 - `scipy.optimize.brute` now coerces non-iterable/single-value `args` into a tuple.
 - `scipy.optimize.least_squares` and `scipy.optimize.curve_fit` now accept `scipy.optimize.Bounds` for bounds constraints.
 - Added a tutorial for `scipy.optimize.milp`.
+- Improved the pretty-printing of `scipy.optimize.OptimizeResult` objects.
 
 ### scipy.signal improvements
 - The new window function `scipy.signal.windows.lanczos` was added to compute a Lanczos window also known as a sinc window.
