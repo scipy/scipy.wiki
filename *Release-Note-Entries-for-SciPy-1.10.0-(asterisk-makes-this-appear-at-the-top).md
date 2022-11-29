@@ -86,7 +86,8 @@ network dependence and repeated usage.
 
 ### scipy.stats improvements
 - Improved `scipy.stats.bootstrap`: Default method ``'BCa'`` now supports multi-sample statistics. Also, the bootstrap distribution is returned in the result object, and the result object can be passed into the function to add additional resamples or change the confidence interval level and type.
-- Added a ``confidence_interval`` method to the result object returned by `scipy.stats.ttest_1samp`.
+- Added a ``confidence_interval`` method to the result object returned by `scipy.stats.ttest_1samp` and `scipy.stats.ttest_rel`.
+- Added maximum spacing estimation to `scipy.stats.fit`.
 - Improved the ``fit`` method of several distributions.
   - `scipy.stats.skewnorm` now uses an analytical solution when ``method='mm'``, which also serves a starting guess to improve the performance of ``method='mle'``
   - `scipy.stats.gumbel_r` and `scipy.stats.gumbel_l`: analytical maximum likelihood estimates have been extended to the cases in which location or scale are fixed by the user.
@@ -98,6 +99,7 @@ network dependence and repeated usage.
 - Improved the speed and/or accuracy of functions of several statistical distributions.
   - `scipy.stats.skewnorm` methods ``cdf``, ``sf``, ``ppf``, and ``isf`` methods now use the implementations from Boost, improving speed while maintaining accuracy. The calculation of higher order moments is also faster and more accurate.
   - `scipy.stats.invgauss` methods ``ppf`` and ``isf`` methods now use the implementations from Boost, improving speed and accuracy.
+  - `scipy.stats.invweibull` methods ``sf`` and ``isf`` are more accurate for small probability masses.
   - `scipy.stats.nct` now relies on the implementation from Boost, improving speed and accuracy.
   - Implemented the ``logpdf`` method of `scipy.stats.vonmises` for reliability in extreme tails.
   - Implemented the ``isf`` method of `scipy.stats.levy` for speed and accuracy.
@@ -125,10 +127,15 @@ network dependence and repeated usage.
 - Added the ``scramble`` optional argument to `stats.qmc.LatinHypercube`. It replaces ``centered`` which is now deprecated.
 - Added the ``scipy.stats.expectile`` function, which generalizes the expected value in the same way as quantiles are a generalization of the median.
 - Added `scipy.stats.uniform_direction`, a multivariate distribution to sample uniformly from the surface of a hypersphere.
+- Added `scipy.stats.random_table`, a multivariate distribution to sample uniformly from m x n contingency tables with provided marginals.
+- Added `scipy.stats.Covariance` for better speed, accuracy, and user control in multivariate normal calculations.
+
+
 
 Deprecated features
 -------------------
 - ``scipy.misc`` module and all the methods in ``misc`` are deprecated in v1.10 and will be completely removed in SciPy v2.0.0. Users are suggested to utilize the ``scipy.datasets`` module instead for the dataset methods.
+- `scipy.stats.qmc.LatinHypercube` parameter ``centered`` has been deprecated. It is replaced by the ``scramble`` argument for more consistency with other QMC engines.
 
 Expired deprecations
 --------------------
