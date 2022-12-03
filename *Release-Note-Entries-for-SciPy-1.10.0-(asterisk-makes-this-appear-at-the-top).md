@@ -85,7 +85,7 @@ network dependence and repeated usage.
 
 ### scipy.special improvements
 - The new function `scipy.special.powm1`, a [ufunc](https://numpy.org/doc/stable/reference/ufuncs.html)
-  with signature ``powm1(x, y)``, computes ``x**y - 1``. The functions avoids the loss of precision
+  with signature ``powm1(x, y)``, computes ``x**y - 1``. The function avoids the loss of precision
   that can result  when ``y`` is close to 0 or when ``x`` is close to 1.
 
 ### scipy.stats improvements
