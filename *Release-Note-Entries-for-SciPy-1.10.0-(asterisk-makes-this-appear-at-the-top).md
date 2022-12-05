@@ -37,16 +37,20 @@ New features
 
 ### scipy.datasets introduction
 
-- A new dedicated datasets submodule moving all the dataset methods from `scipy.misc` has been added.
-- Added `scipy.datasets.face`
-- Added `scipy.datasets.ascent`
-- Added `scipy.datasets.electrocardiogram`
-- The submodule is based on [Pooch](https://www.fatiando.org/pooch/latest/) (an optional dependency for SciPy),
-a Python package to simplify fetching data files. This move will facilitate SciPy to cut the sdist/wheel
-in size by decoupling the data files and moving them out of the SciPy repository, hosting them externally and
+A new dedicated ``datasets`` submodule has been added. The submodule is meant for datasets that are relevant to other SciPy submodules and content (tutorials, examples, tests), as well as contain a curated set of datasets that are of wider interest. As of this release, all the datasets from `scipy.misc` have been added to `scipy.datasets` (and deprecated in `scipy.misc`).
+
+The submodule is based on [Pooch](https://www.fatiando.org/pooch/latest/) (a new optional dependency for SciPy),
+a Python package to simplify fetching data files. This move will, in a next release, facilitate SciPy to trim down the sdist/wheel
+sizes, by decoupling the data files and moving them out of the SciPy repository, hosting them externally and
 downloading them when requested. After downloading the datasets once, the files are cached to avoid
 network dependence and repeated usage.
 
+- Added datasets from ``scipy.misc``: `scipy.datasets.face`, `scipy.datasets.ascent`, `scipy.datasets.electrocardiogram`
+- Added download and caching functionality:
+
+  -  `scipy.datasets.download_all`: a function to download all the `scipy.datasets` associated files at once.
+  - `scipy.datasets.clear_cache`: a simple utility function to clear cached dataset files from the file system.
+  - ``scipy/datasets/_download_all.py`` can be run as a standalone script for packaging purposes to avoid any external dependency at build or test time. This can be used by SciPy packagers (e.g., for Linux distros)  which may have to adhere to rules that forbid downloading sources from external repositories at package build time.
 
 ### scipy.fft improvements
 
