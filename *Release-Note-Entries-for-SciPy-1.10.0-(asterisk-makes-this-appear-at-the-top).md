@@ -85,6 +85,13 @@ network dependence and repeated usage.
 
 ### scipy.sparse improvements
 
+The `scipy.sparse.linalg.lobpcg` algorithm was rewritten, yielding the following improvements:
+- a simple tunable restart potentially increases the attainable accuracy for edge cases,
+- internal postprocessing runs one final exact Rayleigh-Ritz method giving more accurate and orthonormal eigenvectors,
+- output the computed iterate with the smallest max norm of the residual and drop the history of subsequent iterations,
+- remove the check for ``LinearOperator`` format input and thus allow a simple function handle of a callable object as an input,
+- better handling of common user errors with input data, rather than letting the algorithm fail.
+
 ### scipy.spatial improvements
 
 ### scipy.special improvements
