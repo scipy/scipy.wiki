@@ -74,13 +74,15 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 
 - The ``n`` keyword has been removed from ``stats.moments``.
 - The ``alpha`` keyword has been removed from ``stats.interval``.
-- The misspelt ``gilbrat`` distribution has been removed (use ``gibrat``).
-- The deprecated spelling of the ``kulsinski`` distance metric has been removed (use ``kulczynski1``).
-- The ``vertices`` keyword of ``Delauney.qhull`` has been removed (use ``simplices``).
+- The misspelt ``gilbrat`` distribution has been removed (use `scipy.stats.gibrat`).
+- The deprecated spelling of the ``kulsinski`` distance metric has been removed (use `scipy.spatial.distance.kulczynski1`).
+- The ``vertices`` keyword of `scipy.spatial.Delauney.qhull` has been removed (use ``simplices``).
 - The ``residual`` property of ``MaximumFlowResult`` has been removed (use ``flow``).
-- The ``extradoc`` keyword of ``rv_continuous``, ``rv_discrete`` and ``rv_sample`` has been removed.
-- The ``sym_pos`` keyword of ``scipy.linalg.solve`` has been removed.
-- The ``scipy.optimize.minimize`` method now raises an error for ``x0`` with ``x0.ndim > 1``.
+- The ``extradoc`` keyword of `scipy.stats.rv_continuous`, `scipy.stats.rv_discrete` and `scipy.stats.rv_sample` has been removed.
+- The ``sym_pos`` keyword of `scipy.linalg.solve` has been removed.
+- The `scipy.optimize.minimize` function now raises an error for ``x0`` with ``x0.ndim > 1``.
+- In `scipy.stats.mode`, the default value of ``keepdims`` is now False.
+- Support for non-numeric input has been removed from `scipy.stats.mode`
 
 Backwards incompatible changes
 ------------------------------
