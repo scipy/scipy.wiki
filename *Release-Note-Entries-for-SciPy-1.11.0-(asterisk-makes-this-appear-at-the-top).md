@@ -72,12 +72,12 @@ Expired deprecations
 --------------------
 There is an ongoing effort to follow through on long-standing deprecations. The following previously deprecated features are affected:
 
-- The ``n`` keyword has been removed from ``stats.moments``.
-- The ``alpha`` keyword has been removed from ``stats.interval``.
+- The ``n`` keyword has been removed from `scipy.stats.moment`.
+- The ``alpha`` keyword has been removed from `scipy.stats.interval`.
 - The misspelt ``gilbrat`` distribution has been removed (use `scipy.stats.gibrat`).
 - The deprecated spelling of the ``kulsinski`` distance metric has been removed (use `scipy.spatial.distance.kulczynski1`).
 - The ``vertices`` keyword of `scipy.spatial.Delauney.qhull` has been removed (use ``simplices``).
-- The ``residual`` property of ``MaximumFlowResult`` has been removed (use ``flow``).
+- The ``residual`` property of `scipy.sparse.csgraph.maximum_flow` has been removed (use ``flow``).
 - The ``extradoc`` keyword of `scipy.stats.rv_continuous`, `scipy.stats.rv_discrete` and `scipy.stats.rv_sample` has been removed.
 - The ``sym_pos`` keyword of `scipy.linalg.solve` has been removed.
 - The `scipy.optimize.minimize` function now raises an error for ``x0`` with ``x0.ndim > 1``.
