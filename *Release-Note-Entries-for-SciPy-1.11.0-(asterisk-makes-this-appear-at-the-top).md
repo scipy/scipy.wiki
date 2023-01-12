@@ -87,5 +87,7 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 Backwards incompatible changes
 ------------------------------
 
+- The default for the ``legacy`` keyword of `scipy.special.comb` has changed from ``True`` to ``False``, as announced since its introduction.
+
 Other changes
 -------------
