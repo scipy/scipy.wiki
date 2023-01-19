@@ -65,6 +65,8 @@ New features
 
 ### scipy.stats improvements
 
+- Added `scipy.stats.sobol_indices`, a method to compute sensitivity indices of Sobol'.
+
 Deprecated features
 -------------------
 
