@@ -67,6 +67,10 @@ New features
 
 - Added `scipy.stats.sobol_indices`, a method to compute sensitivity indices of Sobol'.
 
+- Added handling of censored data to the `fit` method of univariate continuous
+  distributions for fitting by maximum likelihood estimation.  A new class, `CensoredData`,
+  is added to represent censored data.
+  
 Deprecated features
 -------------------
 
