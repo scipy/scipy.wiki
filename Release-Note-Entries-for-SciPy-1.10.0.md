@@ -170,6 +170,12 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 Backwards incompatible changes
 ------------------------------
 
+Build system related changes
+----------------------------
+
+`scipy.show_config` now contains relevant and detailed information on compilers used and dependencies detected when SciPy was built.
+
+
 Other changes
 -------------
 - `scipy.stats.bootstrap`, `scipy.stats.permutation_test`, and `scipy.stats.monte_carlo_test` now automatically detect whether the provided ``statistic`` is vectorized by looking for an ``axis`` parameter in the signature of ``statistic``. If an ``axis`` parameter is present in ``statistic`` but should not be relied on for vectorized calls, users must pass option ``vectorized==False`` explicitly.
