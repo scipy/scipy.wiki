@@ -74,7 +74,7 @@ New features
 Deprecated features
 -------------------
 
-- The ``full_output`` keyword from `scipy.integrate.nquad` has been deprecated and will be removed in SciPy 1.13.
+- The ``full_output`` keywords of `scipy.integrate.nquad` and `scipy.integrate.quad_vec` have been deprecated and will be removed in SciPy 1.13.
 
 Expired deprecations
 --------------------
