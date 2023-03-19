@@ -42,6 +42,7 @@ New features
 ### scipy.fftpack improvements
 
 ### scipy.integrate improvements
+- Added `scipy.integrate.qmc_quad` for quasi-Monte Carlo integration 
 
 ### scipy.interpolate improvements
 
@@ -67,9 +68,31 @@ New features
 
 - Added `scipy.stats.sobol_indices`, a method to compute sensitivity indices of Sobol'.
 
+- Added `scipy.stats.dunnett`, a function that performs Dunnett's test of the means of multiple experimental groups against the mean of a control group.
+
+- Added `scipy.stats.ecdf` for computing the empirical CDF and complementary CDF (survival function / SF) from uncensored or right-censored data. This function is also useful for survival analysis / Kaplain-Meier estimation.
+
+- Added Filliben's test of whether a sample was not drawn from a hypothesized distribution as ``method='Filliben'`` of `scipy.stats.goodness_of_fit`.
+
+
 - Added handling of censored data to the `fit` method of univariate continuous
   distributions for fitting by maximum likelihood estimation.  A new class, `CensoredData`,
   is added to represent censored data.
+
+- Improvements to the speed and precision of several statistical distributions.
+  - `scipy.stats.dweibull` ``entropy``
+  - `scipy.stats.gengamma` ``entropy``
+  - `scipy.stats.invgamma` ``entropy``
+  - `scipy.stats.gamma` ``entropy``
+  - `scipy.stats.chi` ``entropy``
+  - `scipy.stats.halfnorm` ``cdf``
+  - `scipy.stats.johnsonsu` ``stats``, ``sf``, ``isf``
+  - `scipy.stats.johnsonsb` ``sf``, ``isf``
+  - `scipy.stats.vonmises` ``fit``
+  - `scipy.stats.genlogistic` ``logcdf``, ``sf``, ``isf``
+  - `scipy.stats.t` ``entropy``
+  - `scipy.stats.genhyperbolic` ``cdf`` and ``sf``
+  - Improvements to the entropy calculation of several statistical distributions: 
   
 Deprecated features
 -------------------
