@@ -56,6 +56,15 @@ New features
 
 ### scipy.optimize improvements
 
+- `scipy.optimize.linprog` now passes unrecognized options directly to HiGHS
+
+- `scipy.optimize.root_scalar` now uses Newton's method to be used without providing ``fprime`` and the second method to be used without a second guess.
+
+- `scipy.optimize.lsq_linear` now accepts ``bounds`` arguments of type `scipy.optimize.Bounds`
+
+- `scipy.optimize.minimize` ``method='cobyla'` now supported simple bound constraints
+
+
 ### scipy.signal improvements
 
 ### scipy.sparse improvements
@@ -74,26 +83,28 @@ New features
 
 - Added Filliben's test of whether a sample was not drawn from a hypothesized distribution as ``method='Filliben'`` of `scipy.stats.goodness_of_fit`.
 
-
 - Added handling of censored data to the `fit` method of univariate continuous
   distributions for fitting by maximum likelihood estimation.  A new class, `CensoredData`,
   is added to represent censored data.
 
 - Improvements to the speed and precision of several statistical distributions.
-  - `scipy.stats.dweibull` ``entropy``
-  - `scipy.stats.gengamma` ``entropy``
-  - `scipy.stats.invgamma` ``entropy``
-  - `scipy.stats.gamma` ``entropy``
-  - `scipy.stats.chi` ``entropy``
   - `scipy.stats.halfnorm` ``cdf``
+  - `scipy.stats.betaprime` ``cdf``, ``ppf``
   - `scipy.stats.johnsonsu` ``stats``, ``sf``, ``isf``
   - `scipy.stats.johnsonsb` ``sf``, ``isf``
   - `scipy.stats.vonmises` ``fit``
   - `scipy.stats.genlogistic` ``logcdf``, ``sf``, ``isf``
+  - `scipy.stats.powerlognorm` ``logsf``, ``sf``, ``isf``, ``logpdf``
+  - `scipy.stats.powernorm` ``sf``, ``isf``
   - `scipy.stats.t` ``entropy``
   - `scipy.stats.genhyperbolic` ``cdf`` and ``sf``
-  - Improvements to the entropy calculation of several statistical distributions: 
-  
+  - `scipy.stats.dgamma` ``cdf``, ``sf``, ``ppf``, and ``isf``
+  - Improvements to the entropy calculation of several statistical distributions: `scipy.stats.dweibull`, `scipy.stats.gengamma`, `scipy.stats.invamma`, `scipy.stats.gamma`, `scipy.stats.beta`, `scipy.stats.chi`, `scipy.stats.chi2`, `scipy.stats.genlogistic`, `scipy.stats.truncnorm`, `scipy.stats.nakagami`, `scipy.stats.dgamma`, `scipy.stats.invgauss`, `scipy.stats.f`, 
+
+- Added support for ``axis``, ``nan_policy``, and masked arrays to `scipy.stats.sem`, `scipy.stats.iqr`
+
+- Added the Dirichlet multinomial distribution as `scipy.stats.dirichlet_multinomial`
+
 Deprecated features
 -------------------
 
