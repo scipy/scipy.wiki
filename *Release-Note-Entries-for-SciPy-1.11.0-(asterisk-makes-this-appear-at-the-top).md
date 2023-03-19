@@ -64,6 +64,7 @@ New features
 
 - `scipy.optimize.minimize` ``method='cobyla'` now supported simple bound constraints
 
+- Users can opt into a new callback interface for most methods of `scipy.optimize.minimize`: If the provided callback callable accepts a single keyword argument, ``intermediate_result``, `scipy.optimize.minimize` now passes both the current solution and the optimal value of the objective function to the callback as an instance of `scipy.optimize.OptimizeResult`. It also allows the user to terminate optimization by raising a ``StopIteration`` exception from the callback function. `scipy.optimize.minimize` will return normally, and the latest solution information is provided in the result object. 
 
 ### scipy.signal improvements
 
@@ -81,29 +82,33 @@ New features
 
 - Added `scipy.stats.ecdf` for computing the empirical CDF and complementary CDF (survival function / SF) from uncensored or right-censored data. This function is also useful for survival analysis / Kaplain-Meier estimation.
 
+- Added `scipy.stats.fdr_control` for adjusting p-values to control the false discovery rate of multiple tests
+
 - Added Filliben's test of whether a sample was not drawn from a hypothesized distribution as ``method='Filliben'`` of `scipy.stats.goodness_of_fit`.
 
 - Added handling of censored data to the `fit` method of univariate continuous
   distributions for fitting by maximum likelihood estimation.  A new class, `CensoredData`,
   is added to represent censored data.
 
+- `scipy.stats.anderson_ksamp` now performs a permutation version of the test if the user provides argument ``n_resamples``. The is particularly useful when the p-value would be beyond the range of the tabulated values.
+
 - Improvements to the speed and precision of several statistical distributions.
-  - `scipy.stats.halfnorm` ``cdf``
   - `scipy.stats.betaprime` ``cdf``, ``ppf``
-  - `scipy.stats.johnsonsu` ``stats``, ``sf``, ``isf``
-  - `scipy.stats.johnsonsb` ``sf``, ``isf``
-  - `scipy.stats.vonmises` ``fit``
-  - `scipy.stats.genlogistic` ``logcdf``, ``sf``, ``isf``
-  - `scipy.stats.powerlognorm` ``logsf``, ``sf``, ``isf``, ``logpdf``
-  - `scipy.stats.powernorm` ``sf``, ``isf``
-  - `scipy.stats.t` ``entropy``
+  - `scipy.stats.genlogistic` ``logcdf``
   - `scipy.stats.genhyperbolic` ``cdf`` and ``sf``
-  - `scipy.stats.dgamma` ``cdf``, ``sf``, ``ppf``, and ``isf``
-  - Improvements to the entropy calculation of several statistical distributions: `scipy.stats.dweibull`, `scipy.stats.gengamma`, `scipy.stats.invamma`, `scipy.stats.gamma`, `scipy.stats.beta`, `scipy.stats.chi`, `scipy.stats.chi2`, `scipy.stats.genlogistic`, `scipy.stats.truncnorm`, `scipy.stats.nakagami`, `scipy.stats.dgamma`, `scipy.stats.invgauss`, `scipy.stats.f`, 
+  - `scipy.stats.halfnorm` ``cdf``
+  - `scipy.stats.johnsonsu` ``stats``
+  - `scipy.stats.powerlognorm` ``logsf`` and ``logpdf``
+  - `scipy.stats.dgamma` ``cdf`` and ``ppf``
+- Improvements to the ``sf`` and ``isf`` methods of `scipy.stats.dgamma`, `scipy.stats.genlogistic`, `scipy.stats.gibrat`, `scipy.stats.gompertz`, `scipy.stats.halfnorm`.  `scipy.stats.johnsonsb`, `scipy.stats.johnsonsu`, `scipy.stats.powerlognorm`, `scipy.stats.powernorm`
+  - Improvements to the ``fit`` method of `scipy.stats.lognorm`, `scipy.stats.truncpareto`, and `scipy.stats.vonmises`
+  - Improvements to the ``entropy`` method of several statistical distributions: `scipy.stats.beta`, `scipy.stats.chi`, `scipy.stats.chi2`, `scipy.stats.dweibull`, `scipy.stats.dgamma`, `scipy.stats.f`, `scipy.stats.gamma`, `scipy.stats.gengamma`,  `scipy.stats.genlogistic`, `scipy.stats.invamma`,  `scipy.stats.invgauss`, `scipy.stats.nakagami`, `scipy.stats.t`, and `scipy.stats.truncnorm`. 
 
 - Added support for ``axis``, ``nan_policy``, and masked arrays to `scipy.stats.sem`, `scipy.stats.iqr`
 
 - Added the Dirichlet multinomial distribution as `scipy.stats.dirichlet_multinomial`
+
+- `scipy.stats.multivariate_t` now has a ``cdf`` method for integrating the PDF within rectangular limits of integration
 
 Deprecated features
 -------------------
@@ -124,8 +129,7 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 - The ``extradoc`` keyword of `scipy.stats.rv_continuous`, `scipy.stats.rv_discrete` and `scipy.stats.rv_sample` has been removed.
 - The ``sym_pos`` keyword of `scipy.linalg.solve` has been removed.
 - The `scipy.optimize.minimize` function now raises an error for ``x0`` with ``x0.ndim > 1``.
-- In `scipy.stats.mode`, the default value of ``keepdims`` is now False.
-- Support for non-numeric input has been removed from `scipy.stats.mode`
+- In `scipy.stats.mode`, the default value of ``keepdims`` is now False, and support for non-numeric input has been removed.
 
 Backwards incompatible changes
 ------------------------------
