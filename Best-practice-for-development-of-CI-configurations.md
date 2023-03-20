@@ -1,6 +1,3 @@
-# Best practice for development of CI configuration
----------------------------------------------------
-
 Developing and debugging CI configurations can be trying, and use up a lot of CI resources. These are some guidelines for streamlining work on CI setup.
 
 ## Try and replicate what you do in the job on a local machine
