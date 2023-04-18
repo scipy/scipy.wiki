@@ -115,7 +115,7 @@ Deprecated features
 
 - The ``full_output`` keywords of `scipy.integrate.nquad` and `scipy.integrate.quad_vec` have been deprecated and will be removed in SciPy 1.13.
 - The ``scipy.linalg`` functions ``tri``, ``triu`` & ``tril`` are deprecated and will be removed in SciPy v.1.13. Users are recommended to use the NumPy versions of these functions with identical names.
-- The ``scipy.signal`` functions ``bspline``, ``quadratic & cubic are deprecated and will be removed in SciPy v.1.13. Users are recommended to use ``scipy.interpolate.BSpline`` instead.
+- The ``scipy.signal`` functions ``bspline``, ``quadratic`` & ``cubic`` are deprecated and will be removed in SciPy v.1.13. Users are recommended to use ``scipy.interpolate.BSpline`` instead.
 
 Expired deprecations
 --------------------
