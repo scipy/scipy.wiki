@@ -42,7 +42,8 @@ New features
 ### scipy.fftpack improvements
 
 ### scipy.integrate improvements
-- Added `scipy.integrate.qmc_quad` for quasi-Monte Carlo integration 
+- Added `scipy.integrate.qmc_quad` for quasi-Monte Carlo integration
+- For an even number of points, `scipy.integrate.simpson` now calculates a parabolic segment over the last three points which gives improved accuracy over the previous implementation.
 
 ### scipy.interpolate improvements
 
@@ -116,6 +117,7 @@ Deprecated features
 - The ``full_output`` keywords of `scipy.integrate.nquad` and `scipy.integrate.quad_vec` have been deprecated and will be removed in SciPy 1.13.
 - The ``scipy.linalg`` functions ``tri``, ``triu`` & ``tril`` are deprecated and will be removed in SciPy v.1.13. Users are recommended to use the NumPy versions of these functions with identical names.
 - The ``scipy.signal`` functions ``bspline``, ``quadratic`` & ``cubic`` are deprecated and will be removed in SciPy v.1.13. Users are recommended to use ``scipy.interpolate.BSpline`` instead.
+- The ``even`` keyword of `scipy.integrate.simpson` is deprecated and will be removed in SciPy 1.13.0. Users should leave this as the default as this gives improved accuracy compared to the other methods.
 
 Expired deprecations
 --------------------
