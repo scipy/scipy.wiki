@@ -75,6 +75,8 @@ New features
 
 ### scipy.special improvements
 
+- The factorial functions `factorial`, `factorial2` and `factorialk` were made consistent in their behavior (in terms of dimensionality, errors etc.). Additionally, `factorial2` can now handle arrays with `exact=True`, and `factorialk` can handle arrays at all.
+
 ### scipy.stats improvements
 
 - Added `scipy.stats.sobol_indices`, a method to compute sensitivity indices of Sobol'.
@@ -118,6 +120,7 @@ Deprecated features
 - The ``scipy.linalg`` functions ``tri``, ``triu`` & ``tril`` are deprecated and will be removed in SciPy v.1.13. Users are recommended to use the NumPy versions of these functions with identical names.
 - The ``scipy.signal`` functions ``bspline``, ``quadratic`` & ``cubic`` are deprecated and will be removed in SciPy v.1.13. Users are recommended to use ``scipy.interpolate.BSpline`` instead.
 - The ``even`` keyword of `scipy.integrate.simpson` is deprecated and will be removed in SciPy 1.13.0. Users should leave this as the default as this gives improved accuracy compared to the other methods.
+- Using ``exact=True`` when passing integers in a float array to ``factorial`` is deprecated and will be removed in SciPy 1.13.0.
 
 Expired deprecations
 --------------------
