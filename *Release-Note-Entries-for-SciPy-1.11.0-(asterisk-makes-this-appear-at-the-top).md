@@ -122,6 +122,7 @@ Deprecated features
 - The ``even`` keyword of `scipy.integrate.simpson` is deprecated and will be removed in SciPy 1.13.0. Users should leave this as the default as this gives improved accuracy compared to the other methods.
 - Using ``exact=True`` when passing integers in a float array to ``factorial`` is deprecated and will be removed in SciPy 1.13.0.
 - float128 and object dtypes are deprecated for ``scipy.signal.medfilt`` and ``scipy.signal.order_filter``
+- The functions ``scipy.signal.{lsim2, impulse2, step2}`` had long been deprecated in documentation only. They now raise a DeprecationWarning and will be removed in SciPy 1.13.0
 
 Expired deprecations
 --------------------
