@@ -138,6 +138,7 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 - The ``sym_pos`` keyword of `scipy.linalg.solve` has been removed.
 - The `scipy.optimize.minimize` function now raises an error for ``x0`` with ``x0.ndim > 1``.
 - In `scipy.stats.mode`, the default value of ``keepdims`` is now False, and support for non-numeric input has been removed.
+- The function ``scipy.signal.lsim`` does not support non-uniform time steps anymore.
 
 Backwards incompatible changes
 ------------------------------
