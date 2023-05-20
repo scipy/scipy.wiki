@@ -123,6 +123,7 @@ Deprecated features
 - Using ``exact=True`` when passing integers in a float array to ``factorial`` is deprecated and will be removed in SciPy 1.13.0.
 - float128 and object dtypes are deprecated for ``scipy.signal.medfilt`` and ``scipy.signal.order_filter``
 - The functions ``scipy.signal.{lsim2, impulse2, step2}`` had long been deprecated in documentation only. They now raise a DeprecationWarning and will be removed in SciPy 1.13.0
+- Importing window functions directly from ``scipy.window`` has been soft deprecated since SciPy 1.1.0. They now raise a DeprecationWarning and will be removed in SciPy 1.13.0. Users should instead import them from ``scipy.signal.window`` or use the convenience function ``scipy.signal.get_window``.
 
 Expired deprecations
 --------------------
