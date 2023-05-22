@@ -51,6 +51,9 @@ New features
 
 ### scipy.linalg improvements
 
+ - `scipy.linalg.det` is improved and now accepts nD-arrays.
+ - `scipy.linalg.lu` is improved and now accepts nD-arrays. With the new ``matrix_p`` switch the output permutation argument can be 1D ``(n,)`` permutation index instead of the full ``(n, n)`` array.
+
 ### scipy.misc improvements
 
 ### scipy.ndimage improvements
