@@ -73,7 +73,7 @@ Expired deprecations
 --------------------
 There is an ongoing effort to follow through on long-standing deprecations. The following previously deprecated features are affected:
 
-- The ``centered`` keywords of `stats.qmc.LatinHypercube` has been removed. Use ``scrambled=False`` instead of ``centered=True`.
+- The ``centered`` keywords of `stats.qmc.LatinHypercube` has been removed. Use ``scrambled=False`` instead of ``centered=True``.
 
 
 Backwards incompatible changes
