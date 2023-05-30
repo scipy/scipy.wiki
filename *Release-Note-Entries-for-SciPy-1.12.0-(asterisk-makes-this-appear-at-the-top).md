@@ -68,6 +68,8 @@ New features
 Deprecated features
 -------------------
 
+- ``scipy.signal.cmplx_sort`` has been deprecated and will be removed in SciPy 1.14. A replacement you can use is provided in the deprecation message.
+
 
 Expired deprecations
 --------------------
