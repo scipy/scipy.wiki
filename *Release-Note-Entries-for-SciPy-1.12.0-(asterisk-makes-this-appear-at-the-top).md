@@ -54,10 +54,11 @@ New features
 ### scipy.ndimage improvements
 
 ### scipy.optimize improvements
-
+- `scipy.optimize.nnls` is rewritten in Python and now implements the, so-called, ``fnnls`` or fast nnls.
 ### scipy.signal improvements
 
 ### scipy.sparse improvements
+- Sparse.linalg iterative solvers `sparse.linalg.cg`, `sparse.linalg.cgs`, `sparse.linalg.bicg`, `sparse.linalg.bicgstab`, `sparse.linalg.gmres`, and `sparse.linalg.qmr` are rewritten in Python.
 
 ### scipy.spatial improvements
 
