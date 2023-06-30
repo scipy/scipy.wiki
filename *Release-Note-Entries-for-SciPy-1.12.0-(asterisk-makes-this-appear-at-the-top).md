@@ -71,6 +71,7 @@ Deprecated features
 
 - ``scipy.signal.cmplx_sort`` has been deprecated and will be removed in SciPy 1.14. A replacement you can use is provided in the deprecation message.
 - Values the the argument ``initial`` of ``scipy.integrate.cumulative_trapezoid`` other than 0 and None are now deprecated.
+- ``scipy.stats.rvs_ratio_uniforms`` is deprecated in favour of ``scipy.stats.sampling.RatioUniforms``.
 
 
 Expired deprecations
