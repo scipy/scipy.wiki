@@ -61,6 +61,7 @@ New features
 - Sparse.linalg iterative solvers `sparse.linalg.cg`, `sparse.linalg.cgs`, `sparse.linalg.bicg`, `sparse.linalg.bicgstab`, `sparse.linalg.gmres`, and `sparse.linalg.qmr` are rewritten in Python.
 
 ### scipy.spatial improvements
+- Two new methods were implemented for `spatial.transform.Rotation`: `__pow__` to raise a rotation to integer or fractional power and `approx_equal` to check if two rotations are approximately equal.
 
 ### scipy.special improvements
 
