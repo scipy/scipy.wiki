@@ -56,6 +56,7 @@ New features
 ### scipy.optimize improvements
 - `scipy.optimize.nnls` is rewritten in Python and now implements the, so-called, ``fnnls`` or fast nnls.
 - The result object of `scipy.optimize.root` and `scipy.optimize.root_scalar` now reports the method used.
+- The callback method of `scipy.optimize.differential_evolution` can now be passed more detailed information via the `intermediate_results` keyword parameter.
 
 ### scipy.signal improvements
 
