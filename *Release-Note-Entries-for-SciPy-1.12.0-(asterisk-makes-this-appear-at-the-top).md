@@ -55,6 +55,8 @@ New features
 
 ### scipy.optimize improvements
 - `scipy.optimize.nnls` is rewritten in Python and now implements the, so-called, ``fnnls`` or fast nnls.
+- The result object of `scipy.optimize.root` and `scipy.optimize.root_scalar` now reports the method used.
+
 ### scipy.signal improvements
 
 ### scipy.sparse improvements
@@ -66,7 +68,20 @@ New features
 
 ### scipy.special improvements
 
-### scipy.stats improvements
+### scipy.stats improvements (REMOVE BEFORE RELEASE: last updated 9/10/2023)
+- Added `scipy.stats.quantile_test`, a nonparametric test of whether a hypothesized value is the quantile associated with a specified probability. The `confidence_interval` method of the result object gives a confidence interval of the quantile.
+- `scipy.stats.wasserstein_distance` now computes the Wasserstein distance in the multidimensional case.
+- `scipy.stats.sampling.FastGeneratorInversion` provides a convenient interface to fast random sampling via numerical inversion of distribution CDFs.
+- `scipy.stats.geometric_discrepancy` adds geometric/topological discrepancy metrics for random samples.
+- `scipy.stats.multivariate_normal` now has a ``fit`` method for fitting distribution parameters to data via maximum likelihood estimation.
+- `scipy.stats.bws_test` performs the Baumgartner-Weiss-Schindler test of whether two-samples were drawn from the same distribution.
+- `scipy.stats.jf_skew_t` implements the Jones and Faddy skew-t distribution.
+- `scipy.stats.anderson_ksamp` now supports a permutation version of the test using the ``method`` parameter.
+- `scipy.stats.halcauchy.fit`, `scipy.stats.halflogistic.fit`, `scipy.stats.halfnorm.fit` are faster and more accurate.
+- `scipy.stats.beta.entropy` accuracy has been improved for extreme values of distribution parameters.
+- The accuracy of ``sf`` and/or ``isf`` methods have been improved for several distributions: `scipy.stats.burr`, `scipy.stats.hypsecant`, `scipy.stats.kappa3`, `scipy.stats.loglaplace`, `scipy.stats.lognorm`, `scipy.stats.lomax`, and `scipy.stats.pareto`.
+
+
 
 Deprecated features
 -------------------
