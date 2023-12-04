@@ -69,7 +69,7 @@ New features
 - A new representation for `spatial.transform.Rotation` called Davenport angles is available through `from_davenport` and `as_davenport` methods.
 
 ### scipy.special improvements
-- Added `scipy.special.stirling2` for computation of Stirling numbers of the second kind.
+- Added `scipy.special.stirling2` for computation of Stirling numbers of the second kind. Both exact calculation and an asymptotic approximation (the default) are supported via `exact=True` and `exact=False` (the default) respectively.   
 
 ### scipy.stats improvements (REMOVE BEFORE RELEASE: last updated 9/10/2023)
 - Added `scipy.stats.quantile_test`, a nonparametric test of whether a hypothesized value is the quantile associated with a specified probability. The `confidence_interval` method of the result object gives a confidence interval of the quantile.
