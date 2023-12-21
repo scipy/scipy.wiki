@@ -44,6 +44,7 @@ New features
 ### scipy.integrate improvements
 
 ### scipy.interpolate improvements
+- The modified Modified Akima Interpolation has been added to `interpolate.Akima1DInterpolator`
 
 ### scipy.io improvements
 
