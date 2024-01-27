@@ -65,7 +65,7 @@ New features
 
 
 ### scipy.special improvements
-
+All Fortran code, namely, ``AMOS``, ``specfun``, and ``cdflib`` libraries that majority of special functions depends on, is ported to Cython/C.
 
 ### scipy.stats improvements 
 
