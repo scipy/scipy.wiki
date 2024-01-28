@@ -65,7 +65,8 @@ New features
 
 
 ### scipy.special improvements
-All Fortran code, namely, ``AMOS``, ``specfun``, and ``cdflib`` libraries that majority of special functions depends on, is ported to Cython/C.
+- All Fortran code, namely, ``AMOS``, ``specfun``, and ``cdflib`` libraries that majority of special functions depends on, is ported to Cython/C.
+- The function ``factorialk`` now also supports faster, approximate calculation using ``exact=False``.
 
 ### scipy.stats improvements 
 
