@@ -45,6 +45,8 @@ New features
 
 ### scipy.interpolate improvements
 - The modified Modified Akima Interpolation has been added to `interpolate.Akima1DInterpolator`
+- ``RegularGridInterpolator`` gained the functionality to compute derivative in place. For instance, ``RegularGridInterolator((x, y), values, method="cubic")(xi, nu=(1, 1))`` evaluates the mixed second derivative, :math:`\partial^2 / \partial x \partial y` at ``xi``. 
+- Performance characteristics of tensor-product spline methods of ``RegularGridInterpolator`` have been changed: evaluations should be significantly faster, while construction might be slower. If you experience issues with construction times, you may need to experiment with optional keyword arguments ``solver`` and ``solver_args``. Previous behavior (fast construction, slow evaluations) can be obtained via ``"*_legacy"`` methods: ``method="cubic_legacy"`` is exactly equivalent to ``method="cubic"`` in previous releases. See gh-19633 for details.
 
 ### scipy.io improvements
 
