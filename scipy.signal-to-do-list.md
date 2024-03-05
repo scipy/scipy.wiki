@@ -74,10 +74,9 @@
     - [ ] Speed up by implicitly using `convolve(method='auto')`
         - Would benefit from `fftconvolve` `axis=` argument but doesn't require it
         - https://github.com/scipy/scipy/pull/2529#issuecomment-39650946
-    - [ ] Add other continuous wavelet functions?
-- `morlet`
-    - [ ] Make a version compatible with `cwt`?  http://dsp.stackexchange.com/q/15358/29
-</s> wavelets are deprecated in SciPy 1.12
+    - [ ] Add other continuous wavelet functions?</s>
+- <s>`morlet`
+    - [ ] Make a version compatible with `cwt`?  http://dsp.stackexchange.com/q/15358/29 </s> wavelets are deprecated in SciPy 1.12
 - Window functions:
     - `chebwin`
         - [ ] Change to frequency domain normalization so center bump is 1 instead of spikes https://github.com/scipy/scipy/issues/2221
