@@ -62,6 +62,7 @@ New features
 ### scipy.signal improvements
 
 ### scipy.sparse improvements
+- Experimental support has been added for ``pydata/sparse`` array inputs to `scipy.sparse.csgraph`.
 
 ### scipy.spatial improvements
 
