@@ -27,6 +27,7 @@ For running on PyPy, PyPy3 >= X.X and NumPy >=1.X.X are required.
 
 Highlights of this release
 --------------------------
+- Interactive examples have been added to the documentation, allowing users to run the examples locally on embedded Jupyterlite notebooks in their browser.
 
 New features
 ------------
