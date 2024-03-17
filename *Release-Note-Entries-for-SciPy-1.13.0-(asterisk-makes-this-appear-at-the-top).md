@@ -74,7 +74,7 @@ New features
 - The function ``factorialk`` now also supports faster, approximate calculation using ``exact=False``.
 
 ### scipy.stats improvements
-- `scipy.stats.wasserstein_distance_nd` was introduced to compute the Wasserstei-1 distance between two N-D discrete distributions.
+- `scipy.stats.wasserstein_distance_nd` was introduced to compute the Wasserstein-1 distance between two N-D discrete distributions.
 - Vectorized calculations with `scipy.stats.wilcoxon`, `scipy.stats.mannwhitneyu`, and `scipy.stats.rankdata` are faster.
 - The `method` parameter of `scipy.stats.wilcoxon` and `scipy.stats.mannwhitneyu` now accepts instances of `scipy.stats.PermutationMethod` for computing exact p-values in the presents of ties.
 - `scipy.stats.boxcox_normmax` now accepts `ymax` parameter, which allows users to specify the maximum allowable magnitude of the transformed data when ``method='mle'``.
