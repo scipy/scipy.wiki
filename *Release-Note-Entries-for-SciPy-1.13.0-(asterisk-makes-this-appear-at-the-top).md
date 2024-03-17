@@ -43,6 +43,7 @@ New features
 ### scipy.fftpack improvements
 
 ### scipy.integrate improvements
+- The `terminal` attribute of event functions passed to `scipy.integrate.solve_ivp` may now be a positive integer: integration stops after `terminal` events have occurred.
 
 ### scipy.interpolate improvements
 - The modified Modified Akima Interpolation has been added to `interpolate.Akima1DInterpolator`
