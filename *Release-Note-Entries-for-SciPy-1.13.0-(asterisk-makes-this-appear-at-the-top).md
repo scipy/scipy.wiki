@@ -77,12 +77,12 @@ New features
 - `scipy.stats.wasserstein_distance_nd` was introduced to compute the Wasserstei-1 distance between two N-D discrete distributions.
 - Vectorized calculations with `scipy.stats.wilcoxon`, `scipy.stats.mannwhitneyu`, and `scipy.stats.rankdata` are faster.
 - The `method` parameter of `scipy.stats.wilcoxon` and `scipy.stats.mannwhitneyu` now accepts instances of `scipy.stats.PermutationMethod` for computing exact p-values in the presents of ties.
-- `scipy.stats.boxcox_normmax` now accepts `ymax` parameter, which allows users to specify the maximum allowable magnitude of the transformed data.
+- `scipy.stats.boxcox_normmax` now accepts `ymax` parameter, which allows users to specify the maximum allowable magnitude of the transformed data when ``method='mle'``.
 - `scipy.stats.loglaplace.fit` is faster and more reliable.
 - `scipy.stats.gamma.fit` with ``method='mm'`` is faster and more reliable.
 - Moment calculations of `scipy.stats.powerlaw` are faster and more accurate.
 - The `statistic` parameter of `scipy.stats.goodness_of_fit` now accepts custom callables.
-- Support for `axis`, `keepdims`, and `nan_policy` keyword arguments has been added or improved for the following functions: `scipy.stats.f_oneway`, `scipy.stats.alexandergovern`, and `scipy.stats.mood`.
+- Support for `axis`, `keepdims`, and `nan_policy` keyword arguments has been added or improved for the following functions: `scipy.stats.f_oneway`, `scipy.stats.alexandergovern`, scipy.stats.shapiro`, `scipy.stats.normaltest`, scipy.stats.skewtest`, scipy.stats.kurtosistest`, scipy.stats.friedmanchisquare`, scipy.stats.brunnermunzel`, and `scipy.stats.mood`.
 
 Deprecated features
 -------------------
