@@ -1,11 +1,11 @@
-- Document filter representations (maybe in [signal.rst](http://docs.scipy.org/doc/scipy-dev/reference/tutorial/signal.html#filter-design)?  or else in individual function docstrings and link to each other) https://github.com/scipy/scipy/issues/3754
+- Document filter representations (maybe in [signal.rst](http://docs.scipy.org/doc/scipy-dev/reference/tutorial/signal.html#filter-design)?  or else in individual function docstrings and link to each other) ~~https://github.com/scipy/scipy/issues/3754~~
     - [x] `tf` (added to [tf2zpk](http://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.tf2zpk.html) *Notes*)
     - [ ] `zpk`
     - [ ] `ss`
     - [ ] `sos`
 - `zpk2sos`:
     - [ ] Optimal pairing of poles and zeros to maximize SNR
-        - Is this different for analog vs digital? https://github.com/scipy/scipy/pull/3717#issuecomment-46430634
+        - Is this different for analog vs digital? ~~https://github.com/scipy/scipy/pull/3717#issuecomment-46430634~~
     - [ ] Add `order={'up', 'down'}` argument to reverse section order
     - [ ] Add `zeroflag={True, False}` argument for pairing real zeros
     - [ ] Add `scale={None, 'inf', 'two'}` argument to output section scaling vector and optimization
@@ -54,21 +54,21 @@
     - [x] All 3 normalizations
     - [x] Higher orders than 25
     - https://gist.github.com/endolith/3f74c4ec9ea623812cca
-    - https://github.com/scipy/scipy/issues/3763
+    - ~~https://github.com/scipy/scipy/issues/3763~~
     - [x] Modify `besselap`
-    - [x] Modify `bessel` https://github.com/scipy/scipy/pull/5279
+    - [x] ~~Modify `bessel` https://github.com/scipy/scipy/pull/5279~~
     - [ ] Add example of time-domain filtering of digital signal?
 - `_zpklp2hp`, etc
     - [ ] Make public versions of these functions, or somehow combine with existing ones
-    - https://github.com/scipy/scipy/pull/3085 (used private functions for now)
+    - ~~https://github.com/scipy/scipy/pull/3085~~ (used private functions for now)
     - https://github.com/scipy/scipy/issues/3259 (maybe needs new API)
 - `fftconvolve`
     - [ ] `axis=` parameter (copy from nitime)
-    - https://github.com/scipy/scipy/issues/3525
+    - ~~https://github.com/scipy/scipy/issues/3525~~
 - `convolve` and `correlate`
     - [ ] Speed up by calling `fftconvolve`
         - new parameter `method={'fft', 'direct', 'auto'}`
-        - https://github.com/scipy/scipy/issues/2651
+        - ~~https://github.com/scipy/scipy/issues/2651~~
     - [ ] `axis=` parameter (requires C changes?  or could be hacked in as a `for` loop)
 - <s>`cwt`
     - [ ] Speed up by implicitly using `convolve(method='auto')`
@@ -79,13 +79,13 @@
     - [ ] Make a version compatible with `cwt`?  http://dsp.stackexchange.com/q/15358/29 </s> wavelets are deprecated in SciPy 1.12
 - Window functions:
     - `chebwin`
-        - [ ] Change to frequency domain normalization so center bump is 1 instead of spikes https://github.com/scipy/scipy/issues/2221
+        - [ ] Change to frequency domain normalization so center bump is 1 instead of spikes ~~https://github.com/scipy/scipy/issues/2221~~
         - [ ] use DCT to be faster?
     - `taylor`
         - [ ] Implement `taylor` window which is `chebwin` minus the time-domain impulses. http://www.mathworks.com/help/signal/ref/taylorwin.html
         - "The Taylor distribution avoids edge discontinuities, so Taylor window sidelobes decrease monotonically. Taylor window coefficients are not normalized. Taylor windows are typically used in radar applications, such as weighting synthetic aperature radar images and antenna design."
     - `slepian`
-        - [ ] Fix normalization https://github.com/scipy/scipy/issues/2221
+        - [ ] ~~Fix normalization https://github.com/scipy/scipy/issues/2221~~
         - [ ] Confirm correctness
     - [ ] `exact_blackman` http://zone.ni.com/reference/en-XX/help/372058H-01/rfsapropref/pnirfsa_spectrum.fftwindowtype/
     - [ ] `general_blackman` http://en.wikipedia.org/wiki/Window_function#Blackman_windows
@@ -100,7 +100,7 @@
 - `dct`
     - [ ] implement all 8 types and therefore odd-order DFT sizes?  http://en.wikipedia.org/wiki/Discrete_cosine_transform#DCT_V-VIII
         - This could be used in chebwin, for instance
-    - [ ] handle integer input better https://github.com/scipy/scipy/pull/2776
+    - [ ] ~~handle integer input better https://github.com/scipy/scipy/pull/2776~~
         - [ ] Needs unit tests
 - biquad cookbook functions
     - [ ] Add all the types
@@ -108,7 +108,7 @@
     - [ ] Combine them where possible (`btype={'low', 'high'}`, etc)
 - `lti`
     - [ ] Printable representation of transfer functions?
-    - [ ] Discrete-time systems (https://github.com/scipy/scipy/issues/2912, https://github.com/scipy/scipy/pull/4881)
+    - [ ] Discrete-time systems (~~https://github.com/scipy/scipy/issues/2912~~, ~~https://github.com/scipy/scipy/pull/4881~~)
 - `decimate`
     - [ ] use `sosfilt` instead of `lfilter`
     - [ ] Polyphase FIR implementation to save processing time
@@ -116,7 +116,7 @@
     - [ ] Add band-limited square generation?
     - https://gist.github.com/endolith/407991
     - https://github.com/scipy/scipy/pull/314#issuecomment-8626412
-- `stft` and `istft`
+- [x] `stft` and `istft` → superseded by [ShortTimeFFT](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.ShortTimeFFT.html)
     - [ ] Add functions and docs
     - http://stackoverflow.com/q/2459295/125507
     - `stft(x, f, w, h)`
