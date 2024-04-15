@@ -59,6 +59,7 @@ New features
 ### scipy.signal improvements
 
 ### scipy.sparse improvements
+- A special case has been added to handle multiplying a `dia_array` by a scalar, which avoids a potentially costly conversion to CSR format.
 
 ### scipy.spatial improvements
 
