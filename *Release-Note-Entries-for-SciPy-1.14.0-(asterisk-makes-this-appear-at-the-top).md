@@ -62,6 +62,7 @@ New features
 - A special case has been added to handle multiplying a `dia_array` by a scalar, which avoids a potentially costly conversion to CSR format.
 
 ### scipy.spatial improvements
+- `Rotation` supports an alternative "scalar-first" convention of quaternion components order. It is available via the keyword argument `scalar_first=False` of `from_quat` and `as_quat` methods.
 
 ### scipy.special improvements
 
