@@ -85,3 +85,4 @@ Backwards incompatible changes
 Other changes
 -------------
 
+SciPy now uses C17 as the C standard to build with, instead of C99. The C++ standard remains C++17.
