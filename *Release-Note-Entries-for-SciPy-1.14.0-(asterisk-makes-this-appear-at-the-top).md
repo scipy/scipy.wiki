@@ -77,6 +77,11 @@ Expired deprecations
 --------------------
 There is an ongoing effort to follow through on long-standing deprecations. The following previously deprecated features are affected:
 
+- Several previously deprecated methods for sparse arrays were removed: ``asfptype``, ``getrow``,
+``getcol``, ``get_shape``, ``getmaxprint``, ``set_shape``,
+``getnnz``, and getformat. Additionally, the ``.A`` and ``.H``
+attributes were removed.
+
 
 Backwards incompatible changes
 ------------------------------
