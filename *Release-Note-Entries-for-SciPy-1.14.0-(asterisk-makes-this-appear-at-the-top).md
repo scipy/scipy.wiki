@@ -81,6 +81,16 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 ``getcol``, ``get_shape``, ``getmaxprint``, ``set_shape``,
 ``getnnz``, and getformat. Additionally, the ``.A`` and ``.H``
 attributes were removed.
+- ``scipy.integrate.{simps,trapz,cumtrapz}`` have been removed in favour of ``simpson``, ``trapezoid``, and ``cumulative_trapezoid``
+- The tol argument of ``scipy.sparse.linalg.{bcg,bicstab,cg,cgs,gcrotmk,gmres,lgmres,minres,qmr,tfqmr}``
+has been removed in favour of ``rtol``. Furthermore, the default value of ``atol`` for these functions has changed to ``0.0``.
+- The ``restrt`` argument of `scipy.sparse.linalg.gmres` has been removed in favour of ``restart``.
+- Coinciding with changes to function signatures (e.g. removal of a
+deprecated keyword), we are deprecating positional use of keyword arguments
+for the affected functions, which will now raise an.
+Affected functions are:
+
+    - sparse.linalg.{bicg, bicgstab, cg, cgs, gcrotmk, gmres, lgmres, minres, qmr, tfqmr}
 
 
 Backwards incompatible changes
