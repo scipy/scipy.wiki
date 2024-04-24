@@ -28,7 +28,7 @@
 - `lfilter`
     - [ ] actually `lfilter` could be smarter about exact zeros *anywhere* in a transfer function and save time by not computing them?
 - `filtfilt`
-    - [ ] Make it do forward-reverse sos filtering, or make a new function for this `sosfiltfilt`?
+    - [x] Make it do forward-reverse sos filtering, or make a new function for this `sosfiltfilt`? → [sosfiltfilt](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfiltfilt.html)
 - `sos2tf`
     - [ ] Should strip trailing zeros? https://github.com/scipy/scipy/pull/3717#issuecomment-45822044
 - `tf2zpk`:
@@ -62,28 +62,15 @@
     - [ ] Make public versions of these functions, or somehow combine with existing ones
     - ~~https://github.com/scipy/scipy/pull/3085~~ (used private functions for now)
     - https://github.com/scipy/scipy/issues/3259 (maybe needs new API)
-- `fftconvolve`
-    - [ ] `axis=` parameter (copy from nitime)
-    - ~~https://github.com/scipy/scipy/issues/3525~~
 - `convolve` and `correlate`
-    - [ ] Speed up by calling `fftconvolve`
+    - [x] Speed up by calling `fftconvolve`
         - new parameter `method={'fft', 'direct', 'auto'}`
         - ~~https://github.com/scipy/scipy/issues/2651~~
     - [ ] `axis=` parameter (requires C changes?  or could be hacked in as a `for` loop)
-- <s>`cwt`
-    - [ ] Speed up by implicitly using `convolve(method='auto')`
-        - Would benefit from `fftconvolve` `axis=` argument but doesn't require it
-        - https://github.com/scipy/scipy/pull/2529#issuecomment-39650946
-    - [ ] Add other continuous wavelet functions?</s>
-- <s>`morlet`
-    - [ ] Make a version compatible with `cwt`?  http://dsp.stackexchange.com/q/15358/29 </s> wavelets are deprecated in SciPy 1.12
 - Window functions:
     - `chebwin`
         - [ ] Change to frequency domain normalization so center bump is 1 instead of spikes ~~https://github.com/scipy/scipy/issues/2221~~
         - [ ] use DCT to be faster?
-    - `taylor`
-        - [ ] Implement `taylor` window which is `chebwin` minus the time-domain impulses. http://www.mathworks.com/help/signal/ref/taylorwin.html
-        - "The Taylor distribution avoids edge discontinuities, so Taylor window sidelobes decrease monotonically. Taylor window coefficients are not normalized. Taylor windows are typically used in radar applications, such as weighting synthetic aperature radar images and antenna design."
     - `slepian`
         - [ ] ~~Fix normalization https://github.com/scipy/scipy/issues/2221~~
         - [ ] Confirm correctness
@@ -92,9 +79,6 @@
         - or add a `a=0.16` parameter to the existing `blackman`
     - `blackmanharris`
         - [ ] add 7-term version or n-term? http://zone.ni.com/reference/en-XX/help/372058H-01/rfsapropref/pnirfsa_spectrum.fftwindowtype/
-- `chirp`
-    - [ ] Add example
-    - [ ] Clarify frequency
 - `buttord` etc
     - [ ] Double check all 16 cases to see that frequency tightness is on correct side https://github.com/scipy/scipy/issues/3219#issuecomment-33168829
 - `dct`
@@ -110,16 +94,5 @@
     - [ ] Printable representation of transfer functions?
     - [ ] Discrete-time systems (~~https://github.com/scipy/scipy/issues/2912~~, ~~https://github.com/scipy/scipy/pull/4881~~)
 - `decimate`
-    - [ ] use `sosfilt` instead of `lfilter`
-    - [ ] Polyphase FIR implementation to save processing time
-- `blsquare`
-    - [ ] Add band-limited square generation?
-    - https://gist.github.com/endolith/407991
-    - https://github.com/scipy/scipy/pull/314#issuecomment-8626412
-- [x] `stft` and `istft` → superseded by [ShortTimeFFT](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.ShortTimeFFT.html)
-    - [ ] Add functions and docs
-    - http://stackoverflow.com/q/2459295/125507
-    - `stft(x, f, w, h)`
-    - `istft(X, f, w, h)`
-    - `x` = signal, `X` = STFT array, `f` = FFT size, `w` = window type/length, `h` = hop size/overlap
-    - [librosa.core.stft](https://github.com/bmcfee/librosa/blob/master/librosa/core.py) looks pretty good, actually, and under BSD-like license
+    - [ ] use `sosfiltfilt` instead of `lfilter` (partly implemented by parameter `zero_phase`)
+    - [x] Polyphase FIR implementation to save processing time
