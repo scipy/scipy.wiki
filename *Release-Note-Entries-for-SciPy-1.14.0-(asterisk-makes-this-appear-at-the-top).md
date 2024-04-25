@@ -28,6 +28,8 @@ For running on PyPy, PyPy3 >= X.X and NumPy >=1.X.X are required.
 Highlights of this release
 --------------------------
 
+- SciPy now supports the new Accelerate library introduced in macOS 13.3,
+  and has wheels built against Accelerate for macOS >=14.
 
 New features
 ------------
@@ -103,3 +105,5 @@ Other changes
 -------------
 
 SciPy now uses C17 as the C standard to build with, instead of C99. The C++ standard remains C++17.
+
+macOS Accelerate, which got a major upgrade in macOS 13.3, is now supported. This results in significant performance improvements for linear algebra operations, as well as smaller binary wheels.
