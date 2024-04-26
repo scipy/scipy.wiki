@@ -88,6 +88,7 @@ attributes were removed.
 has been removed in favour of ``rtol``. Furthermore, the default value of ``atol`` for these functions has changed to ``0.0``.
 - The ``restrt`` argument of `scipy.sparse.linalg.gmres` has been removed in favour of ``restart``.
 - The ``initial_lexsort`` argument of `scipy.stats.kendalltau` has been removed.
+- The ``cond`` and ``rcond`` arguments of `scipy.linalg.pinv` have been removed.
 - Coinciding with changes to function signatures (e.g. removal of a
 deprecated keyword), we are deprecating positional use of keyword arguments
 for the affected functions, which will now raise an error.
@@ -95,6 +96,7 @@ Affected functions are:
 
     - ``sparse.linalg.{bicg, bicgstab, cg, cgs, gcrotmk, gmres, lgmres, minres, qmr, tfqmr}``
     - ``stats.kendalltau``
+    - ``linalg.pinv``
 
 
 Backwards incompatible changes
