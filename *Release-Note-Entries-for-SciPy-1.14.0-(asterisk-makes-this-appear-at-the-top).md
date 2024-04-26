@@ -90,6 +90,7 @@ has been removed in favour of ``rtol``. Furthermore, the default value of ``atol
 - The ``initial_lexsort`` argument of `scipy.stats.kendalltau` has been removed.
 - The ``cond`` and ``rcond`` arguments of `scipy.linalg.pinv` have been removed.
 - The ``even`` argument of `scipy.integrate.simpson` has been removed.
+- The ``turbo`` and ``eigvals`` kwargs from ``scipy.linalg.{eigh,eigvalsh}`` have been removed
 - Coinciding with changes to function signatures (e.g. removal of a
 deprecated keyword), we are deprecating positional use of keyword arguments
 for the affected functions, which will now raise an error.
@@ -99,6 +100,7 @@ Affected functions are:
     - ``stats.kendalltau``
     - ``linalg.pinv``
     - ``integrate.simpson``
+    - ``linalg.{eigh,eigvalsh}``
 
 
 Backwards incompatible changes
