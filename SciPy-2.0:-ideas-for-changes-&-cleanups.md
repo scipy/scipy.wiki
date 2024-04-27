@@ -12,6 +12,7 @@ Larger items:
 - API redesign of the statistical distribution.
 - Orthography choice for parameters named lambda.
 - Orthography choice for seeding. `rng, seed, random_state`, etc.
+- Remove `scipy.fftpack`??
 
 
 Individual APIs that are clumsy, bad practice, or would need backwards incompatible changes for some reason and we'd prefer not to have in a minor release:
