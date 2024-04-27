@@ -57,6 +57,7 @@ New features
 ### scipy.ndimage improvements
 
 ### scipy.optimize improvements
+ - `scipy.optimize.HessianUpdateStrategy` now also accepts square arrays for ``init_scale``.
 
 ### scipy.signal improvements
 
