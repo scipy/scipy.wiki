@@ -29,7 +29,10 @@ Highlights of this release
 --------------------------
 
 - SciPy now supports the new Accelerate library introduced in macOS 13.3,
-  and has wheels built against Accelerate for macOS >=14.
+  and has wheels built against Accelerate for macOS >=14 resulting in
+  significant performance improvements for many linear algebra operations.
+- Added the COnstrained Optimization BY Quadratic Optimization algorithm
+  as `scipy.optimize.minimize(method='cobyqa')`.
 
 New features
 ------------
