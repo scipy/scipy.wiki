@@ -31,7 +31,7 @@ Highlights of this release
 - SciPy now supports the new Accelerate library introduced in macOS 13.3,
   and has wheels built against Accelerate for macOS >=14 resulting in
   significant performance improvements for many linear algebra operations.
-- A new method, ``cobyqa``, has been added to `scipy.optimize.minimize` - this is an interface for COBYQA (COnstrained Optimization BY Quadratic Approximations), a derivative-free optimization solver, designed to supersede COBYLA, developed by the Department of Applied Mathematics, The Hong Kong Polytechnic University.
+- A new method, ``cobyqa``, has been added to `scipy.optimize.minimize` - this is an interface for COBYQA (Constrained Optimization BY Quadratic Approximations), a derivative-free optimization solver, designed to supersede COBYLA, developed by the Department of Applied Mathematics, The Hong Kong Polytechnic University.
 
 New features
 ------------
@@ -60,7 +60,7 @@ New features
 
 ### scipy.optimize improvements
  - `scipy.optimize.HessianUpdateStrategy` now also accepts square arrays for ``init_scale``.
-- A new method, ``cobyqa``, has been added to `scipy.optimize.minimize` - this is an interface for COBYQA (COnstrained Optimization BY Quadratic Approximations), a derivative-free optimization solver, designed to supersede COBYLA, developed by the Department of Applied Mathematics, The Hong Kong Polytechnic University.
+- A new method, ``cobyqa``, has been added to `scipy.optimize.minimize` - this is an interface for COBYQA (Constrained Optimization BY Quadratic Approximations), a derivative-free optimization solver, designed to supersede COBYLA, developed by the Department of Applied Mathematics, The Hong Kong Polytechnic University.
 
 ### scipy.signal improvements
 
