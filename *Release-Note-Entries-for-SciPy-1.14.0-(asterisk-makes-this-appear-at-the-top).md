@@ -94,9 +94,10 @@ has been removed in favour of ``rtol``. Furthermore, the default value of ``atol
 - The ``initial_lexsort`` argument of `scipy.stats.kendalltau` has been removed.
 - The ``cond`` and ``rcond`` arguments of `scipy.linalg.pinv` have been removed.
 - The ``even`` argument of `scipy.integrate.simpson` has been removed.
-- The ``turbo`` and ``eigvals`` arguments from ``scipy.linalg.{eigh,eigvalsh}`` have been removed
-- The ``legacy`` argument of `scipy.special.comb` has been removed
-- The ``hz``/``nyq`` argument of ``signal.{firls, firwin, firwin2, remez}`` has been removed
+- The ``turbo`` and ``eigvals`` arguments from ``scipy.linalg.{eigh,eigvalsh}`` have been removed.
+- The ``legacy`` argument of `scipy.special.comb` has been removed.
+- The ``hz``/``nyq`` argument of ``signal.{firls, firwin, firwin2, remez}`` has been removed.
+- Objects that weren't part of the public interface but were accessible through deprecated submodules have been removed.
 - Coinciding with changes to function signatures (e.g. removal of a
 deprecated keyword), we are deprecating positional use of keyword arguments
 for the affected functions, which will now raise an error.
