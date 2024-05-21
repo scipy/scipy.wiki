@@ -65,15 +65,15 @@ New features
 ### scipy.signal improvements
 
 ### scipy.sparse improvements
-- A special case has been added to handle multiplying a `dia_array` by a scalar, which avoids a potentially costly conversion to CSR format.
+- A special case has been added to handle multiplying a ``dia_array`` by a scalar, which avoids a potentially costly conversion to CSR format.
 
 ### scipy.spatial improvements
-- `Rotation` supports an alternative "scalar-first" convention of quaternion components order. It is available via the keyword argument `scalar_first=False` of `from_quat` and `as_quat` methods.
+- ``Rotation`` supports an alternative "scalar-first" convention of quaternion components order. It is available via the keyword argument ``scalar_first=False`` of ``from_quat`` and ``as_quat`` methods.
 
 ### scipy.special improvements
 
 ### scipy.stats improvements
-
+- The Irwin-Hall or Uniform Sum distribution has been added as `scipy.stats.irwinhall`.
 
 Deprecated features
 -------------------
