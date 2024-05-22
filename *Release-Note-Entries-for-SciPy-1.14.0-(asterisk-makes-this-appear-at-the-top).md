@@ -77,7 +77,7 @@ New features
 
 Deprecated features
 -------------------
-
+- `scipy.stats.gstd`, `scipy.stats.chisquare`, and `scipy.stats.power_divergence` have deprecated support for masked array input.
 
 Expired deprecations
 --------------------
