@@ -80,6 +80,7 @@ Deprecated features
 - `scipy.stats.gstd`, `scipy.stats.chisquare`, and `scipy.stats.power_divergence` have deprecated support for masked array input.
 - The ``conjtransp`` method for `scipy.sparse.dok_array` and `scipy.sparse.dok_matrix` has been deprecated and will be removed
 in SciPy 1.16.0.
+- The option ``quadrature="trapz"`` in `scipy.integrate.quad_vec` has been deprecated in favour of ``quadrature="trapezium"`` and will be removed in SciPy 1.16.0.
 
 Expired deprecations
 --------------------
