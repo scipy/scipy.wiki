@@ -91,7 +91,7 @@ There is an ongoing effort to follow through on long-standing deprecations. The 
 ``getnnz``, and getformat. Additionally, the ``.A`` and ``.H``
 attributes were removed.
 - ``scipy.integrate.{simps,trapz,cumtrapz}`` have been removed in favour of ``simpson``, ``trapezoid``, and ``cumulative_trapezoid``
-- The tol argument of ``scipy.sparse.linalg.{bcg,bicstab,cg,cgs,gcrotmk,gmres,lgmres,minres,qmr,tfqmr}``
+- The ``tol`` argument of ``scipy.sparse.linalg.{bcg,bicstab,cg,cgs,gcrotmk,gmres,lgmres,minres,qmr,tfqmr}``
 has been removed in favour of ``rtol``. Furthermore, the default value of ``atol`` for these functions has changed to ``0.0``.
 - The ``restrt`` argument of `scipy.sparse.linalg.gmres` has been removed in favour of ``restart``.
 - The ``initial_lexsort`` argument of `scipy.stats.kendalltau` has been removed.
@@ -102,8 +102,9 @@ has been removed in favour of ``rtol``. Furthermore, the default value of ``atol
 - The ``hz``/``nyq`` argument of ``signal.{firls, firwin, firwin2, remez}`` has been removed.
 - Objects that weren't part of the public interface but were accessible through deprecated submodules have been removed.
 - ``float128``, ``float96``, and object arrays now raise an error in `scipy.signalmedfilter` and `scipy.signal.order_filter`.
+- ``scipy.interpolate.interp2d`` has been replaced by an empty stub
 - Coinciding with changes to function signatures (e.g. removal of a
-deprecated keyword), we are deprecating positional use of keyword arguments
+deprecated keyword), we had deprecated positional use of keyword arguments
 for the affected functions, which will now raise an error.
 Affected functions are:
 
