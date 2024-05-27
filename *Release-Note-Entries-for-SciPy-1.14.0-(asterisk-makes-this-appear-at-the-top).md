@@ -81,6 +81,7 @@ Deprecated features
 - The ``conjtransp`` method for `scipy.sparse.dok_array` and `scipy.sparse.dok_matrix` has been deprecated and will be removed
 in SciPy 1.16.0.
 - The option ``quadrature="trapz"`` in `scipy.integrate.quad_vec` has been deprecated in favour of ``quadrature="trapezium"`` and will be removed in SciPy 1.16.0.
+- Setting ``exact=True`` when passing non-integer inputs to ``special.comb`` is deprecated (it has no effect).
 
 Expired deprecations
 --------------------
