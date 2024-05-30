@@ -76,7 +76,7 @@ Expired deprecations
 Backwards incompatible changes
 ------------------------------
 
-`interpolate.BSpline.integrate` output is now always a numpy array. Previously, for 1D splines the output was a python float or a 0D array depending on the value of the `extrapolate` argument.
+``interpolate.BSpline.integrate`` output is now always a numpy array. Previously, for 1D splines the output was a python float or a 0D array depending on the value of the ``extrapolate`` argument.
 
 Other changes
 -------------
