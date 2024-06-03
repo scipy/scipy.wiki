@@ -75,7 +75,7 @@ Expired deprecations
 - ``scipy.signal.cmplx_sort`` has been removed.
 - ``scipy.integrate.quadrature`` and ``scipy.integrate.romberg`` have been removed in favour of `scipy.integrate.quad`.
 - ``scipy.stats.rvs_ratio_uniforms`` has been removed in favour of `scipy.stats.sampling.RatioUniforms`.
-- `scipy.special.factorial` now raises an non-integer scalars when ``exact=True``.
+- `scipy.special.factorial` now raises an error for non-integer scalars when ``exact=True``.
 
 Backwards incompatible changes
 ------------------------------
