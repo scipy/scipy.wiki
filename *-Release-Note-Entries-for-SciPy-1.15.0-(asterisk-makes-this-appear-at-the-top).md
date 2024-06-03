@@ -71,7 +71,8 @@ Deprecated features
 
 Expired deprecations
 --------------------
-
+- The wavelet functions in `scipy.signal` have been removed. This includes `daub`, `qmf`, `cascade`, `morlet`, `morlet2`, `ricker`, and `cwt`. User should use `pywavelets` instead.
+- ``scipy.signal.cmplx_sort`` has been removed.
 
 Backwards incompatible changes
 ------------------------------
