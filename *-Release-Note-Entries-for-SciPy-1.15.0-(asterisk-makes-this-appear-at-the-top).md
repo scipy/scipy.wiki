@@ -49,6 +49,7 @@ New features
 ### scipy.io improvements
 
 ### scipy.linalg improvements
+* `scipy.linalg.interpolative` Fortran77 code has been ported to Cython.
 
 ### scipy.misc improvements
 
