@@ -77,6 +77,8 @@ Expired deprecations
 - ``scipy.integrate.quadrature`` and ``scipy.integrate.romberg`` have been removed in favour of `scipy.integrate.quad`.
 - ``scipy.stats.rvs_ratio_uniforms`` has been removed in favour of `scipy.stats.sampling.RatioUniforms`.
 - `scipy.special.factorial` now raises an error for non-integer scalars when ``exact=True``.
+- `scipy.integrate.cumlative_trapezoid` now raises an error for values of ``initial`` other than ``0`` and ``None``.
+- Complex dtypes now raise an error in `scipy.interpolate.Akima1D` and `scipy.interpolate.Pchip` 
 
 Backwards incompatible changes
 ------------------------------
