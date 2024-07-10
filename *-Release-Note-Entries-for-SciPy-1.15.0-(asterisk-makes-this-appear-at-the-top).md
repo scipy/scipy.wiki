@@ -69,6 +69,7 @@ New features
 
 Deprecated features
 -------------------
+- Complex inputs to `scipy.spatial.cosine` and `scipy.spatial.correlation` have been deprecated and will raise an error in SciPy 1.17.0.
 
 Expired deprecations
 --------------------
