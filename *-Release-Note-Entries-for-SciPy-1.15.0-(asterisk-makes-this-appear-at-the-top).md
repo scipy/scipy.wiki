@@ -56,6 +56,7 @@ New features
 ### scipy.ndimage improvements
 
 ### scipy.optimize improvements
+* The `MINPACK` Fortran77 package has been ported to C.
 
 ### scipy.signal improvements
 
@@ -69,6 +70,7 @@ New features
 
 Deprecated features
 -------------------
+- Functions `scipy.linalg.interpolative.rand` and `scipy.linalg.interpolative.seed` have been deprecated and will be removed in SciPy 1.17.0.
 - Complex inputs to `scipy.spatial.cosine` and `scipy.spatial.correlation` have been deprecated and will raise an error in SciPy 1.17.0.
 
 Expired deprecations
