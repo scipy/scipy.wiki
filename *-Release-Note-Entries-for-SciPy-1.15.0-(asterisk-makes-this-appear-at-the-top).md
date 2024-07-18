@@ -72,6 +72,7 @@ Deprecated features
 -------------------
 - Functions `scipy.linalg.interpolative.rand` and `scipy.linalg.interpolative.seed` have been deprecated and will be removed in SciPy 1.17.0.
 - Complex inputs to `scipy.spatial.cosine` and `scipy.spatial.correlation` have been deprecated and will raise an error in SciPy 1.17.0.
+- `scipy.stats.find_repeats` is deprecated as of SciPy 1.15.0 and will be removed in SciPy 1.17.0. Please use `numpy.unique`/`numpy.unique_counts` instead.
 
 Expired deprecations
 --------------------
