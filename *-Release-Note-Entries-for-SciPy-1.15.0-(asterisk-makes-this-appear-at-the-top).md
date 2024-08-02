@@ -43,6 +43,7 @@ New features
 ### scipy.fftpack improvements
 
 ### scipy.integrate improvements
+* The `QUADPACK` Fortran77 package has been ported to C.
 
 ### scipy.interpolate improvements
 
