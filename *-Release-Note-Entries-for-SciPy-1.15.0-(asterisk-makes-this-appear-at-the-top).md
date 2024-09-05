@@ -47,6 +47,8 @@ New features
 
 ### scipy.interpolate improvements
 
+- `scipy.interpolate.AAA` adds the AAA algorithm for barycentric rational approximation.
+
 ### scipy.io improvements
 
 ### scipy.linalg improvements
