@@ -65,6 +65,7 @@ New features
 
 ### scipy.optimize improvements
 * The `MINPACK` Fortran77 package has been ported to C.
+* The `L-BFGS-B` Fortran77 package has been ported to C.
 
 ### scipy.signal improvements
 
