@@ -47,7 +47,9 @@ New features
 
 ### scipy.interpolate improvements
 
-- `scipy.interpolate.AAA` adds the AAA algorithm for barycentric rational approximation.
+- `scipy.interpolate.AAA` adds the AAA algorithm for barycentric rational approximation of real or complex functions.
+
+- `scipy.interpolate.FloaterHormannInterpolator` adds barycentric rational interpolation.
 
 - New functions `scipy.interpolate.make_splrep` and `scipy.interpolate.make_splprep` implement construction of smoothing splines. The algorithmic content is equivalent to FITPACK (`splrep` and `splprep` functions, and `*UnivariateSpline` classes) and the user API is consistent with `make_interp_spline`: these functions receive data arrays and return a `scipy.interpolate.BSpline` instance.
 
@@ -82,6 +84,7 @@ Deprecated features
 - Functions `scipy.linalg.interpolative.rand` and `scipy.linalg.interpolative.seed` have been deprecated and will be removed in SciPy 1.17.0.
 - Complex inputs to `scipy.spatial.cosine` and `scipy.spatial.correlation` have been deprecated and will raise an error in SciPy 1.17.0.
 - `scipy.stats.find_repeats` is deprecated as of SciPy 1.15.0 and will be removed in SciPy 1.17.0. Please use `numpy.unique`/`numpy.unique_counts` instead.
+- `scipy.linalg.kron` is deprecated in favour of `numpy.kron`.
 
 Expired deprecations
 --------------------
