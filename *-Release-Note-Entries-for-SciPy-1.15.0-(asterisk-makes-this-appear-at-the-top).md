@@ -27,7 +27,7 @@ For running on PyPy, PyPy3 >= X.X and NumPy >=1.X.X are required.
 
 Highlights of this release
 --------------------------
-
+Sparse arrays are now fully functional for 1-D and 2-D arrays. We recommend that all new code use sparse arrays and that developers start to migrate their existing code from sparse matrix to sparse array.
 
 New features
 ------------
@@ -72,6 +72,9 @@ New features
 ### scipy.signal improvements
 
 ### scipy.sparse improvements
+* A migration guide is now available for moving from sparse.matrix to sparse.array in your code/library. 
+* Sparse arrays now support indexing for 1-D and 2-D arrays. So, sparse arrays are now fully functional for 1-D and 2D.
+* n-D sparse arrays in COO format can now be constructed, reshaped and used for basic arithmetic.
 
 ### scipy.spatial improvements
 
