@@ -27,7 +27,7 @@ For running on PyPy, PyPy3 >= X.X and NumPy >=1.X.X are required.
 
 Highlights of this release
 --------------------------
-Sparse arrays are now fully functional for 1-D and 2-D arrays. We recommend that all new code use sparse arrays and that developers start to migrate their existing code from sparse matrix to sparse array.
+Sparse arrays are now fully functional for 1-D and 2-D arrays. We recommend that all new code use sparse arrays and that developers start to migrate their existing code from sparse matrix to sparse array: `scipy.sparse.migration_to_sparray`
 
 New features
 ------------
