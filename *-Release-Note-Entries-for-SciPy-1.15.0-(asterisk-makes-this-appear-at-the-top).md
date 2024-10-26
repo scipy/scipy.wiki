@@ -88,6 +88,7 @@ Deprecated features
 - Complex inputs to `scipy.spatial.cosine` and `scipy.spatial.correlation` have been deprecated and will raise an error in SciPy 1.17.0.
 - `scipy.stats.find_repeats` is deprecated as of SciPy 1.15.0 and will be removed in SciPy 1.17.0. Please use `numpy.unique`/`numpy.unique_counts` instead.
 - `scipy.linalg.kron` is deprecated in favour of `numpy.kron`.
+- Using object arrays and longdouble arrays in `scipy.signal` convolution/correlation functions (`scipy.signal.correlate`, `scipy.signal.convolve` and `scipy.signal.choose_conv_method`) and filtering functions (`scipy.signal.lfilter`, `scipy.signal.sosfilt`) has been deprecated as of SciPy 1.15.0 and will be removed in SciPy 1.17.0.
 
 Expired deprecations
 --------------------
