@@ -27,7 +27,7 @@ For running on PyPy, PyPy3 >= X.X and NumPy >=1.X.X are required.
 
 Highlights of this release
 --------------------------
-Sparse arrays are now fully functional for 1-D and 2-D arrays. We recommend that all new code use sparse arrays and that developers start to migrate their existing code from sparse matrix to sparse array: `scipy.sparse.migration_to_sparray`
+Sparse arrays are now fully functional for 1-D and 2-D arrays. We recommend that all new code use sparse arrays and that developers start to migrate their existing code from sparse matrix to sparse array: `scipy.sparse.migration_to_sparray`. Both `sparse.linalg` and `sparse.csgraph` work with either sparse matrix or sparse array and work internally with sparse array.
 
 New features
 ------------
@@ -75,7 +75,8 @@ New features
 * A migration guide is now available for moving from sparse.matrix to sparse.array in your code/library. 
 * Sparse arrays now support indexing for 1-D and 2-D arrays. So, sparse arrays are now fully functional for 1-D and 2D.
 * n-D sparse arrays in COO format can now be constructed, reshaped and used for basic arithmetic.
-* New functions `sparse.linalg.is_sptriangular` and `sparse.linalg.spbandwidth` mimic the existing dense tools `linalg.is_triangular` and `linalg.bandwidth`
+* New functions `sparse.linalg.is_sptriangular` and `sparse.linalg.spbandwidth` mimic the existing dense tools `linalg.is_triangular` and `linalg.bandwidth`.
+* `sparse.linalg` and `sparse.csgraph` now work with sparse arrays. Be careful that your index arrays are 32-bit. We are working on 64bit support.
 
 ### scipy.spatial improvements
 
