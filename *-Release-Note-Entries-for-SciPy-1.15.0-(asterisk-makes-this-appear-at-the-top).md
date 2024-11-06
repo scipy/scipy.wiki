@@ -75,6 +75,7 @@ New features
 * A migration guide is now available for moving from sparse.matrix to sparse.array in your code/library. 
 * Sparse arrays now support indexing for 1-D and 2-D arrays. So, sparse arrays are now fully functional for 1-D and 2D.
 * n-D sparse arrays in COO format can now be constructed, reshaped and used for basic arithmetic.
+* New functions `sparse.linalg.is_sptriangular` and `sparse.linalg.spbandwidth` mimic the existing dense tools `linalg.is_triangular` and `linalg.bandwidth`
 
 ### scipy.spatial improvements
 
