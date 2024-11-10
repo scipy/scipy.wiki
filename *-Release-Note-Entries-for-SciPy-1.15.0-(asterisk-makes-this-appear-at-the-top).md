@@ -29,6 +29,15 @@ Highlights of this release
 --------------------------
 Sparse arrays are now fully functional for 1-D and 2-D arrays. We recommend that all new code use sparse arrays and that developers start to migrate their existing code from sparse matrix to sparse array: `scipy.sparse.migration_to_sparray`. Both `sparse.linalg` and `sparse.csgraph` work with either sparse matrix or sparse array and work internally with sparse array.
 
+A transition has started towards unifying the SciPy API with regards to random number generation, as outlined in [SPEC-7](https://scientific-python.org/specs/spec-0007/). The uniform API provided by this SPEC will:
+
+- standardize the usage of the ``rng`` keyword, eventually deprecating the usage of other parameter names.
+- deprecate the setting of a global seed via `np.random.seed`
+- transition from `np.random.RandomState` to `np.random.Generator`
+
+For further details please visit the SPEC-007 specification.
+
+
 New features
 ------------
 
