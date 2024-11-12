@@ -91,6 +91,8 @@ New features
 
 ### scipy.special improvements
 
+- The factorial functions ``special.{factorial,factorial2,factorialk}`` now offer an extension to the complex domain by passing the kwarg ``extend='complex'``. This is opt-in because it changes the values for negative inputs (which by default return 0), as well as for some integers (in the case of ``factorial2`` and ``factorialk``; for more details, check the respective docstrings).
+
 ### scipy.stats improvements
 
 Deprecated features
@@ -111,6 +113,7 @@ Expired deprecations
 - `scipy.integrate.cumlative_trapezoid` now raises an error for values of ``initial`` other than ``0`` and ``None``.
 - Complex dtypes now raise an error in `scipy.interpolate.Akima1D` and `scipy.interpolate.Pchip`
 - ``special.btdtr`` and ``special.btdtri`` have been removed.
+- The default of the ``exact=`` kwarg in ``special.factorialk`` has changed from True to False.
 
 Backwards incompatible changes
 ------------------------------
