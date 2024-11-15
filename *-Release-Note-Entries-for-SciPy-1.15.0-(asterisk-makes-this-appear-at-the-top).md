@@ -75,6 +75,7 @@ New features
 * Several additional filtering functions now support an axes argument that specifies which axes of the input filtering is to be performed on. These include `correlate`, `convolve`, `generic_laplace`, `laplace`, `gaussian_laplace`, `derivative2`, `generic_gradient_magnitude`, `gaussian_gradient_magnitude` and `generic_filter`.
 
 ### scipy.optimize improvements
+* The vendored HiGHS library has been upgraded from 1.4.0 to 1.8.0, bringing accuracy and performance improvements to solvers. 
 * The `MINPACK` Fortran77 package has been ported to C.
 * The `L-BFGS-B` Fortran77 package has been ported to C.
 
