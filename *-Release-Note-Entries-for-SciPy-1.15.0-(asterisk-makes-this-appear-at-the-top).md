@@ -133,4 +133,4 @@ Other changes
     - Positional use of the legacy argument will emit a ``FutureWarning`` about the upcoming change in interpretation of the argument. For instance, integers will be normalized by ``np.random.default_rng`` rather than ``np.random.RandomState``, so the random number stream will change.
     - Reliance on the default argument value (``None``) will emit a ``FutureWarning`` if ``np.random.seed`` was used to control the random state, as the state will be nondeterministic in the future.
   - In SciPy 1.19.0, the legacy argument will be removed and the ``rng`` argument will follow the new behavior whether passed by keyword or position (if permitted).
-In all cases, users can avoid future disruption by proactively passing an instance of ``np.random.Generator`` by keyword ``rng``. For more details, see [SPEC 7](https://scientific-python.org/specs/spec-0007/).
+  In all cases, users can avoid future disruption by proactively passing an instance of ``np.random.Generator`` by keyword ``rng``. For more details, see [SPEC 7](https://scientific-python.org/specs/spec-0007/).
