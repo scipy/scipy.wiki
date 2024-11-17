@@ -47,6 +47,13 @@ New features
 
 ### scipy.datasets introduction
 
+### scipy.differentiate introduction
+The new `scipy.differentiate` sub-package contains functions for accurate estimation of derivatives of black box functions.
+- Use `scipy.differentiate.derivative` for first-order derivatives of scalar-in, scalar-out functions.
+- Use `scipy.differentiate.jacobian` for first-order derivatives of vector-in, vector-out functions.
+- Use `scipy.differentiate.hessian` for second-order derivatives of vector-in, scalar-out functions.
+All functions use high-order finite difference rules with adaptive (real) step size. To facilitate batch computation, functions are vectorized and support several Array API compatible array libraries in addition to NumPy (see "Array API Standard Support" below).
+
 ### scipy.fft improvements
 
 ### scipy.fftpack improvements
@@ -67,7 +74,8 @@ New features
 ### scipy.io improvements
 
 ### scipy.linalg improvements
-* `scipy.linalg.interpolative` Fortran77 code has been ported to Cython.
+- `scipy.linalg.interpolative` Fortran77 code has been ported to Cython.
+- `scipy.linalg.solve` supports several new values for the `assume_a` argument, enabling faster computation for diagonal, tri-diagonal, banded, and triangular matrices. Also, `assume_a` is left unspecified, the function now automatically detects and exploits diagonal, tri-diagonal, and triangular structures.
 
 ### scipy.misc improvements
 
@@ -93,8 +101,29 @@ New features
 ### scipy.special improvements
 
 - The factorial functions ``special.{factorial,factorial2,factorialk}`` now offer an extension to the complex domain by passing the kwarg ``extend='complex'``. This is opt-in because it changes the values for negative inputs (which by default return 0), as well as for some integers (in the case of ``factorial2`` and ``factorialk``; for more details, check the respective docstrings).
+- `scipy.special.zeta` now defines the *Riemann* zeta function on the complex plane.
+- The spherical Bessel functions (`scipy.special.spherical_jn`, `scipy.special.spherical_yn`, `scipy.special.spherical_in`, and `scipy.special.spherical_kn`) now support negative arguments with real dtype.
+- `scipy.special.logsumexp` now preserves precision when one element of the sum has magnitude much bigger than the rest.
 
 ### scipy.stats improvements
+
+- A new probability distribution infrastructure has been added for the implementation of univariate, continuous distributions.
+  - Speed, accuracy, and memory advantages of the new infastructure are detailed in <link to tutorial here>.
+  - `scipy.stats.Normal` represents the normal distribution with the new interface. In most cases, its methods are faster and more accurate than those of `scipy.stats.norm`.
+  - Use `scipy.stats.make_distribution` to treat an existing continuous distribution (e.g. `scipy.stats.norm`) with the new infrastructure. This can improve the speed and accuracy of existing distributions, especially for methods not overridden with custom formulas in the implementation.
+- `scipy.stats.Mixture` has been added to represent mixture distributions.
+- The new `scipy.stats.lmoments` calculates sample l-moments and l-moment ratios.
+- `scipy.stats.chatterjeexi` has been added to compute the Xi correlation coefficient, which can detect nonlinear dependence. The function also performs a hypothesis test of independence between samples.
+- Added `scipy.stats.dpareto_lognorm` to represent the double Pareto lognormal distribution.
+- `scipy.stats.chisquare` added an argument `sum_check`. By default, the function raises an error when the sum of expected and obseved frequencies are not equal; setting ``sum_check=False`` disables this check to facilitate NHSTs other than Pearson's chi-squared test.
+
+Array API Standard Support
+--------------------------
+*Experimental* support for array libraries other than NumPy has been added to existing sub-packages in recent versions of SciPy. Please consider testing these features by setting an environment variable ``SCIPY_ARRAY_API=1`` and providing PyTorch, JAX, or CuPy arrays as array arguments. Features with support added for SciPy 1.15.0 include:
+- All functions in `scipy.differentiate`
+- All functions in `scipy.optimize.elementwise`
+- `scipy.optimize.rosen`, `scipy.optimize.rosen_der`, and `scipy.optimize.rosen_hess`
+- `scipy.special.logsumexp`
 
 Deprecated features
 -------------------
@@ -133,4 +162,4 @@ Other changes
     - Positional use of the legacy argument will emit a ``FutureWarning`` about the upcoming change in interpretation of the argument. For instance, integers will be normalized by ``np.random.default_rng`` rather than ``np.random.RandomState``, so the random number stream will change.
     - Reliance on the default argument value (``None``) will emit a ``FutureWarning`` if ``np.random.seed`` was used to control the random state, as the state will be nondeterministic in the future.
   - In SciPy 1.19.0, the legacy argument will be removed and the ``rng`` argument will follow the new behavior whether passed by keyword or position (if permitted).
-  In all cases, users can avoid future disruption by proactively passing an instance of ``np.random.Generator`` by keyword ``rng``. For more details, see [SPEC 7](https://scientific-python.org/specs/spec-0007/).
+  - In all cases, users can avoid future disruption by proactively passing an instance of ``np.random.Generator`` by keyword ``rng``. For details, see [SPEC 7](https://scientific-python.org/specs/spec-0007/).
