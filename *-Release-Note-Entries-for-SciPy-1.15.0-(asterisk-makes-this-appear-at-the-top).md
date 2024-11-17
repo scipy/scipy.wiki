@@ -45,14 +45,14 @@ New features
 
 ### scipy.constants improvements
 
-### scipy.datasets introduction
+### scipy.datasets improvements
 
 ### scipy.differentiate introduction
 The new `scipy.differentiate` sub-package contains functions for accurate estimation of derivatives of black box functions.
 - Use `scipy.differentiate.derivative` for first-order derivatives of scalar-in, scalar-out functions.
-- Use `scipy.differentiate.jacobian` for first-order derivatives of vector-in, vector-out functions.
-- Use `scipy.differentiate.hessian` for second-order derivatives of vector-in, scalar-out functions.
-All functions use high-order finite difference rules with adaptive (real) step size. To facilitate batch computation, functions are vectorized and support several Array API compatible array libraries in addition to NumPy (see "Array API Standard Support" below).
+- Use `scipy.differentiate.jacobian` for first-order partial derivatives of vector-in, vector-out functions.
+- Use `scipy.differentiate.hessian` for second-order partial derivatives of vector-in, scalar-out functions.
+All functions use high-order finite difference rules with adaptive (real) step size. To facilitate batch computation, these functions are vectorized and support several Array API compatible array libraries in addition to NumPy (see "Array API Standard Support" below).
 
 ### scipy.fft improvements
 
@@ -61,26 +61,23 @@ All functions use high-order finite difference rules with adaptive (real) step s
 ### scipy.integrate improvements
 - The `QUADPACK` Fortran77 package has been ported to C.
 - `scipy.integrate.lebedev_rule` computes abscissae and weights for integration over the surface of a sphere.
-- `scipy.integrate.nsum` evaluates finite and infinite series. It supports batch computation using Array API Standard compatible array libraries (see "Array API Standard Support" below).
+- `scipy.integrate.nsum` evaluates finite and infinite series and their logarithms. To facilitate batch computation, the function is vectorized and supports several Array API compatible array libraries in addition to NumPy (see "Array API Standard Support" below).
 
 ### scipy.interpolate improvements
-
 - `scipy.interpolate.AAA` adds the AAA algorithm for barycentric rational approximation of real or complex functions.
-
 - `scipy.interpolate.FloaterHormannInterpolator` adds barycentric rational interpolation.
-
 - New functions `scipy.interpolate.make_splrep` and `scipy.interpolate.make_splprep` implement construction of smoothing splines. The algorithmic content is equivalent to FITPACK (`splrep` and `splprep` functions, and `*UnivariateSpline` classes) and the user API is consistent with `make_interp_spline`: these functions receive data arrays and return a `scipy.interpolate.BSpline` instance.
-
 - New generator function `scipy.interpolate.generate_knots` implements the FITPACK strategy for selecting knots of a smoothing spline given the smoothness parameter, `s`. The function exposes the internal logic of knot selection that `splrep` and `*UnivariateSpline` was using.
 
 ### scipy.io improvements
 
 ### scipy.linalg improvements
 - `scipy.linalg.interpolative` Fortran77 code has been ported to Cython.
-- `scipy.linalg.solve` supports several new values for the `assume_a` argument, enabling faster computation for diagonal, tri-diagonal, banded, and triangular matrices. Also, `assume_a` is left unspecified, the function now automatically detects and exploits diagonal, tri-diagonal, and triangular structures.
-- `scipy.linalg` matrix creation functions (`scipy.linalg.circulant`, `scipy.linalg.companion`, `scipy.linalg.convolution_matrix`, `scipy.linalg.fiedler`, `scipy.linalg.fiedler_companion`, `scipy.linalg.leslie`, and `scipy.linalg.toeplitz`) new support batch matrix creation.
+- `scipy.linalg.solve` supports several new values for the ``assume_a`` argument, enabling faster computation for diagonal, tri-diagonal, banded, and triangular matrices. Also, when ``assume_a`` is left unspecified, the function now automatically detects and exploits diagonal, tri-diagonal, and triangular structures.
+- `scipy.linalg` matrix creation functions (`scipy.linalg.circulant`, `scipy.linalg.companion`, `scipy.linalg.convolution_matrix`, `scipy.linalg.fiedler`, `scipy.linalg.fiedler_companion`, `scipy.linalg.leslie`, and `scipy.linalg.toeplitz`) now support batch matrix creation.
 - `scipy.linalg.funm` is faster.
-- Wrappers for the following LAPACK routines have been added in `scipy.linalg.lapack`: ``?lantr``, ``?sytrs``, ``?hetrs``, ``?trcon``, ``?gtcon``
+- `scipy.linalg.orthogonal_procrustes` now supports complex input.
+- Wrappers for the following LAPACK routines have been added in `scipy.linalg.lapack`: ``?lantr``, ``?sytrs``, ``?hetrs``, ``?trcon``, and ``?gtcon``
 
 ### scipy.misc improvements
 
@@ -91,7 +88,7 @@ All functions use high-order finite difference rules with adaptive (real) step s
 - The vendored HiGHS library has been upgraded from 1.4.0 to 1.8.0, bringing accuracy and performance improvements to solvers. 
 - The `MINPACK` Fortran77 package has been ported to C.
 - The `L-BFGS-B` Fortran77 package has been ported to C.
-- The new `scipy.optimize.elementwise` namespaces includes functions ``bracket_root``, ``find_root``, ``bracket_minimum``, and ``bracket_root`` for root-finding and minimization of univariate functions. Compared to existing functions (e.g. `scipy.optimize.root_scalar` and `scipy.optimize.minimize_scalar`), these functions can offer speedups of over 100x when used with NumPy arrays, and even greater gains are possible with other Array API Standard compatible array libraries (e.g. CuPy; see "Array API Standard Support" below).
+- The new `scipy.optimize.elementwise` namespaces includes functions ``bracket_root``, ``find_root``, ``bracket_minimum``, and ``bracket_root`` for root-finding and minimization of univariate functions. To facilitate batch computation, these functions are vectorized and support several Array API compatible array libraries in addition to NumPy (see "Array API Standard Support" below). Compared to existing functions (e.g. `scipy.optimize.root_scalar` and `scipy.optimize.minimize_scalar`), these functions can offer speedups of over 100x when used with NumPy arrays, and even greater gains are possible with other Array API Standard compatible array libraries (e.g. CuPy).
 
 ### scipy.signal improvements
 
@@ -105,14 +102,16 @@ All functions use high-order finite difference rules with adaptive (real) step s
 ### scipy.spatial improvements
 
 ### scipy.special improvements
-
 - The factorial functions ``special.{factorial,factorial2,factorialk}`` now offer an extension to the complex domain by passing the kwarg ``extend='complex'``. This is opt-in because it changes the values for negative inputs (which by default return 0), as well as for some integers (in the case of ``factorial2`` and ``factorialk``; for more details, check the respective docstrings).
 - `scipy.special.zeta` now defines the *Riemann* zeta function on the complex plane.
+- `scipy.special.softplus` computes the softplus function
 - The spherical Bessel functions (`scipy.special.spherical_jn`, `scipy.special.spherical_yn`, `scipy.special.spherical_in`, and `scipy.special.spherical_kn`) now support negative arguments with real dtype.
 - `scipy.special.logsumexp` now preserves precision when one element of the sum has magnitude much bigger than the rest.
-- The accuracy of `scipy.special.ncfdtr` has been improved.
-- The accuracy of `scipy.secial.hyperu` is been improved for the case of ``b=1`, small ``x``, and small ``a``.
-- The accuracy of `scipy.special.logit` is improved near the argument `p=0.5`.
+- The accuracy of several functions has been improved:
+  - `scipy.special.ncfdtr` has been improved throughout the domain.
+  - `scipy.secial.hyperu` is improved for the case of ``b=1`, small ``x``, and small ``a``.
+  - `scipy.special.logit` is improved near the argument `p=0.5`.
+  - `scipy.special.rel_entr` is improved when ``x/y`` overflows, underflows, or is close to ``1``.
 
 ### scipy.stats improvements
 
@@ -122,38 +121,40 @@ All functions use high-order finite difference rules with adaptive (real) step s
   - Use `scipy.stats.make_distribution` to treat an existing continuous distribution (e.g. `scipy.stats.norm`) with the new infrastructure. This can improve the speed and accuracy of existing distributions, especially for methods not overridden with custom formulas in the implementation.
 - `scipy.stats.Mixture` has been added to represent mixture distributions.
 - The new `scipy.stats.lmoments` calculates sample l-moments and l-moment ratios.
-- `scipy.stats.chatterjeexi` has been added to compute the Xi correlation coefficient, which can detect nonlinear dependence. The function also performs a hypothesis test of independence between samples.
+- `scipy.stats.chatterjeexi` computes the Xi correlation coefficient, which can detect nonlinear dependence. The function also performs a hypothesis test of independence between samples.
 - `scipy.stats.wilcoxon` has improved method resolution logic for the default ``method='auto'``. Other values of ``method`` provided by the user are now respected in all cases, and the method argument ``approx`` has been renamed to ``asymptotic`` for consistency with similar functions. (Use of ``approx`` is still allowed for backward compatibility.)
 - There are several new probability distributions:
   - `scipy.stats.dpareto_lognorm` represents the double Pareto lognormal distribution.
   - `scipy.stats.landau` represents the Landau distribution.
   - `scipy.stats.normal_inverse_gamma` represents the normal-inverse-gamma distribution.
   - `scipy.stats.poisson_binom` represents the Poisson binomial distribution.
-- `scipy.stats.chisquare` added an argument `sum_check`. By default, the function raises an error when the sum of expected and obseved frequencies are not equal; setting ``sum_check=False`` disables this check to facilitate NHSTs other than Pearson's chi-squared test.
-- The accuracy of several statistic distribution methods has been improved, including:
+- Batch calculation with `scipy.stats.alexandergovern` and `scipy.stats.combine_pvalues` is faster.
+- `scipy.stats.chisquare` added an argument `sum_check`. By default, the function raises an error when the sum of expected and obseved frequencies are not equal; setting ``sum_check=False`` disables this check to facilitate hypothesis tests other than Pearson's chi-squared test.
+- The accuracy of several distribution methods has been improved, including:
   - `scipy.stats.ncdf` methods ``cdf`` and ``ppf``
   - `scipy.stats.crystallball` method ``sf``
   - `scipy.stats.geom` method ``rvs``
   - `scipy.stats.cauchy` method ``logpdf``
   - The ``logcdf`` and/or ``logsf`` methods of distributions that do not override the generic implementation of these methods, including `scipy.stats.beta`, `scipy.stats.betaprime`, `scipy.stats.cauchy`, `scipy.stats.chi`, `scipy.stats.chi2`, `scipy.stats.exponweib`, `scipy.stats.gamma`, `scipy.stats.gompertz`, `scipy.stats.halflogistic`, `scipy.stats.hypsecant`, `scipy.stats.invgamma`, `scipy.stats.laplace`, `scipy.stats.levy`, `scipy.stats.loggamma`, `scipy.stats.maxwell`, `scipy.stats.nakagami`, and `scipy.stats.t`.
-  - Batch calculation with `scipy.stats.alexandergovern` and `scipy.stats.combine_pvalues` is faster.
 
 Array API Standard Support
 --------------------------
 *Experimental* support for array libraries other than NumPy has been added to existing sub-packages in recent versions of SciPy. Please consider testing these features by setting an environment variable ``SCIPY_ARRAY_API=1`` and providing PyTorch, JAX, or CuPy arrays as array arguments. Features with support added for SciPy 1.15.0 include:
-- All functions in `scipy.differentiate`
-- All functions in `scipy.optimize.elementwise`
+- All functions in `scipy.differentiate` (new sub-package)
+- All functions in `scipy.optimize.elementwise` (new namespace)
 - `scipy.optimize.rosen`, `scipy.optimize.rosen_der`, and `scipy.optimize.rosen_hess`
 - `scipy.special.logsumexp`
 - `scipy.integrate.trapezoid`
-- `scipy.integrate.nsum`
+- `scipy.integrate.nsum` (new function)
+- `scipy.special.chdtr`, `scipy.special.betainc`, and `scipy.special.betaincc`
 - `scipy.stats.boxcox_llf`
 - `scipy.stats.differential_entropy`
 - `scipy.stats.zmap`, `scipy.stats.zscore`, and `scipy.stats.gzscore`
 - `scipy.stats.tmean`, `scipy.stats.tvar`, `scipy.stats.tstd`, `scipy.stats.tsem`, `scipy.stats.tmin`, and `scipy.stats.tmax`
 - `scipy.stats.gmean`, `scipy.stats.hmean` and `scipy.stats.pmean`
 - `scipy.stats.combine_pvalues`
-
+- `scipy.stats.ttest_ind`, `scipy.stats.ttest_rel`
+- `scipy.stats.directional_stats`
 
 Deprecated features
 -------------------
@@ -162,6 +163,8 @@ Deprecated features
 - `scipy.stats.find_repeats` is deprecated as of SciPy 1.15.0 and will be removed in SciPy 1.17.0. Please use `numpy.unique`/`numpy.unique_counts` instead.
 - `scipy.linalg.kron` is deprecated in favour of `numpy.kron`.
 - Using object arrays and longdouble arrays in `scipy.signal` convolution/correlation functions (`scipy.signal.correlate`, `scipy.signal.convolve` and `scipy.signal.choose_conv_method`) and filtering functions (`scipy.signal.lfilter`, `scipy.signal.sosfilt`) has been deprecated as of SciPy 1.15.0 and will be removed in SciPy 1.17.0.
+- `scipy.stats.linregress` has deprecated one-argument use; the two variables must be specified as separate arguments.
+- `scipy.stats.trapz` is deprecated in favor of `scipy.stats.trapezoid`
 
 Expired deprecations
 --------------------
@@ -184,14 +187,14 @@ Backwards incompatible changes
 Other changes
 -------------
 - `scipy.stats.bootstrap` now emits a ``FutureWarning`` if the shapes of the input arrays do not agree. Broadcast the arrays to the same batch shape (i.e. for all dimensions except those specified by the ``axis`` argument) to avoid the warning. Broadcasting will be performed automatically in the future.
-- SciPy endorsed [SPEC 7](https://scientific-python.org/specs/spec-0007/), which proposes a ``rng`` argument to control pseudorandom number generation (PRNG) in a standard way. In many cases, this will change the behavior of the function unless the argument is already an instance of `np.random.Generator`.
+- SciPy endorsed [SPEC 7](https://scientific-python.org/specs/spec-0007/), which proposes a ``rng`` argument to control pseudorandom number generation (PRNG) in a standard way, replacing legacy arguments like ``seed`` and ``random_sate``. In many cases, use of ``rng`` will change the behavior of the function unless the argument is already an instance of `numpy.random.Generator`.
   - Effective in SciPy 1.15.0:
-    - This argument has been added to the following functions: `scipy.cluster.kmeans`, `scipy.cluster.kmeans2`, `scipy.interpolate.BarycentricInterpolator`, `scipy.interpolate.barycentric_interpolate`, `scipy.linalg.clarkson_woodruff_transform`, `scipy.optimize.basinhopping`, `scipy.optimize.differential_evolution`, `scipy.optimize.dual_annealing`, `scipy.optimize.check_grad`, `scipy.optimize.quadratic_assignment`, `scipy.sparse.random`,  `scipy.sparse.random_array`,  `scipy.sparse.rand`,  `scipy.sparse.linalg.svds`, `scipy.spatial.transform.Rotation.random`, `scipy.spatial.distance.directed_hausdorff`, `scipy.stats.goodness_of_fit`, `scipy.stats.BootstrapMethod`, `scipy.stats.PermutationMethod`, `scipy.stats.bootstrap`, `scipy.stats.permutation_test`, `scipy.stats.dunnnett`, all `scipy.stats.qmc` classes that consume random numbers, and `scipy.stats.sobol_indices`.
-    - When passed by keyword, the ``rng`` argument will follow the SPEC 7 standard behavior: the argument will be normalized with ``np.random.default_rng`` before being consumed.
+    - The ``rng`` argument has been added to the following functions: `scipy.cluster.kmeans`, `scipy.cluster.kmeans2`, `scipy.interpolate.BarycentricInterpolator`, `scipy.interpolate.barycentric_interpolate`, `scipy.linalg.clarkson_woodruff_transform`, `scipy.optimize.basinhopping`, `scipy.optimize.differential_evolution`, `scipy.optimize.dual_annealing`, `scipy.optimize.check_grad`, `scipy.optimize.quadratic_assignment`, `scipy.sparse.random`,  `scipy.sparse.random_array`,  `scipy.sparse.rand`,  `scipy.sparse.linalg.svds`, `scipy.spatial.transform.Rotation.random`, `scipy.spatial.distance.directed_hausdorff`, `scipy.stats.goodness_of_fit`, `scipy.stats.BootstrapMethod`, `scipy.stats.PermutationMethod`, `scipy.stats.bootstrap`, `scipy.stats.permutation_test`, `scipy.stats.dunnnett`, all `scipy.stats.qmc` classes that consume random numbers, and `scipy.stats.sobol_indices`.
+    - When passed by keyword, the ``rng`` argument will follow the SPEC 7 standard behavior: the argument will be normalized with ``np.random.default_rng`` before being used.
     - When passed by position or legacy keyword, the behavior of the argument will remain unchanged (for now).
   - Beginning in SciPy 1.17.0: 
     - Keyword use of the legacy argument will begin to emit a ``DeprecationWarning`` about the keyword argument's removal.
     - Positional use of the legacy argument will emit a ``FutureWarning`` about the upcoming change in interpretation of the argument. For instance, integers will be normalized by ``np.random.default_rng`` rather than ``np.random.RandomState``, so the random number stream will change.
     - Reliance on the default argument value (``None``) will emit a ``FutureWarning`` if ``np.random.seed`` was used to control the random state, as the state will be nondeterministic in the future.
-  - In SciPy 1.19.0, the legacy argument will be removed and the ``rng`` argument will follow the new behavior whether passed by keyword or position (if permitted).
+  - In SciPy 1.19.0, the legacy argument will be removed and the ``rng`` argument will follow the new behavior whether passed by keyword or position (where positional use is permitted).
   - In all cases, users can avoid future disruption by proactively passing an instance of ``np.random.Generator`` by keyword ``rng``. For details, see [SPEC 7](https://scientific-python.org/specs/spec-0007/).
