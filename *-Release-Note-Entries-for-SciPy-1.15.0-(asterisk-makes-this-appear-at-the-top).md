@@ -61,6 +61,7 @@ All functions use high-order finite difference rules with adaptive (real) step s
 ### scipy.integrate improvements
 - The `QUADPACK` Fortran77 package has been ported to C.
 - `scipy.integrate.lebedev_rule` computes abscissae and weights for integration over the surface of a sphere.
+- `scipy.integrate.nsum` evaluates finite and infinite series. It supports batch computation using Array API Standard compatible array libraries (see "Array API Standard Support" below).
 
 ### scipy.interpolate improvements
 
@@ -135,7 +136,7 @@ All functions use high-order finite difference rules with adaptive (real) step s
   - `scipy.stats.geom` method ``rvs``
   - `scipy.stats.cauchy` method ``logpdf``
   - The ``logcdf`` and/or ``logsf`` methods of distributions that do not override the generic implementation of these methods, including `scipy.stats.beta`, `scipy.stats.betaprime`, `scipy.stats.cauchy`, `scipy.stats.chi`, `scipy.stats.chi2`, `scipy.stats.exponweib`, `scipy.stats.gamma`, `scipy.stats.gompertz`, `scipy.stats.halflogistic`, `scipy.stats.hypsecant`, `scipy.stats.invgamma`, `scipy.stats.laplace`, `scipy.stats.levy`, `scipy.stats.loggamma`, `scipy.stats.maxwell`, `scipy.stats.nakagami`, and `scipy.stats.t`.
-  - Batch calculation with `scipy.stats.alexandergovern` is faster.
+  - Batch calculation with `scipy.stats.alexandergovern` and `scipy.stats.combine_pvalues` is faster.
 
 Array API Standard Support
 --------------------------
@@ -145,11 +146,14 @@ Array API Standard Support
 - `scipy.optimize.rosen`, `scipy.optimize.rosen_der`, and `scipy.optimize.rosen_hess`
 - `scipy.special.logsumexp`
 - `scipy.integrate.trapezoid`
+- `scipy.integrate.nsum`
 - `scipy.stats.boxcox_llf`
 - `scipy.stats.differential_entropy`
 - `scipy.stats.zmap`, `scipy.stats.zscore`, and `scipy.stats.gzscore`
-- `scipy.stats.tvar`, `scipy.stats.tstd`, `scipy.stats.tsem`, `scipy.stats.tmin`, and `scipy.stats.tmax`
-- `scipy.stats.hmean` and `scipy.stats.pmean`
+- `scipy.stats.tmean`, `scipy.stats.tvar`, `scipy.stats.tstd`, `scipy.stats.tsem`, `scipy.stats.tmin`, and `scipy.stats.tmax`
+- `scipy.stats.gmean`, `scipy.stats.hmean` and `scipy.stats.pmean`
+- `scipy.stats.combine_pvalues`
+
 
 Deprecated features
 -------------------
@@ -179,6 +183,7 @@ Backwards incompatible changes
 
 Other changes
 -------------
+- `scipy.stats.bootstrap` now emits a ``FutureWarning`` if the shapes of the input arrays do not agree. Broadcast the arrays to the same batch shape (i.e. for all dimensions except those specified by the ``axis`` argument) to avoid the warning. Broadcasting will be performed automatically in the future.
 - SciPy endorsed [SPEC 7](https://scientific-python.org/specs/spec-0007/), which proposes a ``rng`` argument to control pseudorandom number generation (PRNG) in a standard way. In many cases, this will change the behavior of the function unless the argument is already an instance of `np.random.Generator`.
   - Effective in SciPy 1.15.0:
     - This argument has been added to the following functions: `scipy.cluster.kmeans`, `scipy.cluster.kmeans2`, `scipy.interpolate.BarycentricInterpolator`, `scipy.interpolate.barycentric_interpolate`, `scipy.linalg.clarkson_woodruff_transform`, `scipy.optimize.basinhopping`, `scipy.optimize.differential_evolution`, `scipy.optimize.dual_annealing`, `scipy.optimize.check_grad`, `scipy.optimize.quadratic_assignment`, `scipy.sparse.random`,  `scipy.sparse.random_array`,  `scipy.sparse.rand`,  `scipy.sparse.linalg.svds`, `scipy.spatial.transform.Rotation.random`, `scipy.spatial.distance.directed_hausdorff`, `scipy.stats.goodness_of_fit`, `scipy.stats.BootstrapMethod`, `scipy.stats.PermutationMethod`, `scipy.stats.bootstrap`, `scipy.stats.permutation_test`, `scipy.stats.dunnnett`, all `scipy.stats.qmc` classes that consume random numbers, and `scipy.stats.sobol_indices`.
