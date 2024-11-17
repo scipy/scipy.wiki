@@ -123,3 +123,13 @@ Backwards incompatible changes
 
 Other changes
 -------------
+- SciPy endorsed [SPEC 7](https://scientific-python.org/specs/spec-0007/), which proposes a ``rng`` argument to control pseudorandom number generation (PRNG) in a standard way: the argument will be normalized with ``np.random.default_rng`` before being consumed by the function.
+  - Effective in SciPy 1.15.0:
+    - This argument has been added to the following functions: `scipy.cluster.kmeans`, `scipy.cluster.kmeans2`, `scipy.interpolate.BarycentricInterpolator`, `scipy.interpolate.barycentric_interpolate`, `scipy.linalg.clarkson_woodruff_transform`, `scipy.optimize.basinhopping`, `scipy.optimize.differential_evolution`, `scipy.optimize.dual_annealing`, `scipy.optimize.check_grad`, `scipy.optimize.quadratic_assignment`, `scipy.sparse.random`,  `scipy.sparse.random_array`,  `scipy.sparse.rand`,  `scipy.sparse.linalg.svds`, `scipy.spatial.transform.Rotation.random`, `scipy.spatial.distance.directed_hausdorff`, `scipy.stats.BootstrapMethod`, `scipy.stats.PermutationMethod`, `scipy.stats.bootstrap`, `scipy.stats.permutation_test`, `scipy.stats.dunnnett`, all `scipy.stats.qmc` classes that consume random numbers, and `scipy.stats.sobol_indices`.
+    - When passed by keyword, the ``rng`` argument will follow the SPEC 7 standard behavior.
+    - When passed by position or legacy keyword, the behavior of the argument will remain unchanged (for now).
+  - Beginning in SciPy 1.17.0: 
+    - Keyword use of the legacy argument will begin to emit a ``DeprecationWarning`` about the keyword argument's removal.
+    - Positional use of the legacy argument will emit a ``FutureWarning`` about the upcoming change in interpretation of the argument. For instance, integers will be normalized by ``np.random.default_rng`` rather than ``np.random.RandomState``, so the random number stream will change.
+    - Reliance on the default argument value (``None``) will emit a ``FutureWarning`` if ``np.random.seed`` was used to control the random state, as the state will be nondeterministic in the future.
+  - In SciPy 1.19.0, the legacy argument will be removed and the ``rng`` argument will follow the new behavior whether passed by keyword or position (if permitted).
