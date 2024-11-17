@@ -59,7 +59,8 @@ All functions use high-order finite difference rules with adaptive (real) step s
 ### scipy.fftpack improvements
 
 ### scipy.integrate improvements
-* The `QUADPACK` Fortran77 package has been ported to C.
+- The `QUADPACK` Fortran77 package has been ported to C.
+- `scipy.integrate.lebedev_rule` computes abscissae and weights for integration over the surface of a sphere.
 
 ### scipy.interpolate improvements
 
@@ -114,6 +115,7 @@ All functions use high-order finite difference rules with adaptive (real) step s
 - `scipy.stats.Mixture` has been added to represent mixture distributions.
 - The new `scipy.stats.lmoments` calculates sample l-moments and l-moment ratios.
 - `scipy.stats.chatterjeexi` has been added to compute the Xi correlation coefficient, which can detect nonlinear dependence. The function also performs a hypothesis test of independence between samples.
+- `scipy.stats.wilcoxon` has improved method resolution logic for the default ``method='auto'``. Other values of ``method`` provided by the user are now respected in all cases, and the method argument ``approx`` has been renamed to ``asymptotic`` for consistency with similar functions. (Use of ``approx`` is still allowed for backward compatibility.)
 - Added `scipy.stats.dpareto_lognorm` to represent the double Pareto lognormal distribution.
 - `scipy.stats.chisquare` added an argument `sum_check`. By default, the function raises an error when the sum of expected and obseved frequencies are not equal; setting ``sum_check=False`` disables this check to facilitate NHSTs other than Pearson's chi-squared test.
 
@@ -124,6 +126,8 @@ Array API Standard Support
 - All functions in `scipy.optimize.elementwise`
 - `scipy.optimize.rosen`, `scipy.optimize.rosen_der`, and `scipy.optimize.rosen_hess`
 - `scipy.special.logsumexp`
+- `scipy.integrate.trapezoid`
+- `scipy.stats.boxcox_llf`
 
 Deprecated features
 -------------------
@@ -148,7 +152,8 @@ Expired deprecations
 Backwards incompatible changes
 ------------------------------
 
-``interpolate.BSpline.integrate`` output is now always a numpy array. Previously, for 1D splines the output was a python float or a 0D array depending on the value of the ``extrapolate`` argument.
+- ``interpolate.BSpline.integrate`` output is now always a numpy array. Previously, for 1D splines the output was a python float or a 0D array depending on the value of the ``extrapolate`` argument.
+- `scipy.stats.wilcoxon` now respects the ``method`` argument provided by the user. Previously, even if ``method='exact'`` was specified, the function would resort to ``method='approx'`` in some cases.
 
 Other changes
 -------------
