@@ -91,6 +91,8 @@ All functions use high-order finite difference rules with adaptive (real) step s
 - The new `scipy.optimize.elementwise` namespaces includes functions ``bracket_root``, ``find_root``, ``bracket_minimum``, and ``bracket_root`` for root-finding and minimization of univariate functions. To facilitate batch computation, these functions are vectorized and support several Array API compatible array libraries in addition to NumPy (see "Array API Standard Support" below). Compared to existing functions (e.g. `scipy.optimize.root_scalar` and `scipy.optimize.minimize_scalar`), these functions can offer speedups of over 100x when used with NumPy arrays, and even greater gains are possible with other Array API Standard compatible array libraries (e.g. CuPy).
 
 ### scipy.signal improvements
+* Add functionality of complex-valued waveforms to `signal.chirp()`.
+
 
 ### scipy.sparse improvements
 * A migration guide is now available for moving from sparse.matrix to sparse.array in your code/library. 
