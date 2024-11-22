@@ -200,3 +200,5 @@ Other changes
     - Reliance on the default argument value (``None``) will emit a ``FutureWarning`` if ``np.random.seed`` was used to control the random state, as the state will be nondeterministic in the future.
   - In SciPy 1.19.0, the legacy argument will be removed and the ``rng`` argument will follow the new behavior whether passed by keyword or position (where positional use is permitted).
   - In all cases, users can avoid future disruption by proactively passing an instance of ``np.random.Generator`` by keyword ``rng``. For details, see [SPEC 7](https://scientific-python.org/specs/spec-0007/).
+
+- The SciPy build no longer adds `-std=legacy` for Fortran code, except when using Gfortran usage. This avoids problems with the new Flang and AMD Fortran compilers. It may make new build warnings appear for other compilers - if so, please file an issue.
