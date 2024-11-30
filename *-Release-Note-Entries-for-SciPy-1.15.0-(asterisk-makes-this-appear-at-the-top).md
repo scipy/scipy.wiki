@@ -111,7 +111,7 @@ All functions use high-order finite difference rules with adaptive (real) step s
 - The spherical Bessel functions (`scipy.special.spherical_jn`, `scipy.special.spherical_yn`, `scipy.special.spherical_in`, and `scipy.special.spherical_kn`) now support negative arguments with real dtype.
 - `scipy.special.logsumexp` now preserves precision when one element of the sum has magnitude much bigger than the rest.
 - The accuracy of several functions has been improved:
-  - `scipy.special.ncfdtr` has been improved throughout the domain.
+  - `scipy.special.ncfdtr` and `scipy.special.nctdtr` have been improved throughout the domain.
   - `scipy.secial.hyperu` is improved for the case of ``b=1`, small ``x``, and small ``a``.
   - `scipy.special.logit` is improved near the argument `p=0.5`.
   - `scipy.special.rel_entr` is improved when ``x/y`` overflows, underflows, or is close to ``1``.
@@ -134,10 +134,10 @@ All functions use high-order finite difference rules with adaptive (real) step s
 - Batch calculation with `scipy.stats.alexandergovern` and `scipy.stats.combine_pvalues` is faster.
 - `scipy.stats.chisquare` added an argument `sum_check`. By default, the function raises an error when the sum of expected and obseved frequencies are not equal; setting ``sum_check=False`` disables this check to facilitate hypothesis tests other than Pearson's chi-squared test.
 - The accuracy of several distribution methods has been improved, including:
-  - `scipy.stats.ncdf` methods ``cdf`` and ``ppf``
+  - `scipy.stats.nct` method ``pdf``
   - `scipy.stats.crystallball` method ``sf``
   - `scipy.stats.geom` method ``rvs``
-  - `scipy.stats.cauchy` method ``logpdf``
+  - `scipy.stats.cauchy` methods ``logpdf``, ``pdf``, ``ppf`` and ``isf``
   - The ``logcdf`` and/or ``logsf`` methods of distributions that do not override the generic implementation of these methods, including `scipy.stats.beta`, `scipy.stats.betaprime`, `scipy.stats.cauchy`, `scipy.stats.chi`, `scipy.stats.chi2`, `scipy.stats.exponweib`, `scipy.stats.gamma`, `scipy.stats.gompertz`, `scipy.stats.halflogistic`, `scipy.stats.hypsecant`, `scipy.stats.invgamma`, `scipy.stats.laplace`, `scipy.stats.levy`, `scipy.stats.loggamma`, `scipy.stats.maxwell`, `scipy.stats.nakagami`, and `scipy.stats.t`.
 
 Array API Standard Support
