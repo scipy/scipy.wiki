@@ -5,13 +5,13 @@ Larger items:
 - Removing all the compatibility shims for private APIs (see [#14360](https://github.com/scipy/scipy/issues/14360) and others, e.g. [#14919](https://github.com/scipy/scipy/pull/14919))
 - Possibly making changes to the return types for non-numpy-array input (i.e., not coercing with `np.asarray` by default)
 - Removing `scipy.misc`
-- Removing `scipy.stats.mstats`
+- Removing `scipy.stats.mstats` (gh-22194)
 - Removing other used-but-questionable functionality, such as `signal.cwt` and other wavelet and spline functionality in `signal`
 - Decide on the fate of control-related parts of `signal`, in particular `ltisys`, either retire them or commit to an overhaul with possible breakage.
 - Consider removing `spmatrix` now that we have `sparray`?
-- API redesign of the statistical distribution.
+- ~API redesign of the statistical distribution.~ (done)
 - Orthography choice for parameters named lambda.
-- Orthography choice for seeding. `rng, seed, random_state`, etc.
+- ~Orthography choice for seeding. `rng, seed, random_state`, etc.~ (done, SPEC 7)
 - Remove `scipy.fftpack`??
 
 
