@@ -1,4 +1,4 @@
-This page is to track ideas related to gh-18867 which are not actionable now, but may be useful in the future.
+This page is to track ideas related to https://github.com/scipy/scipy/issues/18867 which are not actionable now, but may be useful in the future.
 
 ---
 
