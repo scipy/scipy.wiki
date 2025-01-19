@@ -59,6 +59,7 @@ New features
 ### scipy.optimize improvements
 
 ### scipy.signal improvements
+* A new function `firwin_2d` for the creation of a 2-D FIR Filter using the 1-D window method was added (#18375). 
 
 ### scipy.sparse improvements
 
