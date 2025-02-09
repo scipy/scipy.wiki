@@ -57,6 +57,7 @@ New features
 ### scipy.ndimage improvements
 
 ### scipy.optimize improvements
+* Several of the `minimize` methods have been given a `workers` keyword. This allows parallelization of some calculations via a map-like callable, such as [`multiprocessing.Pool`](https://docs.python.org/3/library/multiprocessing.html#multiprocessing.pool.Pool). These parallelization opportunities typically occur during numerical differentiation. This can greatly speed-up minimization when the objective function is expensive to calculate.
 
 ### scipy.signal improvements
 * A new function `firwin_2d` for the creation of a 2-D FIR Filter using the 1-D window method was added (#18375). 
