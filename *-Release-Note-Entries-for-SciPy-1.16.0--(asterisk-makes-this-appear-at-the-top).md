@@ -66,6 +66,10 @@ New features
 
 ### scipy.spatial improvements
 
+* A new class `RigidTransform` is available in `transform` submodule.
+  It provides functionality to convert between different representations of rigid transforms in 3D space, its application to vectors and transform composition.
+  It follows the same design approach as `scipy.spatial.transform.Rotation`.
+
 ### scipy.special improvements
 
 
