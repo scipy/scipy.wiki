@@ -58,8 +58,8 @@ New features
 
 ### scipy.optimize improvements
 
-* Several of the `minimize` methods, and the `least_squares` function, have been given a `workers` keyword. This allows parallelization of some calculations via a map-like callable, such as `multiprocessing.Pool <https://docs.python.org/3/library/multiprocessing.html#multiprocessing.pool.Pool>`_. These parallelization opportunities typically occur during numerical differentiation. This can greatly speed-up minimization when the objective function is expensive to calculate.
-* The `lm` method of `least_squares` can now accept `3-point` and `cs` for the `jac` keyword.
+* Several of the ``minimize`` methods, and the ``least_squares`` function, have been given a `workers` keyword. This allows parallelization of some calculations via a map-like callable, such as `multiprocessing.Pool <https://docs.python.org/3/library/multiprocessing.html#multiprocessing.pool.Pool>`_. These parallelization opportunities typically occur during numerical differentiation. This can greatly speed-up minimization when the objective function is expensive to calculate.
+* The `lm` method of ``least_squares`` can now accept `3-point` and `cs` for the `jac` keyword.
 
 ### scipy.signal improvements
 
