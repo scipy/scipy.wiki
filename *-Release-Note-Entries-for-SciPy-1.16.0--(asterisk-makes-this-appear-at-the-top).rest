@@ -97,3 +97,4 @@ Backwards incompatible changes
 
 Other changes
 -------------
+The `lm` method of ``least_squares`` function now has a different behaviour for the maximum number of function evaluations, `max_nfev`. The default for the 'lm' method is changed to `100 * n`, for both a callable and a numerically estimated jacobian. This limit on function evaluations excludes those used for any numerical estimation of the Jacobian. Previously the default when using an estimated jacobian was `100 * n * (n + 1)`, because the method included evaluations used in the estimation. In addition for the `lm` method the number of function calls used in Jacobian approximation is no longer included in `OptimizeResult.nfev`. This brings the behavior of `lm`, `trf`, `dogbox` into line.
