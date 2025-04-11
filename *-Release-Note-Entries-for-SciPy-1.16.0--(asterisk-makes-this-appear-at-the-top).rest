@@ -87,13 +87,20 @@ Array API Standard Support
 
 Deprecated features and future changes
 --------------------------------------
+- The unused ``atol`` argument of `scipy.optimize.nnls` is deprecated and will be removed in SciPy 1.18.0.
 
 Expired deprecations
 --------------------
+- ``scipy.sparse.conjtransp`` has been removed. Use ``.T.conj()`` instead.
+- The ``quadrature='trapz'`` option has been removed from `scipy.intgerate.quad_vec` and `scipy.stats.trapz` has been removed. Use ``trapezoid`` in both instances instead.
+- Support for inference of the two sets of measurements from the single argument ``x`` has been removed from `scipy.stats.linregress`. The data must be specified separately as ``x`` and ``y``.
+- Support for NumPy masked arrays has been removed from `scipy.stats.power_divergence` and `scipy.stats.chisquare`.
+
 
 Backwards incompatible changes
 ------------------------------
 - Several of the `scipy.linalg` functions for solving a linear system (e.g. `scipy.linalg.solve`) documented that the RHS argument must be either 1-D or 2-D but did not always raise an error when the RHS argument had more the two dimensions. Now, many-dimensional right hand sides are treated according to the rules specified in :ref:`linalg_batch`.
+- `scipy.stats.bootstrap` now explicitly broadcast elements of `data` to the same shape (ignoring ``axis``) before performing the calculation.
 
 Other changes
 -------------
