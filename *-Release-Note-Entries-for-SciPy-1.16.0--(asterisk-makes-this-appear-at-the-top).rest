@@ -50,6 +50,7 @@ New features
 ### scipy.io improvements
 
 ### scipy.linalg improvements
+
 * All functions in the `scipy.linalg` namespace that accept array arguments now support N-dimensional arrays to be processed as a batch. See :ref:`linalg_batch` for details.
 * `linalg.sqrtm` is rewritten in C and its performance is improved. It also tries harder to return real-valued results for real-valued inputs if possible. See the function docstring for more details. In this version the input argument, ``disp`` and the optional output argument ``errest`` is deprecated and will be removed in four versions later. Similarly, after changing the underlying algorithm to recursion, the ``blocksize`` keyword argument has no effect and will be removed in two versions later.
 
