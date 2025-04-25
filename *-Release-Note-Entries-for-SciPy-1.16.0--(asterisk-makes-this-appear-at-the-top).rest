@@ -90,6 +90,7 @@ Array API Standard Support
 Deprecated features and future changes
 --------------------------------------
 - The unused ``atol`` argument of `scipy.optimize.nnls` is deprecated and will be removed in SciPy 1.18.0.
+- The `disp` argument of `scipy.lingalg.signm`, `scipy.lingalg.logm`, and `scipy.lingalg.sqrtm` will be removed in SciPy 1.18.0.
 
 Expired deprecations
 --------------------
