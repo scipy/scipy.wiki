@@ -89,3 +89,7 @@ Backwards incompatible changes
 Other changes
 -------------
 
+On POSIX operating systems, SciPy will now use the ``'forkserver'`` multiprocessing context on Python 3.13 and older for ``workers=<an-int>`` calls if the user hasn't configured a default method themselves. This follows the default behavior on Python 3.14.
+
+
+
