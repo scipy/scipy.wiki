@@ -6,11 +6,11 @@
 
 ----
 
-# SciPy 1.7.0 Release Notes
+# SciPy 1.17.0 Release Notes
 
-*Note: Scipy 1.7.0 has not been released yet*
+*Note: Scipy 1.17.0 has not been released yet*
 
-SciPy 1.7.0 is the culmination of X months of hard work. It contains
+SciPy 1.17.0 is the culmination of X months of hard work. It contains
 many new features, numerous bug-fixes, improved test coverage and better
 documentation. There have been a number of deprecations and API changes
 in this release, which are documented below. All users are encouraged to
