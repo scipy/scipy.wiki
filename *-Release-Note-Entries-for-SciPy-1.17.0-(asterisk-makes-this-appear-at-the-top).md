@@ -51,6 +51,11 @@ New features
 
 ### scipy.linalg improvements
 
+``scipy.linalg.inv`` has been improved: 
+ * it now attempts to detect the structure of its argument and selects an appropriate low-level matrix inversion routine. A new ``assume_a`` keyword allows to bypass the structure detection if the structure is known. For batched inputs, the detection is run for each 2D slice, unless an explicit value for ``assume_a`` is provided (in which case, the structure is assumed to be the same for all 2-D slices of the batch);
+ * the routine emits a ``LinAlgWarning`` if it detects an ill-conditioned input;
+ * performance for batched inputs has been improved.
+
 ### scipy.misc improvements
 
 ### scipy.ndimage improvements
