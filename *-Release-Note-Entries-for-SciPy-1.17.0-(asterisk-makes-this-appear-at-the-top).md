@@ -63,6 +63,8 @@ New features
 ### scipy.optimize improvements
 
 ### scipy.signal improvements
+* `scipy.signal.abcd_normalize` gained more informative exception messages and the documentation was improved (#23483).
+
 
 ### scipy.sparse improvements
 
