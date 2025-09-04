@@ -67,7 +67,8 @@ New features
 ### scipy.optimize improvements
 
 ### scipy.signal improvements
-* `scipy.signal.abcd_normalize` gained more informative exception messages and the documentation was improved (#23483).
+* `~scipy.signal.abcd_normalize` gained more informative exception messages and the documentation was improved (#23483).
+* `~scipy.signal.get_window` now accepts the suffixes ``'_periodic'`` and ``'_symmetric'`` to distinguish between periodic and symmetric windows (overriding the `fftbin` parameter). This benefits the functions `coherence`, `csd`, `periodogram`, `welch`, `spectrogram`, `stft`, `istft`, `resample`, `resample_poly`, `firwin`, `firwin2`, `firwin_2d`, `check_COLA` and `check_NOLA`, which utilize `get_window` but do not expose the `fftbin` parameter (#23518). 
 
 
 ### scipy.sparse improvements
