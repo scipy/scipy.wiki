@@ -77,6 +77,8 @@ New features
 
 ### scipy.spatial improvements
 
+* The resulting shapes for ``transform.Rotation.from_euler`` / ``from_davenport`` have changed to make them consistent with broadcasting rules. Angle inputs to Euler angles must now strictly match the number of provided axes in the last dimension. The resulting Rotation has the shape ``np.atleast_1d(angles).shape[:-1]``. Angle inputs to Davenport angles must also match the number of axes in the last dimension. The resulting Rotation has the shape ``np.broadcast_shapes(np.atleast_2d(axes).shape[:-2], np.atleast_1d(angles).shape[:-1])``. 
+
 ### scipy.special improvements
 
 ### scipy.stats improvements
@@ -96,6 +98,8 @@ Expired deprecations
 
 Backwards incompatible changes
 ------------------------------
+
+* The resulting shapes for ``scipy.spatial.transform.Rotation.from_euler`` / ``from_davenport`` have changed to make them consistent with broadcasting rules. Angle inputs to Euler angles must now strictly match the number of provided axes in the last dimension. The resulting Rotation has the shape ``np.atleast_1d(angles).shape[:-1]``. Angle inputs to Davenport angles must also match the number of axes in the last dimension. The resulting Rotation has the shape ``np.broadcast_shapes(np.atleast_2d(axes).shape[:-2], np.atleast_1d(angles).shape[:-1])``. 
 
 
 Other changes
