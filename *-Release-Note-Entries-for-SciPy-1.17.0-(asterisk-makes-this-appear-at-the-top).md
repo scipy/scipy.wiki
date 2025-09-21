@@ -74,6 +74,7 @@ New features
 ### scipy.sparse improvements
 
 * ARPACK is ported to C and it is now possible to use NumPy PRNGs for reproducible runs.
+* DOK format sparse now supports an `update` method which mimics `dict.update` with additional checks that keys are valid index tuples.
 
 ### scipy.spatial improvements
 
