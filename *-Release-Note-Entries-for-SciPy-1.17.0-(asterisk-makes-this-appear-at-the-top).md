@@ -45,9 +45,11 @@ New features
 
 ### scipy.integrate improvements
 
+* The integration routines ``dopri5`` and ``dopri853`` have been rewritten from Fortran77 to C.
+
 ### scipy.interpolate improvements
 
-* A new ``bc_type`` argument have been added to  ``scipy.interpolate.make_splrep` and `scipy.interpolate.make_splprep` to control the boundary conditions for spline fitting. Allowed values are ``"not-a-knot"`` (default) and ``"periodic"``.
+* A new ``bc_type`` argument have been added to  `scipy.interpolate.make_splrep` and `scipy.interpolate.make_splprep` to control the boundary conditions for spline fitting. Allowed values are ``"not-a-knot"`` (default) and ``"periodic"``.
 
 * A new ``derivative`` method has been added to the `scipy.interpolate.NdBSpline` class, to construct a new spline representing a partial derivative of the given spline. This method is similar to the ``BSpline.derivative`` method of 1-D spline objects.
 
