@@ -74,7 +74,8 @@ New features
 
 ### scipy.sparse improvements
 
-* ARPACK is ported to C and it is now possible to use NumPy PRNGs for reproducible runs.
+* ARPACK Fortran77 library is ported to C. Among many changes, it is now possible to use external random generators, say, NumPy PRNGs for reproducible runs which was not the case due to internal seeding behavior of original ARPACK code.
+* Similarly PROPACK Fortran77 library is also ported to C with same PRNG enhancements and other improvements.
 * DOK format sparse now supports an `update` method which mimics `dict.update` with additional checks that keys are valid index tuples.
 
 ### scipy.spatial improvements
