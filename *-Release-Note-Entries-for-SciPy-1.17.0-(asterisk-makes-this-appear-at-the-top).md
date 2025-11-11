@@ -86,6 +86,7 @@ New features
 
 ### scipy.special improvements
 
+* The following functions for statistical applications have significantly improved parameter ranges and reduced error rates: `btdtria`, `btdtrib`, `chdtriv`, `chndtr`, `chndtrix`, `chndtridf`, `chndtrinc`, `fdtr`, `fdtrc`, `fdtri`, `pdtrik`, `stdtr` and `stdtrit`.
 ### scipy.stats improvements
 
 
