@@ -45,7 +45,7 @@ New features
 
 ### scipy.integrate improvements
 
-* The integration routines ``dopri5`` and ``dopri853`` have been rewritten from Fortran77 to C.
+* The integration routines ``dopri5``, ``dopri853``, ``LSODA``, ``vode``, and ``zvode`` have been ported from Fortran77 to C.
 
 ### scipy.interpolate improvements
 
