@@ -82,6 +82,11 @@ New features
 
 ### scipy.spatial improvements
 
+* The `spatial.transform` module has gained an array API standard compatible backend.
+* `transform.Rotation` and `transform.RigidTransform` have been extended from 0D single values and 1D arrays to N-D arrays, with standard indexing and broadcasting rules. Both now have the following additions:
+  * A `shape` property.
+  * A `shape` argument to their `identity()` constructors, which should be preferred over the existing `num` argument. This has also been added as an argument for `Rotation.random()` (`RigidTransform` does not currently have a `random` constructor).
+  * An `axis` argument to their `mean()` functions.
 * The resulting shapes for ``transform.Rotation.from_euler`` / ``from_davenport`` have changed to make them consistent with broadcasting rules. Angle inputs to Euler angles must now strictly match the number of provided axes in the last dimension. The resulting Rotation has the shape ``np.atleast_1d(angles).shape[:-1]``. Angle inputs to Davenport angles must also match the number of axes in the last dimension. The resulting Rotation has the shape ``np.broadcast_shapes(np.atleast_2d(axes).shape[:-2], np.atleast_1d(angles).shape[:-1])``. 
 
 ### scipy.special improvements
@@ -93,6 +98,7 @@ New features
 Array API Standard Support
 --------------------------
 
+* `spatial.transform` has gained support.
 
 Deprecated features and future changes
 --------------------------------------
