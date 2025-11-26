@@ -57,8 +57,9 @@ New features
 
 ### scipy.linalg improvements
 
-``scipy.linalg.inv`` has been improved: 
+`scipy.linalg.inv` routine has been improved: 
  * it now attempts to detect the structure of its argument and selects an appropriate low-level matrix inversion routine. A new ``assume_a`` keyword allows to bypass the structure detection if the structure is known. For batched inputs, the detection is run for each 2D slice, unless an explicit value for ``assume_a`` is provided (in which case, the structure is assumed to be the same for all 2-D slices of the batch);
+ * the new ``lower={True,False}`` keyword argument has been added to help selecting the upper or lower triangle of the input matrix for symmetric inputs; refer to the docstring of `scipy.linalg.inv` for details;
  * the routine emits a ``LinAlgWarning`` if it detects an ill-conditioned input;
  * performance for batched inputs has been improved.
 
@@ -122,5 +123,10 @@ Other changes
 
 On POSIX operating systems, SciPy will now use the ``'forkserver'`` multiprocessing context on Python 3.13 and older for ``workers=<an-int>`` calls if the user hasn't configured a default method themselves. This follows the default behavior on Python 3.14.
 
+Initial support for 64-bit integer (ILP64) BLAS and LAPACK libraries has been added. To enable it, build SciPy with ``-Duse-ilp64=true`` meson option, and make sure to have a LAPACK library which exposes both LP64 and ILP64 symbols. Currently supported LAPACK libraries are MKL, Apple Accelerate and OpenBLAS through the ``scipy-openblas64`` package. Note that
 
+- the ILP64 support is optional, and is in addition to the always-available LP64 interface;
+- at runtime, you can select the ILP64 variants via the ``get_{blas,lapack}_funcs`` functions: ``scipy.linalg.lapack.get_lapack_funcs(..., use_ilp64="preferred")`` selects the ILP64 variant if available and LP64 variant otherwise;
+- ``cython_blas`` and ``cython_lapack`` modules always contain the LP64 routines for ABI compatibility.
 
+Please report any issues with ILP64 you encounter.
