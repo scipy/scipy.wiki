@@ -113,7 +113,7 @@ Array API Standard Support
 Deprecated features and future changes
 --------------------------------------
 
-* The `scipy.odr` module is deprecated in v1.17.0 and will be completely removed in v1.19.0. Users are suggested to use the [odrpack](https://pypi.org/project/odrpack/) package instead.
+* The `scipy.odr` module is deprecated in v1.17.0 and will be completely removed in v1.19.0. Users are suggested to use the [odrpack](https://github.com/HugoMVale/odrpack-python) package instead.
 
 
 Expired deprecations
