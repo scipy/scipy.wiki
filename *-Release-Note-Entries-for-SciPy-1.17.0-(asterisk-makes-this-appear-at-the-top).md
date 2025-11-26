@@ -53,6 +53,12 @@ New features
 
 * A new ``derivative`` method has been added to the `scipy.interpolate.NdBSpline` class, to construct a new spline representing a partial derivative of the given spline. This method is similar to the ``BSpline.derivative`` method of 1-D spline objects.
 
+* Performance of ``"cubic"`` and ``"quintic"`` modes of `scipy.interpolate.RegularGridInterpolator` has been improved.
+
+* Numerical stability of `scipy.interpolate.AAA` has been improved.
+
+* `scipy.interpolare.FloaterHormannInterpolator` added support for multidimensional, batched inputs and gained a new ``axis`` parameter to select the interpolation axis.
+
 ### scipy.io improvements
 
 ### scipy.linalg improvements
