@@ -98,6 +98,8 @@ New features
   * A `shape` argument to their `identity()` constructors, which should be preferred over the existing `num` argument. This has also been added as an argument for `Rotation.random()` (`RigidTransform` does not currently have a `random` constructor).
   * An `axis` argument to their `mean()` functions.
 * The resulting shapes for ``transform.Rotation.from_euler`` / ``from_davenport`` have changed to make them consistent with broadcasting rules. Angle inputs to Euler angles must now strictly match the number of provided axes in the last dimension. The resulting Rotation has the shape ``np.atleast_1d(angles).shape[:-1]``. Angle inputs to Davenport angles must also match the number of axes in the last dimension. The resulting Rotation has the shape ``np.broadcast_shapes(np.atleast_2d(axes).shape[:-2], np.atleast_1d(angles).shape[:-1])``. 
+* The `spatial.geometric_slerp` function can now extrapolate.
+  * When given a value outside the range [0, 1], `geometric_slerp()` will continue with the same rotation outside this range. For example, if spherically interpolating with `start` being a point on the equator, and `end` being a point at the north pole, then a value of `t=-1` would give you a point at the south pole.
 
 ### scipy.special improvements
 
