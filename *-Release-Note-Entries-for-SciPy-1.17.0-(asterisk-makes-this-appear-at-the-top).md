@@ -1,4 +1,4 @@
-*This file contains release note entries for the SciPy 1.16.0 release.  PR authors and maintainers can add descriptions here when a PR gets merged.  The release manager will then integrate those into the release notes in the main repo.  The reason for doing it this way is to avoid merge conflicts that would happen if many PRs each add a bit to those release notes.  See [gh-7794](https://github.com/scipy/scipy/pull/7794#issuecomment-329409333) for discussion on how we arrived at this mechanism.*
+*This file contains release note entries for the SciPy 1.17.0 release.  PR authors and maintainers can add descriptions here when a PR gets merged.  The release manager will then integrate those into the release notes in the main repo.  The reason for doing it this way is to avoid merge conflicts that would happen if many PRs each add a bit to those release notes.  See [gh-7794](https://github.com/scipy/scipy/pull/7794#issuecomment-329409333) for discussion on how we arrived at this mechanism.*
 
 *To authors: if you're unsure about the formatting, please follow an example from https://github.com/scipy/scipy/blob/main/doc/source/release/1.12.0-notes.rst*
 
@@ -76,6 +76,7 @@ New features
 ### scipy.optimize improvements
 
 * `~scipy.optimize.minimize(method="trust-exact")` now accepts a solver-specific "subproblem_maxiter" option. This option can be used to assure that the algorithm converges for functions with an ill-conditioned Hessian.
+* Callback functions used by `~scipy.optimize.minimize(method="slsqp")` can opt into the new callback interface by accepting a single keyword argument ``intermediate_result``.
 
 ### scipy.signal improvements
 * `~scipy.signal.abcd_normalize` gained more informative exception messages and the documentation was improved (#23483).
@@ -104,13 +105,28 @@ New features
 ### scipy.special improvements
 
 * The following functions for statistical applications have significantly improved parameter ranges and reduced error rates: `btdtria`, `btdtrib`, `chdtriv`, `chndtr`, `chndtrix`, `chndtridf`, `chndtrinc`, `fdtr`, `fdtrc`, `fdtri`, `pdtrik`, `stdtr` and `stdtrit`.
+
 ### scipy.stats improvements
 
+* `scipy.stats.matrix_t` has been added to represent the matrix t distribution. It supports methods ``pdf`` (and ``logpdf``) for computing the probability density function and ``rvs`` for generating random variates.
+* `scipy.stats.Logistic` was added for modeling random variables that follow a logistic distribution.
+* `scipy.stats.quantile` now accepts a ``weights`` argument to specify frequency weights.
+* `scipy.stats.quantile` supports three new values of the ``method`` argument, ``'round_inward'``, ``'round_outward'``, and ``'round_neareast'``, for use in the context of trimming and winsorizing data.
+* `scipy.stats.truncpareto` now accepts negative values for the exponent shape parameter, enabling use of ``truncpareto`` as a more general power law distribution.
+* `scipy.stats.logser` now provides a distribution-specific implementation of the ``sf`` method, improving speed and accuracy.
+* Implementations of the following function have been vectorized: `scipy.stats.ansari`,  `scipy.stats.cramervonmises`, `scipy.stats.cramervonmises_2samp`,  `scipy.stats.epps_singleton_2samp`, `scipy.stats.fligner`,  `scipy.stats.friedmanchisquare`, `scipy.stats.kruskal`, `scipy.stats.ks_1samp`, `scipy.stats.levene`, and `scipy.stats.mood`. Typically, this improves performance with multidimensional (batch) input.
+* The critical value tables of `scipy.stats.anderson` have been updated.
+* The speed and accuracy of most `scipy.stats.zipfian` methods has been improved.
+* The accuracy of the `scipy.stats.Binomial` method ``logcdf`` and ``logccdf`` has been improved in the tails.
+* The default guess of `scipy.stats.trapezoid.fit` has been improved.
 
 Array API Standard Support
 --------------------------
 
 * `spatial.transform` has gained support.
+* `scipy.integrate.qmc_quad`
+* `scipy.linalg.block_diag`
+* Support added for `scipy.stats.alexandergovern`, `scipy.stats.bootstrap`, `scipy.stats.brunnermunzel`, `scipy.stats.chatterjeexi`, `scipy.stats.cramervonmises`, `scipy.stats.cramervonmises_2samp`, `scipy.stats.epps_singleton_2samp`,`scipy.stats.false_discovery_control`, `scipy.stats.fligner`, `scipy.stats.friedmanchisquare`, `scipy.stats.iqr`, `scipy.stats.kruskal`, `scipy.stats.ks_1samp`, `scipy.stats.levene`, `scipy.stats.lmoment`, `scipy.stats.mannwhitneyu`, `scipy.stats.median_abs_deviation`,  `scipy.stats.mode`, `scipy.stats.mood`, `scipy.stats.power`, `scipy.stats.permutation_test`, `scipy.stats.sigmaclip`, `scipy.stats.wilcoxon`, and `scipy.stats.yeojohnson_llf`.
 
 Deprecated features and future changes
 --------------------------------------
@@ -120,7 +136,8 @@ Deprecated features and future changes
 
 Expired deprecations
 --------------------
-
+* `scipy.stats.find_repeats`
+* `scipy.linalg` functions for Toeplitz matrices no longer ravel n-d input arguments; instead, multidimensional input is treated as a batch.
 
 Backwards incompatible changes
 ------------------------------
