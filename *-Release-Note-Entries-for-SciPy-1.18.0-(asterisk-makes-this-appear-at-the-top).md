@@ -49,16 +49,6 @@ New features
 
 ### scipy.interpolate improvements
 
-* A new ``bc_type`` argument have been added to  `scipy.interpolate.make_splrep` and `scipy.interpolate.make_splprep` to control the boundary conditions for spline fitting. Allowed values are ``"not-a-knot"`` (default) and ``"periodic"``.
-
-* A new ``derivative`` method has been added to the `scipy.interpolate.NdBSpline` class, to construct a new spline representing a partial derivative of the given spline. This method is similar to the ``BSpline.derivative`` method of 1-D spline objects.
-
-* Performance of ``"cubic"`` and ``"quintic"`` modes of `scipy.interpolate.RegularGridInterpolator` has been improved.
-
-* Numerical stability of `scipy.interpolate.AAA` has been improved.
-
-* `scipy.interpolare.FloaterHormannInterpolator` added support for multidimensional, batched inputs and gained a new ``axis`` parameter to select the interpolation axis.
-
 ### scipy.io improvements
 
 ### scipy.linalg improvements
