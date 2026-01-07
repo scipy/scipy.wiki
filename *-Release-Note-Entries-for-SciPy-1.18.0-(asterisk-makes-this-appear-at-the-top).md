@@ -59,6 +59,8 @@ New features
 
 ### scipy.signal improvements
 
+* `lfilter_zi` was refactored for improved numerical stability and efficiency. It raises now a `ValueError` if parameter `a` has leading zeros, i.e., `a[0] == 0`, since `lfilter` and `filtfilt` do not support that as well. Furthermore, a `ValueError` instead of a `LinAlgError` is raised if the filter is unstable due to having a pole at `z = 1`  (PR #24198).
+
 ### scipy.sparse improvements
 
 ### scipy.spatial improvements
