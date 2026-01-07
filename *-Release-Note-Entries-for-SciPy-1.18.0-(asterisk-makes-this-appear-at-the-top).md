@@ -68,6 +68,7 @@ New features
 ### scipy.special improvements
 
 ### scipy.stats improvements
+- The accuracy of `scipy.stats.pmean` with tiny, nonzero ``p`` has been improved.
 
 Array API Standard Support
 --------------------------
