@@ -57,6 +57,8 @@ New features
 
 ### scipy.optimize improvements
 
+* The `'trust_constr'` method for `minimize` was adjusted so that if the `x` array would result in infeasible constraints, and those constraints were marked as `keep_feasible`, then the objective function is not called with that `x` array.
+
 ### scipy.signal improvements
 
 * `lfilter_zi` was refactored for improved numerical stability and efficiency. It raises now a `ValueError` if parameter `a` has leading zeros, i.e., `a[0] == 0`, since `lfilter` and `filtfilt` do not support that as well. Furthermore, a `ValueError` instead of a `LinAlgError` is raised if the filter is unstable due to having a pole at `z = 1`  (PR #24198).
