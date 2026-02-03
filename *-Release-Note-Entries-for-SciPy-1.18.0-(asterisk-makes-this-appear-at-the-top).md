@@ -84,6 +84,7 @@ Expired deprecations
 
 Backwards incompatible changes
 ------------------------------
+- The output of `scipy.stats.rankdata` is now always of a floating point dtype - the result dtype of the input and a Python ``float``.
 
 
 Other changes
