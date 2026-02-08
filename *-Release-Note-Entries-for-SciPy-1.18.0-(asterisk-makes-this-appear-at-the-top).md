@@ -58,6 +58,7 @@ New features
 ### scipy.optimize improvements
 
 * The `'trust_constr'` method for `minimize` was adjusted so that if the `x` array would result in infeasible constraints, and those constraints were marked as `keep_feasible`, then the objective function is not called with that `x` array.
+* The `'COBYQA' method for `minimize` now supports being called concurrently by multiple threads. Previously, multiple threads calling this function would only run one at a time.
 
 ### scipy.signal improvements
 
