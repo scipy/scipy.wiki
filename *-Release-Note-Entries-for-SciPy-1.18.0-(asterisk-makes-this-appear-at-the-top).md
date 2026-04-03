@@ -87,6 +87,7 @@ Backwards incompatible changes
 ------------------------------
 - The output of `scipy.stats.rankdata` is now always of a floating point dtype - the result dtype of the input and a Python ``float``.
 
+- The behavior of the ``residuals`` returned by ``scipy.linalg.lstsq`` has been changed. For ``lapack_driver == "gelsy"`` or the system being either underdetermined or square, empty residuals are still returned. For ``lapack_driver == "gesld"/"gelss"`` in combination with an overdetermined system a non-empty residual is always returned. However, in the case where a slice is not full column rank, the corresponding residual is set to ``NaN``. 
 
 Other changes
 -------------
