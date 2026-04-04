@@ -9,7 +9,8 @@ Here are some examples of things that you can do with this tool.
 * Search a specific error message. For example, if you wanted to search logs where the message "\`meson\` executable not found. Exiting.", you can do that with this search. https://actions-search.scicftest.com/actions/scipy/scipy/search/?log_contents__exact=%60meson%60+executable+not+found.+Exiting.
 * Show jobs that failed on a particular OS. For example, if you wanted to search for Linux jobs which also failed, you can do that with this search: https://actions-search.scicftest.com/actions/scipy/scipy/search/?os__eq=Linux&status__eq=failure
 * Show jobs that ran on a particular architecture.
-* Show jobs that ran on main, or ran on a branch other than main.
+* Show jobs that ran on main using the "Branch" operator.
+* Show jobs belonging to a particular workflow.
 * Show jobs that read or wrote to a particular cache key, or a particular prefix of a cache key.
 * In general, these search operators can be ANDed together in any arbitrary way.
 * It also supports a set of "advanced search operators." Examples include:
