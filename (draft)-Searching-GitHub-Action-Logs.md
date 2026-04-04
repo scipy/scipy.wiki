@@ -1,5 +1,3 @@
-# Searching GitHub Action Logs
-
 When debugging a CI failure, it is sometimes useful to know if that CI failure has occurred before. For a single run, you can search inside the action using Ctrl-F. However, GitHub does not support search across multiple logs.
 
 We have a search tool which can search across all action logs, and provide various kinds of statistics about jobs. It can be found here: https://actions-search.scicftest.com/actions/scipy/scipy/
