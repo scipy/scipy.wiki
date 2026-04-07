@@ -91,6 +91,8 @@ Backwards incompatible changes
 
 - The behavior of the ``residuals`` returned by ``scipy.linalg.lstsq`` has been changed. For ``lapack_driver == "gelsy"`` or the system being either underdetermined or square, empty residuals are still returned. For ``lapack_driver == "gesld"/"gelss"`` in combination with an overdetermined system a non-empty residual is always returned. However, in the case where a slice is not full column rank, the corresponding residual is set to ``NaN``. 
 
+- The 2nd output object of `scipy.stats.contingency.crosstabs` when kwarg ``sparse=True`` is now a sparse array holding the counts instead of a sparse matrix. This allows it to be nD, so can accept more than 2 sequences as inputs, but it is a different class. Most operations work the same for sparse arrays and matrixes with notable differences for matrix: * means matmul and always-2D. For more info see :ref:Migration from spmatrix to sparray <migration_to_sparray>.
+
 Other changes
 -------------
 
