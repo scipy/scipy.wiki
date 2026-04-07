@@ -79,6 +79,8 @@ Array API Standard Support
 Deprecated features and future changes
 --------------------------------------
 
+- passing ``lwork`` parameter to ``scipy.linalg.qr`` has been deprecated. The functionality was rarely used; the function computes the optimal size of the work arrays automatically, therefore users should simply remove their uses of the ``lwork`` parameter.
+
 Expired deprecations
 --------------------
 
