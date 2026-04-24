@@ -69,6 +69,7 @@ New features
 ### scipy.spatial improvements
 
 ### scipy.special improvements
+- The accuracy of the following functions was improved: `scipy.special.bdtrik`, `scipy.special.bdtrin`, `scipy.special.nbdtrik`, `scipy.special.nbdtrin`
 
 ### scipy.stats improvements
 - The accuracy of `scipy.stats.pmean` with tiny, nonzero ``p`` has been improved.
