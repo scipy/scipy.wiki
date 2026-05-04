@@ -97,3 +97,4 @@ Backwards incompatible changes
 Other changes
 -------------
 
+- The vendored Boost.Math was updated from 1.89.0 to 1.91.0 
