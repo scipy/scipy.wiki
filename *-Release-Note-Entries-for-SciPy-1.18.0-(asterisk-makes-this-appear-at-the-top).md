@@ -82,6 +82,8 @@ Deprecated features and future changes
 
 - passing ``lwork`` parameter to ``scipy.linalg.qr`` has been deprecated. The functionality was rarely used; the function computes the optimal size of the work arrays automatically, therefore users should simply remove their uses of the ``lwork`` parameter.
 
+- The sparse construction functions ``kron``, ``kronsum`` and ``build_diag`` choose return type ``sparray`` or ``spmatrix`` depending on the type of the sparse input arrays. When no inputs are sparse, the output is chosen to be ``spmatrix``. That has been deprecated. The return type when no inputs are sparse will be changing to sparray. You can control the output type by ensuring that at least one input array is sparse. If any are sparray, the output will be sparray. If all sparse inputs are spmatrix, the output will be spmatrix.
+
 Expired deprecations
 --------------------
 
