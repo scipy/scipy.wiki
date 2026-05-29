@@ -15,6 +15,7 @@ Larger items:
 - Remove `scipy.fftpack`??
 - Enforce consistent policy for position-only and keyword-only parameters.
 - Return objects with attributes rather than tuples to facilitate future additions.
+- Remove uarray
 
 Individual APIs that are clumsy, bad practice, or would need backwards incompatible changes for some reason and we'd prefer not to have in a minor release:
 - The `output` dtype for `ndimage` functions is a union of `ndarray`, a `np.dtype` instance, or a string specifier for a dtype (e.g., `'f'`). Such unions are poor practice, and a problem for using type annotations, dispatching, etc. Consider standardizing to a single type of input for the `output` keyword here.
