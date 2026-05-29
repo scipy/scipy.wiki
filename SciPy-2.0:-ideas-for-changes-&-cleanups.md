@@ -1,4 +1,4 @@
-_Note: there are currently no plans for a SciPy 2.0 release, this is just a wish list for things that seem not justified to do in a 1.x release. Please feel free to add items._
+_This is a wish list for things that seem not justified to do in a 1.x release. See https://discuss.scientific-python.org/t/making-array-types-support-public-scipy-2-0/2355 for discussion towards planning a 2.0 release._
 
 Larger items:
 
