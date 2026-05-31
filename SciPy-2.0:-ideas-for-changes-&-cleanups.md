@@ -17,6 +17,7 @@ Larger items:
 - Remove uarray
 - SPEC07 RNG behaviour changes 
 - ~Orthography choice for seeding. `rng, seed, random_state`, etc.~ (done, SPEC 7)
+- Deduplicate kdtree apis
 
 Individual APIs that are clumsy, bad practice, or would need backwards incompatible changes for some reason and we'd prefer not to have in a minor release:
 - The `output` dtype for `ndimage` functions is a union of `ndarray`, a `np.dtype` instance, or a string specifier for a dtype (e.g., `'f'`). Such unions are poor practice, and a problem for using type annotations, dispatching, etc. Consider standardizing to a single type of input for the `output` keyword here.
