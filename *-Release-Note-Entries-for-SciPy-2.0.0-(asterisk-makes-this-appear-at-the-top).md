@@ -1,0 +1,87 @@
+*This file contains release note entries for the SciPy 2.0.0 release.  PR authors and maintainers can add descriptions here when a PR gets merged.  The release manager will then integrate those into the release notes in the main repo.  The reason for doing it this way is to avoid merge conflicts that would happen if many PRs each add a bit to those release notes.  See [gh-7794](https://github.com/scipy/scipy/pull/7794#issuecomment-329409333) for discussion on how we arrived at this mechanism.*
+
+*To authors: if you're unsure about the formatting, please follow an example from https://github.com/scipy/scipy/blob/main/doc/source/release/1.12.0-notes.rst*
+
+*Note also that the material on this page should be written in reST syntax. For literal text and routine names etc., use double backticks --- for parts where you want source code link, write the fully qualified name with single backticks, e.g. `` `scipy.sparse.linalg` ``*
+
+----
+
+# SciPy 2.0.0 Release Notes
+
+*Note: Scipy 2.0.0 has not been released yet*
+
+SciPy 2.0.0 is the culmination of X months of hard work. It contains
+many new features, numerous bug-fixes, improved test coverage and better
+documentation. There have been a number of deprecations and API changes
+in this release, which are documented below. All users are encouraged to
+upgrade to this release, as there are a large number of bug-fixes and
+optimizations. Before upgrading, we recommend that users check that
+their own code does not use deprecated SciPy functionality (to do so,
+run your code with ``python -Wd`` and check for ``DeprecationWarning`` s).
+Our development attention will now shift to bug-fix releases on the
+1.10.x branch, and on adding new features on the master branch.
+
+This release requires Python 3.X+ and NumPy 1.X.X or greater.
+
+For running on PyPy, PyPy3 >= X.X and NumPy >=1.X.X are required.
+
+Highlights of this release
+--------------------------
+
+New features
+------------
+
+### scipy.cluster improvements
+
+### scipy.constants improvements
+
+### scipy.datasets improvements
+
+### scipy.differentiate improvements
+
+### scipy.fft improvements
+
+### scipy.fftpack improvements
+
+### scipy.integrate improvements
+
+### scipy.interpolate improvements
+
+- The new ``clamp_values`` argument of `scipy.interpolate.make_lsq_spline` allows creating least-squares spline fits with predefined values at the endpoints of the interpolation interval: ``spl = make_lsq_spline(x, y, t, clamp_values=(42, None))`` will satisfy ``spl(x[0]) == 42``.
+
+### scipy.io improvements
+
+### scipy.linalg improvements
+
+### scipy.misc improvements
+
+### scipy.ndimage improvements
+
+### scipy.optimize improvements
+
+### scipy.signal improvements
+
+### scipy.sparse improvements
+
+### scipy.spatial improvements
+
+### scipy.special improvements
+
+### scipy.stats improvements
+
+Array API Standard Support
+--------------------------
+
+Deprecated features and future changes
+--------------------------------------
+
+Expired deprecations
+--------------------
+
+
+Backwards incompatible changes
+------------------------------
+
+
+Other changes
+-------------
