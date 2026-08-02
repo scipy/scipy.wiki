@@ -53,6 +53,8 @@ New features
 
 ### scipy.linalg improvements
 
+- The BLAS and LAPACK functions of `scipy.linalg.blas` and `scipy.linalg.lapack` are provided through C++ wrappers instead of the f2py tool.
+
 ### scipy.misc improvements
 
 ### scipy.ndimage improvements
