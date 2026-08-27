@@ -84,6 +84,7 @@ Expired deprecations
 Backwards incompatible changes
 ------------------------------
 
+ - The private `_cpointer` attribute on `scipy.linalg.blas` and `scipy.linalg.lapack` functions, an f2py implementation detail, is no longer present. Use `scipy.linalg.cython_blas` / `scipy.linalg.cython_lapack` for direct access from compiled code.
 
 Other changes
 -------------
