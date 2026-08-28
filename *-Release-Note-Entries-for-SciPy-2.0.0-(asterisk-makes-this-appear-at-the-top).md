@@ -54,6 +54,7 @@ New features
 ### scipy.linalg improvements
 
 - The BLAS and LAPACK functions of `scipy.linalg.blas` and `scipy.linalg.lapack` are provided through C++ wrappers instead of the f2py tool. These were the last consumers of f2py and hence the f2py dependency is removed.
+- `scipy.linalg.cython_blas` and `scipy.linalg.cython_lapack` were upgrade to Reference LAPACK version 3.9.1
 
 ### scipy.misc improvements
 
@@ -85,6 +86,8 @@ Backwards incompatible changes
 ------------------------------
 
  - The private `_cpointer` attribute on `scipy.linalg.blas` and `scipy.linalg.lapack` functions, an f2py implementation detail, is no longer present. Use `scipy.linalg.cython_blas` / `scipy.linalg.cython_lapack` for direct access from compiled code.
+- The `.pxd` Cython headers for `scipy.linalg.cython_blas` / `scipy.linalg.cython_lapack` were updated to no longer contain any parameter names. All function arguments were already expected to be passed positionally, given that that's the natural way to call BLAS and LAPACK functions, and because in Fortran names aren't semantically meaningful and are regularly changed.
 
 Other changes
 -------------
+
