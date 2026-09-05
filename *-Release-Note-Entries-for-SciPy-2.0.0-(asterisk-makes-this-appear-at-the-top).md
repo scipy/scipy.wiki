@@ -62,6 +62,9 @@ New features
 
 ### scipy.optimize improvements
 
+A new global optimizer, `scipy.optimize.biteopt` (BITmask Evolution OPTimization) was added. `biteopt` provides a competitive alternative for difficult global optimisation problems and showed strong benchmark performance.
+
+
 ### scipy.signal improvements
 
 ### scipy.sparse improvements
