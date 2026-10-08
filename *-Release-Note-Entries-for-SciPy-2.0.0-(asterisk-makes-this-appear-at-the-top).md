@@ -55,6 +55,7 @@ New features
 
 - The BLAS and LAPACK functions of `scipy.linalg.blas` and `scipy.linalg.lapack` are provided through C++ wrappers instead of the f2py tool. These were the last consumers of f2py and hence the f2py dependency is removed.
 - `scipy.linalg.cython_blas` and `scipy.linalg.cython_lapack` were upgrade to Reference LAPACK version 3.9.1
+- The LAPACK function families `?gesvdx`, `?pbcon`, `?lansb` are now available in `scipy.linalg.lapack` namespace.
 
 ### scipy.misc improvements
 
