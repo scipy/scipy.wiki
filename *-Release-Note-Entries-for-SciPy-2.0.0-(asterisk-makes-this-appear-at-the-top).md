@@ -86,7 +86,7 @@ Deprecated features and future changes
 
 Expired deprecations
 --------------------
-
+* The deprecated parameter `precenter` of `scipy.signal.lombscargle` has been removed (PR #25234).
 
 Backwards incompatible changes
 ------------------------------
