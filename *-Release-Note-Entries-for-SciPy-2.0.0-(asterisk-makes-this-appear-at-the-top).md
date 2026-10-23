@@ -68,6 +68,8 @@ A new global optimizer, `scipy.optimize.biteopt` (BITmask Evolution OPTimization
 
 ### scipy.signal improvements
 
+* The behavior of `scipy.signal.ShortTimeFFT`'s methods `stft`, `stft_detrend` and `spectrogram` was fixed for calculating very short slices. Previously, incorrect STFTs were produced when the length of the padding on side was longer than the utilized signal slice (PR #26418).
+
 ### scipy.sparse improvements
 
 ### scipy.spatial improvements
