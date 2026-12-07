@@ -91,9 +91,12 @@ Expired deprecations
 Backwards incompatible changes
 ------------------------------
 
- - The private `_cpointer` attribute on `scipy.linalg.blas` and `scipy.linalg.lapack` functions, an f2py implementation detail, is no longer present. Use `scipy.linalg.cython_blas` / `scipy.linalg.cython_lapack` for direct access from compiled code.
+- The private `_cpointer` attribute on `scipy.linalg.blas` and `scipy.linalg.lapack` functions, an f2py implementation detail, is no longer present. Use `scipy.linalg.cython_blas` / `scipy.linalg.cython_lapack` for direct access from compiled code.
 - The `.pxd` Cython headers for `scipy.linalg.cython_blas` / `scipy.linalg.cython_lapack` were updated to no longer contain any parameter names. All function arguments were already expected to be passed positionally, given that that's the natural way to call BLAS and LAPACK functions, and because in Fortran names aren't semantically meaningful and are regularly changed.
 
 Other changes
 -------------
 
+- ``hypothesis`` is now an optional test dependency: property-based tests are
+  skipped when it is not installed. This removes the Rust toolchain requirement
+  for running the test suite on platforms without prebuilt ``hypothesis`` wheels.
